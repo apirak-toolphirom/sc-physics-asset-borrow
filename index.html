@@ -310,14 +310,26 @@ async function readQRFile(f){const url=URL.createObjectURL(f);try{const img=awai
  return null}finally{URL.revokeObjectURL(url)}}
 let cam=null;
 function stopCam(){if(cam){cam.stream.getTracks().forEach(t=>t.stop());cancelAnimationFrame(cam.raf);cam=null}}
-async function startCam(){const box=$('#camBox'),msg=$('#camMsg');
+async function startCam(){const box=$('#camBox'),msg=$('#camMsg'),btn=$('#camBtn');if(cam||startCam.busy)return;startCam.busy=true;try{await startCam2(box,msg,btn)}finally{startCam.busy=false}}
+async function startCam2(box,msg,btn){
+ document.activeElement?.blur?.();
  if(!navigator.mediaDevices?.getUserMedia){msg.textContent='เบราว์เซอร์นี้เปิดกล้องสดไม่ได้ ใช้ปุ่ม "ถ่ายรูป QR" แทน';return}
- try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
-  const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.srcObject=stream;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:14px';
-  box.querySelector('svg')?.remove();box.prepend(v);await v.play();msg.textContent='ส่องกล้องไปที่ฉลาก QR';
-  const c=document.createElement('canvas');cam={stream,raf:0};
-  const tick=()=>{if(!cam)return;if(v.readyState>=2){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c);if(r){stopCam();gotQR(r.data);return}}cam.raf=requestAnimationFrame(tick)};tick();
- }catch(e){scan.blocked=true;scan();toast('หน้านี้เปิดกล้องสดไม่ได้ ใช้ "ถ่ายรูป QR" แทน')}}
+ /* getUserMedia runs first, straight from the tap, so Chrome treats it as a user gesture */
+ const ask=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+ msg.textContent='กำลังขออนุญาตใช้กล้อง… กด "อนุญาต" ที่หน้าต่างของเบราว์เซอร์';if(btn)btn.disabled=true;
+ try{let stream;try{stream=await ask}catch(e){if(e?.name==='OverconstrainedError'||e?.name==='ConstraintNotSatisfiedError')stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});else throw e}
+  if(!document.body.contains(box)){stream.getTracks().forEach(t=>t.stop());return}
+  const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.muted=true;v.srcObject=stream;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0';
+  box.querySelector('svg')?.remove();box.prepend(v);cam={stream,raf:0};await v.play().catch(()=>{});msg.textContent='ส่องกล้องไปที่ฉลาก QR';if(btn){btn.textContent='กล้องเปิดอยู่';}
+  const c=document.createElement('canvas');
+  const tick=()=>{if(!cam)return;if(v.readyState>=2&&v.videoWidth){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c);if(r){stopCam();gotQR(r.data);return}}cam.raf=requestAnimationFrame(tick)};tick();
+ }catch(e){if(btn){btn.disabled=false;btn.textContent='ลองเปิดกล้องอีกครั้ง'}camErr(e)}}
+function camErr(e){const n=e?.name||'',m=$('#camHelp');let t;
+ if(n==='NotAllowedError'||n==='SecurityError')t='<b>เบราว์เซอร์ไม่ได้รับอนุญาตให้ใช้กล้อง</b><ol style="margin:6px 0 0 18px;padding:0"><li>แตะไอคอนข้างช่องที่อยู่เว็บ (รูปแม่กุญแจหรือแถบปรับ) ด้านบน</li><li>เลือก "สิทธิ์" หรือ "การตั้งค่าเว็บไซต์" แล้วเปิด "กล้อง" เป็น "อนุญาต"</li><li>โหลดหน้าใหม่ แล้วกด "เปิดกล้องสแกน" อีกครั้ง</li></ol><div class="sub" style="margin-top:6px">ถ้ายังไม่ได้ ให้ดูที่การตั้งค่าเครื่อง: แอป → Chrome → สิทธิ์ → กล้อง → อนุญาต</div>';
+ else if(n==='NotFoundError'||n==='OverconstrainedError')t='<b>ไม่พบกล้องในเครื่องนี้</b> ใช้ "เลือกรูปจากเครื่อง" หรือพิมพ์เลขครุภัณฑ์แทน';
+ else if(n==='NotReadableError'||n==='AbortError')t='<b>กล้องถูกแอปอื่นใช้อยู่</b> ปิดแอปกล้องหรือแอปวิดีโอคอลอื่น แล้วกดลองอีกครั้ง';
+ else t=`<b>เปิดกล้องสดไม่ได้</b> (${esc(n||String(e))}) ใช้ "ถ่ายรูป QR" แทนได้`;
+ $('#camMsg').textContent='เปิดกล้องไม่ได้ ดูวิธีแก้ด้านล่าง';if(m){m.innerHTML=t;m.hidden=false}}
 function gotQR(t){const r=parseQR(t);if(r.kit){showKit(r.kit);return}openNo(r.no)}
 function showKit(id){const k=kit(id);if(!k){scan(`${id} ไม่พบชุดอุปกรณ์นี้`);return}
  open(`<span class="num" style="display:block;font-size:24px">${esc(k.id)}</span>ชุด ${esc(k.name)}`,`<p style="margin-top:0">${esc(k.course)} · ${esc(k.box)} · ${k.sets} ชุด</p><div class="scroll"><table><tbody>${k.items.map(item).filter(Boolean).map(i=>`<tr class="click" data-item="${esc(i.no)}" tabindex="0"><td><b class="num">${esc(i.no)}</b><span class="sub">${esc(i.name)}</span></td><td>${avTag(i)}</td></tr>`).join('')}</tbody></table></div>`,`<button class="btn" data-close>ปิด</button>`)}
@@ -513,12 +525,13 @@ function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:''
  `<button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="saveItem" data-no="${esc(no||'')}">บันทึก</button>`)}
 function labels(list){S.lblq=list.map(i=>i.no);open('ฉลาก QR สำหรับติดครุภัณฑ์',`<p class="sub" style="margin-bottom:12px">${list.length} ฉลาก · ขนาดตัวอย่าง 4 × 5 ซม. (ระบบจริงจะส่งออกเป็น PDF สำหรับพิมพ์สติกเกอร์)</p><div class="labels">${list.map(i=>`<div class="lbl">${qr(i.no)}<div><b>${esc(i.no)}</b></div><div>${esc(i.name)}</div><div>ภาควิชาฟิสิกส์ · ${esc(i.room)}</div></div>`).join('')}</div>`,`<button class="btn" data-close>ปิด</button>${S.role==='staff'?'<button class="btn pri" id="markLbl">ติดฉลากครบแล้ว</button>':''}`)}
 const camOK=()=>!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia)&&!scan.blocked&&(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('camera')!==false;
-function scan(msg){stopCam();const left=S.items,live=camOK();open('สแกน QR ครุภัณฑ์',`<${live?'div':'label for="qrShot"'} id="camBox" style="cursor:${live?'default':'pointer'};background:#0b0b10;border-radius:14px;aspect-ratio:4/3;max-height:280px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:#cfd;overflow:hidden">
+function scan(msg){stopCam();const left=S.items,live=camOK();open('สแกน QR ครุภัณฑ์',`<${live?'div':'label for="qrShot"'} id="camBox" style="cursor:pointer;background:#0b0b10;border-radius:14px;aspect-ratio:4/3;max-height:280px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:#cfd;overflow:hidden">
  <svg viewBox="0 0 100 100" style="width:46%;max-width:180px" aria-hidden="true"><path d="M5 25V5h20M75 5h20v20M95 75v20H75M25 95H5V75" fill="none" stroke="#3fd08f" stroke-width="4"/><line x1="8" y1="50" x2="92" y2="50" stroke="#ff5c5c" stroke-width="1.5"/></svg>
- <span id="camMsg" style="position:absolute;bottom:8px;left:10px;right:10px;font-size:14px;text-align:center;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px">${live?'กด "เปิดกล้องสแกน" แล้วส่องที่ฉลาก QR':'แตะที่นี่หรือกด "ถ่ายรูป QR" เพื่อเปิดกล้องมือถือ ถ่ายให้เห็น QR ชัด ๆ'}</span></${live?'div':'label'}>
+ <span id="camMsg" style="position:absolute;bottom:8px;left:10px;right:10px;font-size:14px;text-align:center;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px">${live?'แตะที่นี่หรือกด "เปิดกล้องสแกน" แล้วส่องที่ฉลาก QR':'แตะที่นี่หรือกด "ถ่ายรูป QR" เพื่อเปิดกล้องมือถือ ถ่ายให้เห็น QR ชัด ๆ'}</span></${live?'div':'label'}>
+ <div id="camHelp" class="card" role="alert" hidden style="margin:0 0 12px;border-color:var(--bad);font-size:15px"></div>
  <div class="row" style="margin-bottom:12px">${live?'<button class="btn pri" id="camBtn">เปิดกล้องสแกน</button>':''}<label class="btn ${live?'':'pri'}" style="margin:0;display:inline-flex;align-items:center;${live?'':'flex:1 1 auto;justify-content:center;min-height:52px;font-size:17px'}">ถ่ายรูป QR<input id="qrShot" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" style="margin:0;display:inline-flex;align-items:center">เลือกรูปจากเครื่อง<input id="qrPic" type="file" accept="image/*" hidden></label></div>
  <form id="scanNo" class="row" style="flex-wrap:nowrap"><input id="scanNoIn" list="scanList" placeholder="หรือพิมพ์เลขครุภัณฑ์" aria-label="เลขครุภัณฑ์"><button class="btn pri">เปิด</button></form><datalist id="scanList">${left.map(i=>`<option value="${esc(i.no)}">${esc(i.name)}</option>`).join('')}</datalist>
- ${msg?`<div class="card" style="margin-top:12px;border-color:var(--bad)"><b style="color:var(--bad)">${esc(msg)}</b>${S.role==='staff'?`<div style="margin-top:8px"><button class="btn pri" data-newno="${esc(msg.split(' ')[0])}">เพิ่มเป็นครุภัณฑ์ใหม่</button></div>`:''}</div>`:''}`,`<button class="btn" data-close>ปิด</button>`);setTimeout(()=>$('#scanNoIn')?.focus(),50)}
+ ${msg?`<div class="card" style="margin-top:12px;border-color:var(--bad)"><b style="color:var(--bad)">${esc(msg)}</b>${S.role==='staff'?`<div style="margin-top:8px"><button class="btn pri" data-newno="${esc(msg.split(' ')[0])}">เพิ่มเป็นครุภัณฑ์ใหม่</button></div>`:''}</div>`:''}`,`<button class="btn" data-close>ปิด</button>`);if(live)$('#camBox').onclick=()=>startCam();if(matchMedia('(hover:hover) and (pointer:fine)').matches)setTimeout(()=>$('#scanNoIn')?.focus(),50)}
 function openNo(no){stopCam();const i=item(no.trim());if(i){showItem(i.no);return}scan(`${no.trim()} ไม่พบในทะเบียน`)}
 function delItem(no){const i=item(no);const busy=['ถูกยืม','จองแล้ว'].includes(i.status);
  open(`ลบ ${esc(i.no)}`,busy?`<p style="margin-top:0"><b>${esc(i.name)}</b> ${i.status==='ถูกยืม'?'ถูกยืมอยู่':'ถูกจองไว้'} ลบไม่ได้จนกว่าจะคืนหรือยกเลิกคำขอ</p>`:`<p style="margin-top:0"><b>${esc(i.name)}</b> จะถูกนำออกจากทะเบียนและหน้าค้นหาสาธารณะ</p><label>เหตุผล<select id="delWhy"><option>บันทึกผิด / ซ้ำ</option><option>จำหน่ายแล้ว</option><option>โอนย้ายออกจากภาควิชา</option></select></label><p class="sub">ระบบจริงเก็บประวัติไว้ (ลบแบบซ่อน) เพื่อใช้ตรวจสอบย้อนหลัง</p>`,
