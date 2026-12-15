@@ -5,11 +5,11 @@
 
 ---
 
-## v9 — ย้ายขึ้น GitHub และเปิด GitHub Pages · 15 ธ.ค. 2569 16:33
+## v9 — ย้ายขึ้น GitHub · 15 ธ.ค. 2569 16:33
 **คำขอ:** นำ mockup ขึ้น repo `apirak-toolphirom/sc-physics-asset-borrow`
 
 - เพิ่มไฟล์ `index.html`, `README.md`, `CHANGELOG.md`, `PFD-REVIEW.md` เป็น commit แรกของ repo
-- เปิด GitHub Pages (branch `main` โฟลเดอร์ราก) หน้าเว็บอยู่ที่ https://apirak-toolphirom.github.io/sc-physics-asset-borrow/
+- เปิด GitHub Pages ได้ที่ Settings → Pages → Source: Deploy from a branch → `main` / `(root)` หน้าเว็บจะอยู่ที่ https://apirak-toolphirom.github.io/sc-physics-asset-borrow/
 - บน GitHub Pages (https) ปุ่ม "เปิดกล้องสแกน" ใช้กล้องสดของมือถือได้ ซึ่งในหน้า artifact ใช้ไม่ได้
 - ชุดไฟล์ LINE (line-lab-asset-kit.zip) ยังไม่ได้อัปโหลด จึงยังไม่อยู่ใน repo
 
