@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบครุภัณฑ์ภาควิชาฟิสิกส์</title>
+<meta name="claude:search" content="Clickable mockup of a Thai-language asset and lab equipment management system for a university physics department. Browse as a public guest without login, sign in with a university Google account, and use a demo strip to view as three roles, instructor, lab staff and executive, to search equipment, request lab kits for a course, approve and check out loans, record returns and condition, track repairs, run the yearly stock count with QR labels, and view summary reports. Every item shows its asset number and QR code, and QR codes hold the asset number, and a scan button reads them from the camera or a photo and opens that item. Overdue loans trigger email notices and a weekly overdue report for the department head. Looks like an admin web app with a top role switcher, side menu, tables and bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mut:light-dark(#5b6168,#9fb3a7);
+--line:light-dark(#e3e7e5,#1d3328);--mist:light-dark(#eafaf2,#0d2419);--card:light-dark(#ffffff,#0b1c14);
+--g:#007a47;--gd:light-dark(#006b3e,#3fd08f);--warn:light-dark(#8a4b00,#ffb35c);--bad:light-dark(#c8102e,#ff6b7f);--info:light-dark(#1e5fa8,#7ab8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(26px,3.4vw,38px);font-weight:700}
+h2{font-size:20px;font-weight:600;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.num{font-family:"Space Grotesk","IBM Plex Sans Thai",sans-serif}
+/* top bar */
+header{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(16px,2vw)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.2;margin-right:auto}
+.brand small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px max(16px,2vw);background:light-dark(#f3f4f2,#0d1a13);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.roles{display:flex;gap:4px;flex-wrap:wrap}
+.roles button{border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:99px;min-height:36px;font-size:14px}
+.roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.who{font-size:14px;line-height:1.3;text-align:right}
+.who b{display:block}
+/* shell */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100% - 64px)}
+nav{border-right:1px solid var(--line);padding:16px 10px;background:var(--mist)}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;min-height:44px;font-weight:500}
+nav button:hover{background:color-mix(in srgb,var(--g) 12%,transparent)}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav .badge{margin-left:auto}
+nav svg{flex:none;width:20px;height:20px}
+.navfoot{margin-top:20px;padding:12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.navfoot button{font-size:13px;min-height:36px;padding:6px 10px;color:var(--mut);text-decoration:underline}
+main{padding:24px max(16px,3vw) 60px;max-width:1240px;width:100%}
+@media(max-width:900px){.shell{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;gap:4px;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav button{width:auto;flex:none;white-space:nowrap}.navfoot{display:none}.who{display:none}}
+.lead{color:var(--mut);margin:6px 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat{border-radius:14px;padding:16px 18px;background:var(--mist)}
+.stat .v{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600;line-height:1.1}
+.stat .l{color:var(--mut);font-size:14px}
+.stat.hot{background:var(--ink);color:var(--bg)}.stat.hot .l{color:var(--bg);opacity:.8}
+.stat.pend{background:color-mix(in srgb,var(--warn) 14%,var(--bg))}.stat.pend .v{color:var(--warn)}
+.stat.alarm{background:color-mix(in srgb,var(--bad) 14%,var(--bg))}.stat.alarm .v{color:var(--bad)}
+.hero{background:var(--mist);border-radius:18px;padding:22px;margin-bottom:20px;display:grid;gap:18px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+/* controls */
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:10px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.btn.sm{min-height:44px;padding:5px 12px;font-size:14px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+label>input,label>select,label>textarea{margin-top:4px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--mist)}
+.sub{display:block;font-size:13px;color:var(--mut)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--mist)}
+.t-ok{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--gd)}
+.t-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.t-bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.t-info{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.badge{background:var(--bad);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;font-weight:600}
+/* bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:16px;background:var(--mist);border-radius:4px;overflow:hidden;display:flex}
+.bar .tr i{display:block;height:100%}
+.bar .n{text-align:right;font-family:"Space Grotesk",sans-serif}
+.stackbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 10px}
+.stackbar i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-style:normal;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+/* kits */
+.kits{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.kit{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.kit .top{background:var(--ink);color:var(--bg);padding:14px 16px}
+.kq{float:right;background:#fff;padding:3px;border-radius:6px;margin-left:10px}.kq svg{width:40px;height:40px;display:block}
+.kit .top small{opacity:.75;display:block;font-size:13px}
+.kit .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kit ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.kit .btn{margin-top:auto}
+/* path */
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.path span{background:var(--mist);padding:4px 10px;border-radius:8px}
+.path b{color:var(--mut);font-weight:400}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,20,12,.55)}
+.mh{display:flex;align-items:start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.mh h2{margin:0;flex:1}
+.mb{padding:18px 20px}
+.mf{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
+.x{border:0;background:var(--mist);width:40px;height:40px;border-radius:10px;font-size:20px;line-height:1}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px}
+@media(max-width:560px){.detail{grid-template-columns:1fr}}
+.qr{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);text-align:center;font-size:12px;color:#333}
+.qr svg{width:100%;height:auto;display:block}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{padding:0 0 10px 14px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lbl{border:1px dashed #999;border-radius:8px;padding:8px;background:#fff;color:#111;font-size:12px;text-align:center}
+.lbl svg{width:90px;height:90px}
+/* cart */
+.cart{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 20px;min-height:48px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:20;max-width:calc(100% - 32px);font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--mist);border-radius:14px}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--g)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+.steps span{padding:2px 8px;border-radius:6px;background:var(--mist);color:var(--mut)}
+.steps span.on{background:var(--g);color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo"><span>มุมมองสาธิต (ระบบจริงกำหนดสิทธิ์จากบัญชีที่เข้าสู่ระบบ):</span><div class="roles" role="group" aria-label="ดูในฐานะ">
+    <button id="r-guest" data-role="guest">ผู้เยี่ยมชม</button>
+    <button id="r-teacher" data-role="teacher">อาจารย์ประจำวิชา</button>
+    <button id="r-staff" data-role="staff">เจ้าหน้าที่แลป</button>
+    <button id="r-exec" data-role="exec">ผู้บริหาร</button>
+  </div></div>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="2.2"/><ellipse cx="17" cy="17" rx="15" ry="5.5" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(60 17 17)"/><ellipse cx="17" cy="17" rx="15" ry="5.5" fill="none" stroke="#fff" stroke-width="1.6" transform="rotate(-60 17 17)"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg>
+    <div>ระบบบริหารจัดการครุภัณฑ์<small>ภาควิชาฟิสิกส์ คณะวิทยาศาสตร์</small></div>
+  </div>
+  <button class="btn" id="scanBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.7);display:inline-flex;gap:8px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 12h10"/></svg>สแกน QR</button>
+  <div class="who" id="who"></div>
+  <button class="btn sm" id="authBtn" style="background:#fff;color:#00552f;border-color:#fff"></button>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="เมนู"></nav>
+  <main id="main"><h1>กำลังโหลด…</h1></main>
+</div>
+<button class="cart" id="cart" hidden></button>
+<dialog id="dlg"></dialog>
+<div id="toastBox"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const dd=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const th=s=>{const d=pd(s);return d.getDate()+' '+TM[d.getMonth()]+' '+String(d.getFullYear()+543).slice(2)};
+const baht=n=>Number(n).toLocaleString('th-TH')+' บาท';
+const fmt=n=>Number(n).toLocaleString('th-TH');
+const BY=today.getFullYear()+543;
+
+/* ---------- sample data ---------- */
+const USERS={
+ guest:{name:'ผู้เยี่ยมชม',pos:'ดูข้อมูลได้อย่างเดียว ไม่ต้องเข้าสู่ระบบ'},
+ teacher:{name:'อ.ดร.ปกรณ์ แสงทอง',pos:'อาจารย์ประจำวิชาปฏิบัติการฟิสิกส์ 1',mail:'pakorn.s@ubu.ac.th'},
+ staff:{name:'คุณวรรณา ศรีสุข',pos:'นักวิทยาศาสตร์ ห้องปฏิบัติการ',mail:'wanna.s@ubu.ac.th'},
+ exec:{name:'ผศ.ดร.ธีรพงษ์ มั่นคง',pos:'หัวหน้าภาควิชาฟิสิกส์',mail:'teerapong.m@ubu.ac.th'}};
+const RL={teacher:'อาจารย์ประจำวิชา',staff:'เจ้าหน้าที่แลป',exec:'ผู้บริหาร'};
+const TEACHERS=['อ.ดร.ปกรณ์ แสงทอง','อ.ดร.สุดารัตน์ บุญมา','ผศ.ดร.กิตติ พรหมวงศ์','อ.ณัฐวุฒิ ทองดี'];
+const MAIL={'อ.ดร.ปกรณ์ แสงทอง':'pakorn.s@ubu.ac.th','อ.ดร.สุดารัตน์ บุญมา':'sudarat.b@ubu.ac.th','ผศ.ดร.กิตติ พรหมวงศ์':'kitti.p@ubu.ac.th','อ.ณัฐวุฒิ ทองดี':'nattawut.t@ubu.ac.th'};
+const CATS=['เครื่องมือวัดไฟฟ้า','แหล่งจ่ายไฟ','ออสซิลโลสโคป/เครื่องกำเนิดสัญญาณ','ชุดทดลองกลศาสตร์','ชุดทดลองแสง','ชุดทดลองความร้อน','ชุดทดลองฟิสิกส์ยุคใหม่','คอมพิวเตอร์/เซนเซอร์'];
+const ROOMS={
+ 'PH101':'ห้องปฏิบัติการฟิสิกส์ 1','PH102':'ห้องปฏิบัติการฟิสิกส์ 2','PH201':'ห้องปฏิบัติการอิเล็กทรอนิกส์','PH204':'ห้องเก็บอุปกรณ์กลาง'};
+const COURSES=['ปฏิบัติการฟิสิกส์ 1','ปฏิบัติการฟิสิกส์ 2','ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน','กิจกรรมห้องเรียนพิเศษ วมว.'];
+// [no, name, cat, model, budget year, price, room, cabinet, box, status, cond]
+const RAW=[
+['6625-001-0012/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ว่าง','ดี'],
+['6625-001-0013/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ถูกยืม','ดี'],
+['6625-001-0014/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ว่าง','พอใช้'],
+['6625-001-0031/61','มัลติมิเตอร์แบบเข็ม','0','Kyoritsu 1109S',2561,1900,'PH201','ตู้ A1','กล่อง E-02','ว่าง','ดี'],
+['6625-002-0004/62','แอมมิเตอร์กระแสตรง 0–5 A','0','—',2562,1500,'PH101','ตู้ B2','กล่อง L-03','ว่าง','ดี'],
+['6625-002-0005/62','โวลต์มิเตอร์กระแสตรง 0–15 V','0','—',2562,1500,'PH101','ตู้ B2','กล่อง L-03','ว่าง','ชำรุด'],
+['6130-003-0007/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PH201','ชั้น A3','—','ถูกยืม','ดี'],
+['6130-003-0008/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PH201','ชั้น A3','—','ว่าง','ดี'],
+['6130-003-0002/52','แหล่งจ่ายไฟกระแสสลับ/ตรง ต่ำ','1','Leybold 52135',2552,12000,'PH102','ตู้ C1','—','ส่งซ่อม','ชำรุด'],
+['6625-010-0003/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PH201','ชั้น A2','—','ว่าง','ดี'],
+['6625-010-0004/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PH201','ชั้น A2','—','จองแล้ว','ดี'],
+['6625-010-0001/49','ออสซิลโลสโคปแบบแอนะล็อก','2','Hitachi V-252',2549,25000,'PH204','ตู้ D4','—','รอจำหน่าย','ชำรุด'],
+['6625-011-0006/63','เครื่องกำเนิดสัญญาณฟังก์ชัน','2','GW Instek SFG-1013',2563,7800,'PH201','ชั้น A2','—','ว่าง','ดี'],
+['6625-020-0011/58','ชุดรางลมลดแรงเสียดทาน','3','PASCO SF-9214',2558,42000,'PH101','โต๊ะ 3','—','ว่าง','พอใช้'],
+['6625-020-0015/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PH101','ตู้ B1','กล่อง M-02','ว่าง','ดี'],
+['6625-020-0016/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PH101','ตู้ B1','กล่อง M-02','ถูกยืม','ดี'],
+['6625-020-0021/61','ชุดลูกตุ้มอย่างง่ายและนาฬิกาจับเวลา','3','—',2561,3200,'PH101','ตู้ B1','กล่อง M-04','ว่าง','ดี'],
+['6625-020-0022/61','ชุดทดลองโมเมนต์ความเฉื่อย','3','PASCO ME-8950',2561,38000,'PH101','โต๊ะ 5','—','ว่าง','ดี'],
+['6625-020-0030/54','ตาชั่งดิจิทัล 0.01 g','3','Ohaus Scout',2554,6500,'PH101','ตู้ B3','—','ว่าง','พอใช้'],
+['6650-030-0002/59','ชุดม้านั่งทัศนศาสตร์และเลนส์','4','Leybold 46043',2559,28000,'PH102','ตู้ C2','กล่อง O-01','ว่าง','ดี'],
+['6650-030-0005/62','เลเซอร์ฮีเลียม-นีออน 1 mW','4','Thorlabs HNL010',2562,32000,'PH102','ตู้ C3 (ล็อก)','—','ว่าง','ดี'],
+['6650-030-0008/63','ชุดเกรตติงการเลี้ยวเบน','4','—',2563,4500,'PH102','ตู้ C2','กล่อง O-02','ถูกยืม','ดี'],
+['6650-030-0009/55','สเปกโตรมิเตอร์แบบปริซึม','4','Leybold 46702',2555,45000,'PH102','ตู้ C4','—','ว่าง','พอใช้'],
+['6685-040-0003/56','ชุดทดลองความจุความร้อนจำเพาะ','5','—',2556,8900,'PH102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
+['6685-040-0004/56','ชุดทดลองการขยายตัวเชิงเส้น','5','PASCO TD-8558A',2556,21000,'PH102','ตู้ C5','กล่อง T-02','ส่งซ่อม','ชำรุด'],
+['6685-040-0010/64','เทอร์โมมิเตอร์ดิจิทัลแบบโพรบ','5','—',2564,1200,'PH102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
+['6665-050-0001/60','ชุดทดลองปรากฏการณ์โฟโตอิเล็กทริก','6','PASCO AP-9368',2560,95000,'PH204','ตู้ D1 (ล็อก)','—','ว่าง','ดี'],
+['6665-050-0002/58','ชุดทดลองอัตราส่วนประจุต่อมวล e/m','6','PASCO SE-9638',2558,120000,'PH204','ตู้ D1 (ล็อก)','—','ว่าง','พอใช้'],
+['6665-050-0004/63','หัววัดรังสีไกเกอร์-มึลเลอร์','6','Leybold 55901',2563,27000,'PH204','ตู้ D2 (ล็อก)','—','ว่าง','ดี'],
+['7440-001-0021/62','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','Dell OptiPlex 3070',2562,22000,'PH101','โต๊ะ 1','—','ว่าง','ดี'],
+['7440-001-0009/53','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','HP Compaq 6000',2553,24000,'PH101','โต๊ะ 2','—','รอจำหน่าย','ชำรุด'],
+['6625-060-0012/64','อินเทอร์เฟซเซนเซอร์และโฟโตเกต','7','PASCO 850',2564,36000,'PH101','ตู้ B3','กล่อง S-01','จองแล้ว','ดี'],
+['6625-060-0013/64','เซนเซอร์แรงและความเร่ง','7','PASCO PS-3202',2564,9800,'PH101','ตู้ B3','กล่อง S-01','ว่าง','ดี'],
+['6625-001-0040/55','แคลมป์มิเตอร์','0','Fluke 323',2555,5200,'PH204','ตู้ D3','—','ว่าง','พอใช้'],
+['6625-020-0040/52','ชุดทดลองกฎของฮุก (สปริง)','3','—',2552,2400,'PH101','ระเบียงหลังห้อง','—','ว่าง','ชำรุด'],
+['6650-030-0012/53','กล้องจุลทรรศน์เคลื่อนที่ได้','4','—',2553,9000,'PH102','ระเบียงหลังห้อง','—','ว่าง','พอใช้'],
+];
+const AV=['พร้อมให้ยืม','ถูกยืมอยู่','จองแล้ว','ไม่พร้อมใช้'];
+const ST=['ว่าง','ถูกยืม','จองแล้ว','ส่งซ่อม','รอจำหน่าย'];
+const KITS0=[
+ {id:'K-M01',name:'การเคลื่อนที่แบบโพรเจกไทล์',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B1 · กล่อง M-02',sets:2,items:['6625-020-0015/60','6625-020-0016/60']},
+ {id:'K-M02',name:'ลูกตุ้มอย่างง่าย',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B1 · กล่อง M-04',sets:1,items:['6625-020-0021/61','6625-020-0030/54']},
+ {id:'K-M03',name:'แรง ความเร่ง และกฎของนิวตัน',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B3 · กล่อง S-01',sets:1,items:['6625-060-0012/64','6625-060-0013/64','7440-001-0021/62']},
+ {id:'K-E01',name:'วงจรไฟฟ้ากระแสตรงและกฎของโอห์ม',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH101 · ตู้ B2 · กล่อง L-03',sets:1,items:['6625-002-0004/62','6625-002-0005/62','6130-003-0008/60']},
+ {id:'K-O01',name:'การเลี้ยวเบนและการแทรกสอดของแสง',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH102 · ตู้ C2 · กล่อง O-02',sets:1,items:['6650-030-0005/62','6650-030-0008/63','6650-030-0002/59']},
+ {id:'K-T01',name:'ความจุความร้อนจำเพาะ',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH102 · ตู้ C5 · กล่อง T-01',sets:1,items:['6685-040-0003/56','6685-040-0010/64']},
+ {id:'K-L01',name:'การวัดสัญญาณด้วยออสซิลโลสโคป',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PH201 · ชั้น A2',sets:2,items:['6625-010-0003/59','6625-010-0004/59','6625-011-0006/63']},
+ {id:'K-L02',name:'การใช้มัลติมิเตอร์และแหล่งจ่ายไฟ',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PH201 · ตู้ A1 · กล่อง E-01',sets:3,items:['6625-001-0012/57','6625-001-0013/57','6625-001-0014/57','6130-003-0007/60']},
+ {id:'K-V01',name:'ปรากฏการณ์โฟโตอิเล็กทริก (สาธิต)',course:'กิจกรรมห้องเรียนพิเศษ วมว.',box:'PH204 · ตู้ D1 (ล็อก)',sets:1,items:['6665-050-0001/60']},
+];
+function seed(){
+ const NOLBL=['6625-010-0001/49','7440-001-0009/53','6625-001-0040/55','6130-003-0002/52'];
+ const items=RAW.map(r=>{const lbl=!/ระเบียง/.test(r[7])&&!NOLBL.includes(r[0]);return {no:r[0],name:r[1],cat:+r[2],model:r[3],year:r[4],price:r[5],room:r[6],cab:r[7],box:r[8],status:r[9],cond:r[10],lbl,
+  hist:[{d:dd(-400),t:'นำเข้าจากไฟล์ทะเบียน Excel เดิม'},...(lbl?[{d:dd(-210),t:'ติดฉลากเลขครุภัณฑ์และ QR, จัดเก็บเข้าตำแหน่ง '+r[7]}]:[])]}});
+ const reqs=[
+  {id:'R-0418',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PH101',n:32,use:dd(2),ret:dd(2),items:['6625-060-0012/64','6625-060-0013/64'],kits:['K-M03'],status:'รออนุมัติ',note:'ใช้ 13:00–16:00'},
+  {id:'R-0417',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 1',room:'PH201',n:28,use:dd(1),ret:dd(1),items:['6625-010-0004/59','6625-011-0006/63'],kits:['K-L01'],status:'อนุมัติแล้ว',note:''},
+  {id:'R-0416',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 1',room:'PH102',n:30,use:dd(0),ret:dd(0),items:['6650-030-0008/63'],kits:['K-O01'],status:'กำลังยืม',note:''},
+  {id:'R-0415',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PH101',n:30,use:dd(-1),ret:dd(0),items:['6625-020-0016/60'],kits:['K-M01'],status:'กำลังยืม',note:''},
+  {id:'R-0412',by:'ผศ.ดร.กิตติ พรหมวงศ์',course:'กิจกรรมห้องเรียนพิเศษ วมว.',sec:'ค่าย ม.5',room:'PH201',n:40,use:dd(-6),ret:dd(-4),items:['6625-001-0013/57','6130-003-0007/60'],kits:['K-L02'],status:'กำลังยืม',note:'ยืมออกนอกห้อง'},
+  {id:'R-0408',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PH201',n:27,use:dd(-12),ret:dd(-10),rett:'12:00',items:['6625-001-0031/61'],kits:[],status:'กำลังยืม',note:'ยืมไปใช้ในงานวิจัยนักศึกษา'},
+  {id:'R-0409',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PH101',n:32,use:dd(-7),ret:dd(-7),items:['6625-020-0021/61'],kits:['K-M02'],status:'คืนแล้ว',note:'คืนครบ สภาพดี'},
+  {id:'R-0405',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 2',room:'PH102',n:29,use:dd(-9),ret:dd(-9),back:dd(-6),items:['6685-040-0004/56'],kits:[],status:'คืนแล้ว',note:'คืนพร้อมแจ้งชำรุด'},
+  {id:'R-0401',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PH101',n:30,use:dd(-14),ret:dd(-14),items:['6625-020-0022/61'],kits:[],status:'คืนแล้ว',note:''},
+  {id:'R-0398',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PH201',n:27,use:dd(-15),ret:dd(-15),items:['6130-003-0002/52'],kits:[],status:'ไม่อนุมัติ',note:'เครื่องส่งซ่อม ใช้ GPS-3030 แทน'},
+ ];
+ const repairs=[
+  {id:'M-071',no:'6130-003-0002/52',issue:'ไม่มีแรงดันออกที่ช่อง AC',by:'คุณวรรณา ศรีสุข',d:dd(-20),status:'กำลังซ่อม',cost:3500},
+  {id:'M-074',no:'6685-040-0004/56',issue:'ไดอัลเกจค้าง อ่านค่าไม่ได้',by:'อ.ดร.สุดารัตน์ บุญมา',d:dd(-9),status:'แจ้งแล้ว',cost:0},
+  {id:'M-075',no:'6625-002-0005/62',issue:'เข็มไม่กลับศูนย์',by:'อ.ดร.ปกรณ์ แสงทอง',d:dd(-3),status:'แจ้งแล้ว',cost:0},
+  {id:'M-063',no:'6625-010-0001/49',issue:'จอภาพไม่แสดงผล อะไหล่เลิกผลิต',by:'คุณวรรณา ศรีสุข',d:dd(-90),status:'ซ่อมไม่ได้ เสนอจำหน่าย',cost:0},
+  {id:'M-060',no:'7440-001-0009/53',issue:'เมนบอร์ดเสีย',by:'คุณวรรณา ศรีสุข',d:dd(-120),status:'ซ่อมไม่ได้ เสนอจำหน่าย',cost:0},
+  {id:'M-052',no:'6625-020-0011/58',issue:'ปั๊มลมเสียงดัง',by:'อ.ดร.ปกรณ์ แสงทอง',d:dd(-150),status:'ซ่อมเสร็จ',cost:1800},
+ ];
+ const audit={year:BY,counted:['6625-001-0012/57','6625-001-0014/57','6625-001-0031/61','6130-003-0008/60','6625-010-0003/59','6625-010-0004/59','6625-011-0006/63','6625-020-0011/58','6625-020-0015/60','6625-020-0021/61','6625-020-0022/61','6625-020-0030/54','7440-001-0021/62','6625-060-0012/64','6625-060-0013/64','6650-030-0002/59','6650-030-0005/62','6650-030-0009/55','6685-040-0003/56','6685-040-0010/64','6665-050-0001/60'],missing:['6625-020-0040/52']};
+ items.find(i=>i.no==='6625-001-0031/61').status='ถูกยืม';
+ return {items,reqs,repairs,audit,kits:KITS0,cart:[],role:'guest',view:{}};
+}
+const KEY='physAssetMock.v4';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.items)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const item=no=>S.items.find(i=>i.no===no);
+const kit=id=>S.kits.find(k=>k.id===id);
+
+/* ---------- small renderers ---------- */
+const stTag=s=>`<span class="tag ${{'ว่าง':'t-ok','ถูกยืม':'t-info','จองแล้ว':'t-warn','ส่งซ่อม':'t-bad','รอจำหน่าย':'t-bad'}[s]||''}">${esc(s)}</span>`;
+const cdTag=c=>`<span class="tag ${{'ดี':'t-ok','พอใช้':'t-warn','ชำรุด':'t-bad'}[c]||''}">${esc(c)}</span>`;
+const rqTag=s=>`<span class="tag ${{'รออนุมัติ':'t-warn','อนุมัติแล้ว':'t-info','กำลังยืม':'t-info','คืนแล้ว':'t-ok','ไม่อนุมัติ':'t-bad','เกินกำหนด':'t-bad'}[s]||''}">${esc(s)}</span>`;
+const mtTag=s=>`<span class="tag ${{'แจ้งแล้ว':'t-warn','กำลังซ่อม':'t-info','ซ่อมเสร็จ':'t-ok'}[s]||'t-bad'}">${esc(s)}</span>`;
+const isLate=r=>r.status==='กำลังยืม'&&pd(r.ret)<today;
+const lateDays=r=>Math.round((today-pd(r.ret))/864e5);
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const sentMails=r=>{if(!isLate(r))return[];const a=[];for(let k=1;k<=lateDays(r);k+=3)a.push(addD(r.ret,k));return a};
+const lastWeek=()=>{const d=new Date(today);const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd-7);const mon=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return[mon,addD(mon,6),addD(mon,14)]};
+const rqStatus=r=>isLate(r)?'เกินกำหนด':r.status;
+const loc=i=>`<div class="path"><span>อาคารฟิสิกส์</span><b>›</b><span>${esc(i.room)} ${esc(ROOMS[i.room]||'')}</span><b>›</b><span>${esc(i.cab)}</span>${i.box&&i.box!=='—'?`<b>›</b><span>${esc(i.box)}</span>`:''}</div>`;
+const age=i=>BY-i.year;
+const BASE=/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'https://example.org/asset/';
+const qrLink=id=>id; // QR เก็บเลขทะเบียนครุภัณฑ์ (หรือรหัสกล่อง K-xxx) ตรง ๆ
+function parseQR(t){t=String(t||'').trim();let m=t.match(/#a-(\d{4}-\d{3}-\d{4})-(\d{2})/);if(m)return{no:m[1]+'/'+m[2]};
+ m=t.match(/(?:#k-|^)(K-[A-Z]\d+)$/);if(m)return{kit:m[1]};m=t.match(/\d{4}-\d{3}-\d{4}\/\d{2}/);return{no:m?m[0]:t}}
+function qr(id){const text=qrLink(id);
+ if(typeof qrcode!=='function')return `<svg viewBox="0 0 10 10" aria-label="QR"><rect width="10" height="10" fill="#fff"/><text x="5" y="6" font-size="2" text-anchor="middle">QR</text></svg>`;
+ const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let r='';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`M${x} ${y}h1v1h-1z`;
+ return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR ของ ${esc(id)}"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${r}" fill="#000"/></svg>`}
+/* QR reading: image file or live camera, decoded with jsQR */
+function decodeCanvas(c){const x=c.getContext('2d',{willReadFrequently:true});const d=x.getImageData(0,0,c.width,c.height);return typeof jsQR==='function'?jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'}):null}
+async function readQRFile(f){const url=URL.createObjectURL(f);try{const img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url});
+ for(const max of [1400,900,600,2000]){const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const r=decodeCanvas(c);if(r)return r.data}
+ return null}finally{URL.revokeObjectURL(url)}}
+let cam=null;
+function stopCam(){if(cam){cam.stream.getTracks().forEach(t=>t.stop());cancelAnimationFrame(cam.raf);cam=null}}
+async function startCam(){const box=$('#camBox'),msg=$('#camMsg');
+ if(!navigator.mediaDevices?.getUserMedia){msg.textContent='เบราว์เซอร์นี้เปิดกล้องสดไม่ได้ ใช้ปุ่ม "ถ่ายรูป QR" แทน';return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.srcObject=stream;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:14px';
+  box.querySelector('svg')?.remove();box.prepend(v);await v.play();msg.textContent='ส่องกล้องไปที่ฉลาก QR';
+  const c=document.createElement('canvas');cam={stream,raf:0};
+  const tick=()=>{if(!cam)return;if(v.readyState>=2){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c);if(r){stopCam();gotQR(r.data);return}}cam.raf=requestAnimationFrame(tick)};tick();
+ }catch(e){scan.blocked=true;scan();toast('หน้านี้เปิดกล้องสดไม่ได้ ใช้ "ถ่ายรูป QR" แทน')}}
+function gotQR(t){const r=parseQR(t);if(r.kit){showKit(r.kit);return}openNo(r.no)}
+function showKit(id){const k=kit(id);if(!k){scan(`${id} ไม่พบชุดอุปกรณ์นี้`);return}
+ open(`<span class="num" style="display:block;font-size:24px">${esc(k.id)}</span>ชุด ${esc(k.name)}`,`<p style="margin-top:0">${esc(k.course)} · ${esc(k.box)} · ${k.sets} ชุด</p><div class="scroll"><table><tbody>${k.items.map(item).filter(Boolean).map(i=>`<tr class="click" data-item="${esc(i.no)}" tabindex="0"><td><b class="num">${esc(i.no)}</b><span class="sub">${esc(i.name)}</span></td><td>${avTag(i)}</td></tr>`).join('')}</tbody></table></div>`,`<button class="btn" data-close>ปิด</button>`)}
+function bars(rows,max,color='var(--g)'){return `<div class="bars">${rows.map(([l,v,t])=>`<div class="bar"><span>${esc(l)}</span><span class="tr"><i style="width:${max?v/max*100:0}%;background:${color}"></i></span><span class="n">${esc(t??fmt(v))}</span></div>`).join('')}</div>`}
+function toast(t,undo){const b=$('#toastBox');toast.undo=undo;b.innerHTML=`<div class="toast row" role="status" style="gap:14px;flex-wrap:nowrap">${esc(t)}${undo?'<button class="btn sm" id="undo" style="background:transparent;color:inherit;border-color:currentColor">เลิกทำ</button>':''}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>{b.innerHTML='';toast.undo=null},undo?8000:3200)}
+
+/* ---------- menus ---------- */
+const IC={
+ home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',kit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',wrench:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/>',box:'<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
+ qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',alert:'<path d="M12 3 2 21h20zM12 10v5M12 18v.5"/>',inbox:'<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const MENU={
+ guest:[['search','ค้นหาครุภัณฑ์','search'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit']],
+ teacher:[['t-home','หน้าหลัก','home'],['search','ค้นหาครุภัณฑ์','search'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit'],['t-reqs','คำขอยืมของฉัน','list'],['t-report','แจ้งชำรุด','alert']],
+ staff:[['s-home','งานวันนี้','inbox'],['s-reqs','จัดการคำขอยืม-คืน','list'],['s-assets','ทะเบียนครุภัณฑ์','box'],['s-store','ตำแหน่งจัดเก็บ','kit'],['s-repair','ซ่อมบำรุง','wrench'],['s-audit','ตรวจนับประจำปี','qr']],
+ exec:[['e-home','ภาพรวม','chart'],['e-overdue','รายงานยืมเกินกำหนด','inbox'],['e-cond','สภาพและแผนทดแทน','alert'],['e-use','การใช้งานตามรายวิชา','list'],['e-audit','ผลตรวจนับประจำปี','qr'],['search','ค้นหาครุภัณฑ์','search']]};
+const badge=v=>{if(v==='s-home'||v==='s-reqs'){const n=S.reqs.filter(r=>r.status==='รออนุมัติ').length;return n?`<span class="badge">${n}</span>`:''}
+ if(v==='e-overdue'){const n=S.reqs.filter(isLate).length;return n?`<span class="badge">${n}</span>`:''}
+ if(v==='s-repair'){const n=S.repairs.filter(r=>r.status==='แจ้งแล้ว').length;return n?`<span class="badge">${n}</span>`:''}return ''};
+
+function render(){
+ const role=S.role,menu=MENU[role];
+ let v=S.view[role];if(!menu.some(m=>m[0]===v))v=S.view[role]=menu[0][0];
+ document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+ $('#who').innerHTML=`<b>${esc(USERS[role].name)}</b>${esc(USERS[role].mail||USERS[role].pos)}`;
+ $('#authBtn').textContent=role==='guest'?'เข้าสู่ระบบด้วย Google':'ออกจากระบบ';
+ $('#nav').innerHTML=menu.map(([id,l,i])=>`<button data-go="${id}" ${id===v?'aria-current="true"':''}>${ico(i)}<span>${l}</span>${badge(id)}</button>`).join('')+
+  `<div class="navfoot">${role==='guest'?'โหมดสาธารณะ: ดูข้อมูลได้อย่างเดียว ยืม แจ้งชำรุด และแก้ไขต้องเข้าสู่ระบบด้วยบัญชี @ubu.ac.th<br><br>':''}ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่างสำหรับ mockup<br><button id="reset">รีเซ็ตข้อมูลตัวอย่าง</button></div>`;
+ $('#main').innerHTML=(V[v]||V.search)();
+ const c=$('#cart');if(role==='teacher'&&S.cart.length){c.hidden=false;c.textContent=`รายการที่จะยืม (${S.cart.length}) · ยื่นคำขอ`}else c.hidden=true;
+ save();
+}
+const go=v=>{S.view[S.role]=v;render();$('#main').scrollIntoView({block:'start'})};
+
+/* ---------- views ---------- */
+const V={};
+function filterBar(){const f=S.f||(S.f={q:'',cat:'',room:'',st:''});
+ return `<div class="filters"><input id="fq" type="search" placeholder="ค้นหาชื่อ เลขครุภัณฑ์ ยี่ห้อ/รุ่น…" value="${esc(f.q)}" aria-label="ค้นหา">
+ <select id="fcat" aria-label="หมวดหมู่"><option value="">ทุกหมวดหมู่</option>${CATS.map((c,i)=>`<option value="${i}" ${f.cat===String(i)?'selected':''}>${c}</option>`).join('')}</select>
+ <select id="froom" aria-label="ห้อง"><option value="">ทุกห้อง</option>${Object.keys(ROOMS).map(r=>`<option ${f.room===r?'selected':''}>${r}</option>`).join('')}</select>
+ <select id="fst" aria-label="สถานะ"><option value="">${priv()?'ทุกสถานะ':'ทุกความพร้อม'}</option>${(priv()?ST:AV).map(s=>`<option ${f.st===s?'selected':''}>${s}</option>`).join('')}</select></div>`}
+function filtered(){const f=S.f||{};const q=(f.q||'').toLowerCase();
+ return S.items.filter(i=>(!q||(i.no+i.name+i.model).toLowerCase().includes(q))&&(f.cat===''||f.cat==null||i.cat===+f.cat)&&(!f.room||i.room===f.room)&&(!f.st||(priv()?i.status===f.st:avail(i)[0]===f.st)))}
+const active=no=>S.reqs.find(r=>r.items.includes(no)&&['อนุมัติแล้ว','กำลังยืม'].includes(r.status));
+function avail(i){const r=active(i.no);
+ if(i.status==='ส่งซ่อม'||i.status==='รอจำหน่าย'||i.cond==='ชำรุด')return['ไม่พร้อมใช้','t-bad',i.status==='รอจำหน่าย'?'รอจำหน่าย':i.status==='ส่งซ่อม'?'ชำรุด อยู่ระหว่างซ่อม':'ชำรุด รอซ่อม'];
+ if(i.status==='ถูกยืม')return['ถูกยืมอยู่','t-info',r?(pd(r.ret)<today?'เลยกำหนดคืน ':'คืน ')+th(r.ret):''];
+ if(i.status==='จองแล้ว')return['จองแล้ว','t-warn',r?'ใช้ '+th(r.use):''];
+ return['พร้อมให้ยืม','t-ok',i.cond==='พอใช้'?'สภาพพอใช้':'']}
+const avTag=i=>{const[a,c,d]=avail(i);return `<span class="tag ${c}">${a}</span>${d?`<span class="sub">${esc(d)}</span>`:''}`};
+function itemTable(list,staff,crud){if(!list.length)return `<div class="empty">ไม่พบครุภัณฑ์ตามเงื่อนไข</div>`;
+ if(!staff)return `<div class="scroll"><table class="stack"><thead><tr><th>ครุภัณฑ์</th><th>ที่เก็บ</th><th>ความพร้อม</th></tr></thead><tbody>
+ ${list.map(i=>`<tr class="click" data-item="${esc(i.no)}" tabindex="0"><td><b>${esc(i.name)}</b><span class="sub"><b class="num" style="color:var(--ink)">${esc(i.no)}</b> · ${esc(CATS[i.cat])}</span></td><td>${esc(i.room)} ${esc(ROOMS[i.room])}<span class="sub">${esc(i.cab)}${i.box!=='—'?' · '+esc(i.box):''}</span></td><td>${avTag(i)}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>ครุภัณฑ์</th><th>หมวดหมู่</th><th>ที่เก็บ</th><th>สถานะ</th><th>สภาพ</th>${staff?'<th>ราคา</th>':''}${crud?'<th>ฉลาก QR</th><th>จัดการ</th>':''}</tr></thead><tbody>
+ ${list.map(i=>`<tr class="click" data-item="${esc(i.no)}" tabindex="0"><td><b class="num">${esc(i.no)}</b><span class="sub" style="color:var(--ink)">${esc(i.name)}</span><span class="sub">${esc(i.model)}</span></td><td>${esc(CATS[i.cat])}</td><td>${esc(i.room)}<span class="sub">${esc(i.cab)}${i.box!=='—'?' · '+esc(i.box):''}</span></td><td>${stTag(i.status)}</td><td>${cdTag(i.cond)}</td>${staff?`<td class="num">${fmt(i.price)}</td>`:''}${crud?`<td>${i.lbl?'<span class="tag t-ok">ติดแล้ว</span>':'<span class="tag t-warn">ยังไม่ติด</span>'}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-edit="${esc(i.no)}">แก้ไข</button><button class="btn sm danger" data-del="${esc(i.no)}">ลบ</button></div></td>`:''}</tr>`).join('')}</tbody></table></div>`}
+const priv=()=>S.role==='staff'||S.role==='exec';
+const guestBox=()=>S.role==='guest'?`<div class="card row" style="background:var(--mist);border:0;margin-bottom:16px;justify-content:space-between"><span>หน้านี้เปิดดูได้โดยไม่ต้องเข้าสู่ระบบ หากต้องการยืมอุปกรณ์ ให้เข้าสู่ระบบด้วยบัญชี Google ของมหาวิทยาลัย (@ubu.ac.th)</span><button class="btn pri" data-login>เข้าสู่ระบบด้วย Google</button></div>`:'';
+V.search=()=>{const l=filtered();return `<h1>ค้นหาครุภัณฑ์</h1><p class="lead">สืบค้นครุภัณฑ์ออนไลน์ ดูตำแหน่งจัดเก็บ สถานะ และสภาพล่าสุด หรือสแกน QR ที่ติดบนอุปกรณ์เพื่อเปิดหน้านี้</p>${guestBox()}${filterBar()}<p class="sub" style="margin-bottom:8px">พบ <b class="num" id="cnt">${l.length}</b> รายการ</p><div id="tbl">${itemTable(l,priv())}</div>`};
+
+/* teacher */
+const mine=()=>S.reqs.filter(r=>r.by===USERS.teacher.name);
+V['t-home']=()=>{const m=mine(),act=m.filter(r=>['รออนุมัติ','อนุมัติแล้ว','กำลังยืม'].includes(r.status));
+ const up=act.filter(r=>r.use>=dd(0)).sort((a,b)=>a.use<b.use?-1:1);const next=up[0]||act[0];
+ return `<h1>สวัสดี ${esc(USERS.teacher.name)}</h1><p class="lead">ยืมชุดอุปกรณ์สำหรับคาบปฏิบัติการได้ล่วงหน้าอย่างน้อย 1 วันทำการ เจ้าหน้าที่จะเตรียมของไว้ที่ห้องเรียนตามคำขอ</p>
+ <div class="hero"><div><h2>${next&&next.use>=dd(0)?'คาบปฏิบัติการถัดไป':'คำขอที่ยังไม่ปิด'}</h2>${next?`<p style="font-size:22px;font-weight:600;margin:0">${esc(next.course)} · ${esc(next.sec)}</p><p class="lead" style="margin:4px 0 12px">${th(next.use)} · ห้อง ${esc(next.room)} · นักศึกษา ${next.n} คน</p>${rqTag(rqStatus(next))}<p style="margin-top:12px">${next.kits.map(k=>esc(kit(k)?.name||k)).join(', ')||next.items.map(n=>esc(item(n)?.name)).join(', ')}</p>`:'<p>ยังไม่มีคำขอยืมที่กำลังดำเนินการ</p>'}</div>
+ <div style="align-self:center"><button class="btn pri" style="width:100%;min-height:56px;font-size:17px" data-go="t-kits">ยืมอุปกรณ์สำหรับคาบปฏิบัติการ</button><p class="sub" style="margin-top:10px">เลือกชุดตามรายวิชา ระบบเช็กความพร้อมให้ในวันที่ใช้</p></div></div>
+ <h2>คำขอล่าสุด</h2>${reqTable(m.slice(0,4),false)}`};
+V['t-kits']=()=>{const byC=COURSES.map(c=>[c,S.kits.filter(k=>k.course===c)]);
+ return `<h1>ชุดอุปกรณ์ตามรายวิชา</h1><p class="lead">อุปกรณ์ถูกจัดเป็นกล่องตามการทดลองของแต่ละรายวิชา เลือกทั้งชุดได้ในครั้งเดียว</p>${guestBox()}
+ ${byC.map(([c,ks])=>`<h2 style="margin-top:22px">${esc(c)}</h2><div class="kits">${ks.map(k=>{const its=k.items.map(item).filter(Boolean);const ok=its.filter(i=>i.status==='ว่าง'&&i.cond!=='ชำรุด').length;const inCart=S.cart.includes('kit:'+k.id);
+  return `<div class="kit"><div class="top"><span class="kq" title="QR ประจำกล่อง" data-kitqr="${esc(k.id)}">${qr(k.id)}</span><small class="num">${esc(k.id)} · ${k.sets} ชุด</small><b>${esc(k.name)}</b></div><div class="body"><span class="sub">${esc(k.box)}</span><ul>${its.map(i=>`<li>${esc(i.name)} ${i.status!=='ว่าง'||i.cond==='ชำรุด'?`<span class="tag t-warn">${esc(i.cond==='ชำรุด'?'ชำรุด':i.status)}</span>`:''}</li>`).join('')}</ul><span class="tag ${ok===its.length?'t-ok':'t-warn'}">พร้อมใช้ ${ok}/${its.length} รายการ</span>${S.role==='guest'?'':`<button class="btn ${inCart?'':'pri'}" data-kit="${esc(k.id)}">${inCart?'เอาออกจากรายการ':'เพิ่มลงรายการยืม'}</button>`}</div></div>`}).join('')}</div>`).join('')}`};
+V['t-reqs']=()=>`<h1>คำขอยืมของฉัน</h1><p class="lead">ติดตามสถานะคำขอ ตั้งแต่ยื่นคำขอจนคืนอุปกรณ์ครบ</p>${reqTable(mine(),false,true)}`;
+V['t-report']=()=>`<h1>แจ้งอุปกรณ์ชำรุด</h1><p class="lead">แจ้งเมื่อพบอุปกรณ์เสียระหว่างคาบปฏิบัติการ เจ้าหน้าที่แลปจะได้รับแจ้งทันที</p>
+ <form id="repForm" class="card" style="max-width:640px"><label>เลขครุภัณฑ์<select id="repNo" required>${S.items.map(i=>`<option value="${esc(i.no)}">${esc(i.no)} · ${esc(i.name)}</option>`).join('')}</select></label>
+ <label>อาการที่พบ<textarea id="repIssue" rows="3" required placeholder="เช่น หน้าจอไม่แสดงผล สายวัดขาด"></textarea></label>
+ <label>ความเร่งด่วน<select id="repUrg"><option>ใช้ในคาบถัดไป ต้องการด่วน</option><option>ไม่เร่งด่วน</option></select></label>
+ <label>แนบรูปถ่าย (ไม่บังคับ)<input id="repPic" type="file" accept="image/*"></label><button class="btn pri">ส่งแจ้งชำรุด</button></form>
+ <h2 style="margin-top:28px">รายการที่ฉันแจ้ง</h2>${repTable(S.repairs.filter(r=>r.by===USERS.teacher.name),false)}`;
+
+/* requests */
+function reqTable(list,staff,steps){if(!list.length)return `<div class="empty">ยังไม่มีคำขอ</div>`;
+ const flow=['รออนุมัติ','อนุมัติแล้ว','กำลังยืม','คืนแล้ว'];
+ return `<div class="scroll"><table class="stack"><thead><tr><th>เลขที่</th>${staff?'<th>ผู้ยืม</th>':''}<th>รายวิชา</th><th>วันใช้ / กำหนดคืน</th><th>อุปกรณ์</th><th>สถานะ</th>${staff?'<th>ดำเนินการ</th>':''}</tr></thead><tbody>
+ ${list.map(r=>{const s=rqStatus(r);const idx=flow.indexOf(r.status);return `<tr><td class="num"><b>${esc(r.id)}</b></td>${staff?`<td>${esc(r.by)}</td>`:''}<td>${esc(r.course)}<span class="sub">${esc(r.sec)} · ${esc(r.room)} · ${r.n} คน</span></td><td>${th(r.use)}<span class="sub">คืน ${th(r.ret)} ${esc(r.rett||'16:30')}${r.back?` · คืนจริง ${th(r.back)}`:''}</span></td>
+ <td>${r.kits.map(k=>`<span class="tag">${esc(kit(k)?.name||k)}</span> `).join('')}<span class="sub">${r.items.length} รายการ${r.note&&r.status!=='ไม่อนุมัติ'?' · '+esc(r.note):''}</span></td><td>${rqTag(s)}${isLate(r)?`<span class="sub" style="color:var(--bad)">เกิน ${lateDays(r)} วัน · <a href="#" data-mail="${esc(r.id)}">อีเมลแจ้งแล้ว ${sentMails(r).length} ครั้ง</a></span>`:''}${r.status==='ไม่อนุมัติ'&&r.note?`<span class="sub" style="color:var(--bad)">เหตุผล: ${esc(r.note)}</span>`:''}${steps&&idx>=0?`<div class="steps">${flow.map((f,i)=>`<span class="${i<=idx?'on':''}">${f}</span>`).join('')}</div>`:''}</td>
+ ${staff?`<td><div class="row" style="gap:6px">${r.status==='รออนุมัติ'?`<button class="btn sm pri" data-act="approve" data-r="${r.id}">อนุมัติ</button><button class="btn sm danger" data-act="reject" data-r="${r.id}">ไม่อนุมัติ</button>`:r.status==='อนุมัติแล้ว'?`<button class="btn sm dark" data-act="out" data-r="${r.id}">ส่งมอบอุปกรณ์</button>`:r.status==='กำลังยืม'?`<button class="btn sm pri" data-act="in" data-r="${r.id}">รับคืน</button>`:'<span class="sub">—</span>'}</div></td>`:''}</tr>`}).join('')}</tbody></table></div>`}
+
+/* staff */
+V['s-home']=()=>{const T=[];S.reqs.forEach(r=>{
+ if(isLate(r))T.push([0,'t-bad','เกินกำหนดคืน '+Math.round((today-pd(r.ret))/864e5)+' วัน','in','รับคืน',r]);
+ else if(r.status==='รออนุมัติ')T.push([1,'t-warn','รออนุมัติ','approve','อนุมัติ',r]);
+ else if(r.status==='อนุมัติแล้ว')T.push([2,'t-info','ส่งมอบ '+th(r.use),'out','ส่งมอบอุปกรณ์',r]);
+ else if(r.status==='กำลังยืม'&&r.ret===dd(0))T.push([3,'t-info','ครบกำหนดคืนวันนี้','in','รับคืน',r])});
+ T.sort((a,b)=>a[0]-b[0]||(a[5].use<b[5].use?-1:1));
+ return `<h1>${T.length?`งานที่ต้องทำ ${T.length} รายการ`:'ไม่มีงานค้างวันนี้'}</h1><p class="lead">${th(dd(0))} · เรียงจากเร่งด่วนที่สุด ทำทีละรายการจากบนลงล่าง</p>
+ ${T.length?`<div class="grid" style="gap:10px">${T.map(([,c,l,a,b,r])=>`<div class="card row" style="padding:14px 16px;justify-content:space-between"><div style="flex:1 1 260px"><span class="tag ${c}">${l}</span> <b class="num">${esc(r.id)}</b><div>${esc(r.course)} · ${esc(r.sec)} · ห้อง ${esc(r.room)}</div><span class="sub">${esc(r.by)} · ${r.kits.map(k=>esc(kit(k)?.name||k)).join(', ')||r.items.length+' รายการ'}</span></div><div class="row" style="gap:8px">${a==='approve'?`<button class="btn sm danger" data-act="reject" data-r="${r.id}">ไม่อนุมัติ</button>`:''}${isLate(r)?`<button class="btn sm" data-mail="${r.id}">อีเมลที่ส่ง</button>`:''}<button class="btn ${a==='approve'||a==='in'?'pri':'dark'}" data-act="${a}" data-r="${r.id}">${b}</button></div></div>`).join('')}</div>`:'<div class="empty">ทุกคำขอดำเนินการครบแล้ว</div>'}
+ <p class="note">คำขออื่นทั้งหมดอยู่ในเมนู <a href="#" data-go="s-reqs">จัดการคำขอยืม-คืน</a></p>`};
+V['s-reqs']=()=>{const t=S.rf||'all';const L={all:'ทั้งหมด','รออนุมัติ':'รออนุมัติ','อนุมัติแล้ว':'รอส่งมอบ','กำลังยืม':'กำลังยืม','คืนแล้ว':'คืนแล้ว'};
+ const list=t==='all'?S.reqs:S.reqs.filter(r=>r.status===t);
+ return `<h1>จัดการคำขอยืม-คืน</h1><p class="lead">อนุมัติคำขอ ส่งมอบอุปกรณ์ และรับคืนพร้อมบันทึกสภาพ สถานะครุภัณฑ์จะอัปเดตทุกครั้งที่คืนสำเร็จ</p><p class="sub" style="margin:-12px 0 16px">สิทธิ์อนุมัติ / ไม่อนุมัติคำขอยืมเป็นของเจ้าหน้าที่แลปเท่านั้น การไม่อนุมัติต้องแนบเหตุผล และผู้ยืมจะเห็นเหตุผลนั้นในคำขอของตน</p>
+ <div class="row" style="margin-bottom:14px">${Object.entries(L).map(([k,l])=>`<button class="btn sm ${t===k?'dark':''}" data-rf="${k}">${l}</button>`).join('')}</div>${reqTable(list,true)}`};
+V['s-assets']=()=>{const l=filtered(),I=S.items,n=I.length,inKit=I.filter(i=>i.box!=='—'||S.kits.some(k=>k.items.includes(i.no))).length,lb=I.filter(i=>i.lbl).length,un=n-lb,ct=S.audit.counted.filter(no=>item(no)).length;
+ const steps=[['1. นำเข้าทะเบียน','จาก Excel หรือกรอกเอง',n,685],['2. จัดเข้าชุด/กล่องตามรายวิชา','',inKit,n],['3. ติดฉลากเลขครุภัณฑ์ + QR','',lb,n],['4. ตรวจนับประจำปี '+S.audit.year,'สแกน QR',ct,n]];
+ return `<h1>ทะเบียนครุภัณฑ์</h1><p class="lead">ทุกรายการมีเลขครุภัณฑ์และ QR ของตัวเอง สแกน QR บนฉลากเพื่อเปิดข้อมูลได้ทันที</p>
+ <div class="grid g4" style="margin-bottom:18px">${steps.map(([a,b,x,y])=>`<div class="stat"><div class="l" style="color:var(--ink);font-weight:600">${a}</div><div class="v" style="font-size:26px">${x}<span style="font-size:16px"> / ${y}</span></div><div class="prog" style="margin:6px 0"><i style="width:${y?x/y*100:0}%"></i></div>${b?`<div class="l">${b}</div>`:''}</div>`).join('')}</div>
+ <div class="row" style="margin-bottom:14px"><button class="btn pri" id="addItem">เพิ่มครุภัณฑ์</button><label class="btn" style="margin:0;display:inline-flex;align-items:center">นำเข้าจากไฟล์ Excel<input id="xls" type="file" accept=".xlsx,.xls,.csv" hidden></label><button class="btn" id="printQR" ${un?'':'disabled'}>พิมพ์ฉลากที่ยังไม่ติด (${un})</button><button class="btn" id="scanBtn2">สแกน QR</button></div>
+ ${filterBar()}<div id="tbl">${itemTable(l,true,true)}</div>`};
+V['s-store']=()=>`<h1>ตำแหน่งจัดเก็บ</h1><p class="lead">อุปกรณ์จัดเก็บเป็นห้อง › ตู้ › กล่อง ตามรายวิชา รายการที่ยังวางไว้นอกตู้ถูกไฮไลต์ให้ย้ายเข้าที่</p>
+ <div class="grid g2">${Object.entries(ROOMS).map(([r,n])=>{const its=S.items.filter(i=>i.room===r);const cabs=[...new Set(its.map(i=>i.cab))];
+  return `<div class="card"><h2>${r} <span class="sub" style="display:inline">${esc(n)}</span></h2><p class="sub">${its.length} รายการ · ${cabs.length} จุดเก็บ</p>
+  ${cabs.map(c=>{const ci=its.filter(i=>i.cab===c);const bad=/ระเบียง|โต๊ะ/.test(c);return `<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer;min-height:32px"><b>${esc(c)}</b> <span class="sub" style="display:inline">${ci.length} รายการ</span> ${bad&&/ระเบียง/.test(c)?'<span class="tag t-bad">ควรย้ายเข้าตู้</span>':''}</summary><ul style="margin:6px 0;padding-left:18px;font-size:14px">${ci.map(i=>`<li><a href="#" data-item="${esc(i.no)}">${esc(i.name)}</a> <span class="sub" style="display:inline">${esc(i.box!=='—'?i.box:'')}</span></li>`).join('')}</ul></details>`}).join('')}</div>`}).join('')}</div>`;
+function repTable(list,staff){if(!list.length)return `<div class="empty">ไม่มีรายการ</div>`;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>เลขที่</th><th>ครุภัณฑ์</th><th>อาการ</th><th>แจ้งโดย</th><th>สถานะ</th>${staff?'<th>ดำเนินการ</th>':''}</tr></thead><tbody>${list.map(r=>{const i=item(r.no);return `<tr><td class="num">${esc(r.id)}<span class="sub">${th(r.d)}</span></td><td><a href="#" data-item="${esc(r.no)}">${esc(i?.name||r.no)}</a><span class="sub num">${esc(r.no)}</span></td><td>${esc(r.issue)}${r.cost?`<span class="sub">ค่าซ่อม ${baht(r.cost)}</span>`:''}</td><td>${esc(r.by)}</td><td>${mtTag(r.status)}</td>
+ ${staff?`<td><select class="mt" data-m="${r.id}" aria-label="เปลี่ยนสถานะ ${esc(r.id)}">${['แจ้งแล้ว','กำลังซ่อม','ซ่อมเสร็จ','ซ่อมไม่ได้ เสนอจำหน่าย'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}</select></td>`:''}</tr>`}).join('')}</tbody></table></div>`}
+V['s-repair']=()=>`<h1>ซ่อมบำรุง</h1><p class="lead">รับแจ้งชำรุดจากอาจารย์และจากการรับคืน ติดตามการซ่อม และส่งรายการที่ซ่อมไม่ได้ให้ผู้บริหารพิจารณาจำหน่าย</p>${repTable(S.repairs,true)}`;
+V['s-audit']=()=>{const a=S.audit,tot=S.items.length,c=a.counted.length;
+ return `<h1>ตรวจนับครุภัณฑ์ประจำปี ${a.year}</h1><p class="lead">สแกน QR บนฉลากครุภัณฑ์ หรือพิมพ์เลขครุภัณฑ์ ระบบจะบันทึกว่าพบที่ตำแหน่งใด</p>
+ <div class="hero"><div><div class="stat hot" style="margin-bottom:12px"><div class="v">${c} / ${tot}</div><div class="l">ตรวจพบแล้ว ${Math.round(c/tot*100)}%</div></div><div class="prog"><i style="width:${c/tot*100}%"></i></div>
+ <form id="scanForm" class="row" style="margin-top:16px;flex-wrap:nowrap"><input id="scanIn" list="allNo" placeholder="สแกนหรือพิมพ์เลขครุภัณฑ์" aria-label="เลขครุภัณฑ์"><button class="btn dark">บันทึก</button></form><datalist id="allNo">${S.items.filter(i=>!a.counted.includes(i.no)).map(i=>`<option value="${esc(i.no)}">${esc(i.name)}</option>`).join('')}</datalist></div>
+ <div>${bars(Object.keys(ROOMS).map(r=>{const t=S.items.filter(i=>i.room===r);const k=t.filter(i=>a.counted.includes(i.no)).length;return[r+' '+ROOMS[r],k,k+'/'+t.length]}),Math.max(...Object.keys(ROOMS).map(r=>S.items.filter(i=>i.room===r).length)))}</div></div>
+ <h2>ยังไม่พบ (${tot-c})</h2>${itemTable(S.items.filter(i=>!a.counted.includes(i.no)),true)}`};
+
+/* exec */
+V['e-home']=()=>{const I=S.items,val=I.reduce((s,i)=>s+i.price,0);const cnt=c=>I.filter(i=>i.cond===c).length;const bad=cnt('ชำรุด');
+ const useRate=Math.round(S.reqs.filter(r=>r.status!=='ไม่อนุมัติ').length);
+ const byCat=CATS.map((c,k)=>[c,I.filter(i=>i.cat===k).reduce((s,i)=>s+i.price,0)]).sort((a,b)=>b[1]-a[1]);
+ return `<h1>${bad} รายการชำรุด รอตัดสินใจซ่อมหรือจำหน่าย</h1><p class="lead">ภาพรวมครุภัณฑ์ภาควิชาฟิสิกส์ ปีงบประมาณ ${BY} · <a href="#" data-go="e-cond">ดูรายการที่ต้องตัดสินใจ</a></p>
+ <div class="grid g4" style="margin-bottom:22px"><div class="stat hot"><div class="v num">${fmt(Math.round(val/1000))}K</div><div class="l">มูลค่าตามราคาซื้อ (บาท)</div></div><div class="stat"><div class="v">${I.length}<span style="font-size:18px"> / 685</span></div><div class="l">นำเข้าระบบแล้ว</div></div><div class="stat"><div class="v">${useRate}</div><div class="l">คำขอยืมภาคเรียนนี้</div></div><div class="stat ${S.reqs.filter(isLate).length?'alarm':''}"><div class="v">${S.reqs.filter(isLate).length}</div><div class="l">ยืมเกินกำหนด · <a href="#" data-go="e-overdue">ดูรายงาน</a></div></div></div>
+ <div class="grid g2"><div class="card"><h2>สภาพครุภัณฑ์</h2>${condBar()}</div><div class="card"><h2>สถานะปัจจุบัน</h2>${bars(ST.map(s=>[s,I.filter(i=>i.status===s).length]),I.length,'var(--ink)')}</div></div>
+ <div class="card" style="margin-top:16px"><h2>มูลค่าตามหมวดหมู่</h2>${bars(byCat.map(([c,v])=>[c,v,fmt(Math.round(v/1000))+'K']),byCat[0][1])}</div>
+ <p class="note">ตัวเลขทั้งหมดคำนวณจากข้อมูลตัวอย่างในระบบ mockup</p>`};
+function condBar(){const I=S.items,t=I.length,cs=[['ดี','#007a47','#fff'],['พอใช้','#f2b544','#1a1200'],['ชำรุด','#b3001b','#fff']];
+ return `<div class="stackbar">${cs.map(([c,col,fg])=>{const n=I.filter(i=>i.cond===c).length;return n?`<i style="width:${n/t*100}%;background:${col};color:${fg}">${n}</i>`:''}).join('')}</div><div class="key">${cs.map(([c,col])=>`<span style="--c:${col}">${c} ${Math.round(I.filter(i=>i.cond===c).length/t*100)}%</span>`).join('')}</div>`}
+const itemNames=r=>r.items.map(n=>item(n)?.name||n);
+function mailBox(h,body){return `<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden"><div style="background:var(--mist);padding:12px 16px;font-size:14px;line-height:1.7">${h.map(([k,v])=>`<div><span style="color:var(--mut);display:inline-block;min-width:64px">${k}</span> ${v}</div>`).join('')}</div><div style="padding:16px;font-size:15px">${body}</div></div>`}
+function mailView(id){const r=S.reqs.find(x=>x.id===id);if(!r)return;const sent=sentMails(r);
+ open(`อีเมลแจ้งยืมเกินกำหนด ${esc(r.id)}`,`<p class="sub" style="margin-top:0">ส่งอัตโนมัติแล้ว ${sent.length} ครั้ง: ${sent.map(th).join(', ')} (วันแรกที่เลยกำหนด และเตือนซ้ำทุก 3 วันจนกว่าจะคืน)</p>`+mailBox([['จาก','ระบบครุภัณฑ์ภาควิชาฟิสิกส์ &lt;no-reply@ubu.ac.th&gt;'],['ถึง',esc(MAIL[r.by]||USERS.teacher.mail)],['สำเนา',esc(USERS.staff.mail)],['เรื่อง',`<b>แจ้งยืมครุภัณฑ์เกินกำหนดคืน ${esc(r.id)} (เกิน ${lateDays(r)} วัน)</b>`]],
+ `<p style="margin-top:0">เรียน ${esc(r.by)}</p><p>ตามที่ท่านยืมครุภัณฑ์ภาควิชาฟิสิกส์ตามคำขอ <b>${esc(r.id)}</b> (${esc(r.course)} · ${esc(r.sec)}) เมื่อวันที่ <b>${th(r.use)}</b> โดยแจ้งกำหนดคืนวันที่ <b>${th(r.ret)} เวลา ${esc(r.rett||'16:30')} น.</b> ขณะนี้เลยกำหนดคืนมาแล้ว <b style="color:var(--bad)">${lateDays(r)} วัน</b></p>
+ <p>รายการที่ยังไม่ได้คืน</p><ul>${r.items.map(n=>`<li><b>${esc(n)}</b> ${esc(item(n)?.name||'')}</li>`).join('')}</ul>
+ <p>กรุณานำครุภัณฑ์มาคืนที่ห้อง ${esc(r.room)} หรือติดต่อเจ้าหน้าที่แลป (${esc(USERS.staff.name)}) หากต้องการขยายเวลายืม</p><p class="sub">อีเมลนี้ส่งอัตโนมัติจากระบบ รายการนี้จะรวมอยู่ในรายงานสรุปรายสัปดาห์ถึงหัวหน้าภาควิชา</p>`),`<button class="btn" data-close>ปิด</button>`)}
+V['e-overdue']=()=>{const L=S.reqs.filter(isLate).sort((a,b)=>lateDays(b)-lateDays(a));const[mon,sun,next]=lastWeek();
+ const backLate=S.reqs.filter(r=>r.back&&r.back>r.ret&&r.back>=mon&&r.back<=sun);
+ const total=L.reduce((s,r)=>s+lateDays(r),0);
+ const rows=L.map(r=>`<tr><td class="num"><b>${esc(r.id)}</b></td><td>${esc(r.by)}<span class="sub">${esc(r.course)}</span></td><td>${itemNames(r).map(esc).join(', ')}<span class="sub num">${r.items.map(esc).join(', ')}</span></td><td>${th(r.use)}</td><td>${th(r.ret)} ${esc(r.rett||'16:30')}</td><td class="num"><b style="color:var(--bad)">${lateDays(r)}</b></td><td>${sentMails(r).length} ครั้ง</td></tr>`).join('');
+ return `<h1>${L.length?`ยืมเกินกำหนด ${L.length} รายการ นานสุด ${lateDays(L[0])} วัน`:'ไม่มีรายการยืมเกินกำหนด'}</h1><p class="lead">ระบบส่งรายงานนี้ทางอีเมลถึงหัวหน้าภาควิชาทุกวันจันทร์ 08:00 น. ฉบับถัดไป ${th(next)}</p>
+ <div class="grid g4" style="margin-bottom:20px"><div class="stat ${L.length?'alarm':''}"><div class="v">${L.length}</div><div class="l">รายการค้างคืน</div></div><div class="stat"><div class="v">${total}</div><div class="l">วันเกินกำหนดรวม</div></div><div class="stat"><div class="v">${backLate.length}</div><div class="l">คืนล่าช้าในสัปดาห์ ${th(mon)}–${th(sun)}</div></div></div>
+ <h2>ตัวอย่างอีเมลรายงานรายสัปดาห์</h2>`+mailBox([['จาก','ระบบครุภัณฑ์ภาควิชาฟิสิกส์ &lt;no-reply@ubu.ac.th&gt;'],['ถึง',esc(USERS.exec.mail)+' ('+esc(USERS.exec.pos)+')'],['สำเนา',esc(USERS.staff.mail)],['เรื่อง',`<b>สรุปการยืมครุภัณฑ์เกินกำหนด สัปดาห์ ${th(mon)} – ${th(sun)}</b>`]],
+ `<p style="margin-top:0">เรียน ${esc(USERS.exec.pos)}</p><p>ณ วันที่ ${th(dd(0))} มีครุภัณฑ์ที่ยืมเกินกำหนดคืน <b>${L.length} คำขอ</b> รวม ${total} วัน ผู้ยืมทุกรายได้รับอีเมลแจ้งเตือนแล้ว</p>
+ ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>คำขอ</th><th>ผู้ยืม</th><th>ครุภัณฑ์</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>เกิน (วัน)</th><th>แจ้งผู้ยืม</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p>ไม่มีรายการค้างคืน</p>'}
+ ${backLate.length?`<p style="margin-top:16px"><b>คืนล่าช้าในสัปดาห์ (คืนแล้ว)</b></p><ul>${backLate.map(r=>`<li>${esc(r.id)} · ${esc(r.by)} · กำหนด ${th(r.ret)} คืนจริง ${th(r.back)} (ช้า ${Math.round((pd(r.back)-pd(r.ret))/864e5)} วัน)</li>`).join('')}</ul>`:''}
+ <p class="sub">รายงานอัตโนมัติจากระบบบริหารจัดการครุภัณฑ์ ภาควิชาฟิสิกส์</p>`)+`<p class="note">ตัวอย่าง: mockup ไม่ได้ส่งอีเมลจริง ระบบจริงใช้งานตั้งเวลา (cron) ส่งผ่านอีเมลของมหาวิทยาลัย</p>`};
+V['e-cond']=()=>{const cand=S.items.map(i=>{let why=[],act='';if(i.status==='รอจำหน่าย'){why.push('ซ่อมไม่ได้');act='จำหน่าย'}else if(i.cond==='ชำรุด'){why.push('ชำรุด');act='ซ่อม / พิจารณาทดแทน'}if(age(i)>=12){why.push('อายุ '+age(i)+' ปี');act=act||'วางแผนจัดซื้อทดแทน'}return {...i,why,act}}).filter(i=>i.why.length).sort((a,b)=>b.price-a.price);
+ const ages=[['0–5 ปี',0,5],['6–10 ปี',6,10],['11–15 ปี',11,15],['มากกว่า 15 ปี',16,99]].map(([l,a,b])=>[l,S.items.filter(i=>age(i)>=a&&age(i)<=b).length]);
+ return `<h1>สภาพครุภัณฑ์และแผนจัดซื้อทดแทน</h1><p class="lead">ข้อมูลสนับสนุนการตัดสินใจซ่อม จำหน่าย หรือจัดซื้อทดแทน</p>
+ <div class="grid g2"><div class="card"><h2>สภาพ</h2>${condBar()}</div><div class="card"><h2>อายุการใช้งาน</h2>${bars(ages,Math.max(...ages.map(a=>a[1])),'var(--ink)')}</div></div>
+ <h2 style="margin-top:22px">รายการที่ควรพิจารณา (${cand.length})</h2><div class="scroll"><table class="stack"><thead><tr><th>ครุภัณฑ์</th><th>ปีที่ซื้อ</th><th>ราคา</th><th>เหตุผล</th><th>ข้อเสนอ</th></tr></thead><tbody>
+ ${cand.map(i=>`<tr class="click" data-item="${esc(i.no)}" tabindex="0"><td><b>${esc(i.name)}</b><span class="sub num">${esc(i.no)}</span></td><td class="num">${i.year}</td><td class="num">${fmt(i.price)}</td><td>${i.why.map(w=>`<span class="tag t-warn">${esc(w)}</span>`).join(' ')}</td><td><b>${esc(i.act)}</b></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">เกณฑ์ตัวอย่าง: ชำรุด หรือซ่อมไม่ได้ หรืออายุตั้งแต่ 12 ปี ปรับเกณฑ์ได้ตามระเบียบพัสดุ</p>`};
+V['e-use']=()=>{const ok=S.reqs.filter(r=>r.status!=='ไม่อนุมัติ');const byC=COURSES.map(c=>[c,ok.filter(r=>r.course===c).length]);
+ const cntItem={};ok.forEach(r=>r.items.forEach(n=>cntItem[n]=(cntItem[n]||0)+1));const top=Object.entries(cntItem).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,v])=>[item(n)?.name||n,v]);
+ const byT=TEACHERS.map(t=>[t,ok.filter(r=>r.by===t).length]);
+ return `<h1>การใช้งานตามรายวิชา</h1><p class="lead">ภาคเรียนปัจจุบัน จากคำขอยืมที่อนุมัติแล้ว ${ok.length} คำขอ</p>
+ <div class="grid g2"><div class="card"><h2>คำขอยืมต่อรายวิชา</h2>${bars(byC,Math.max(...byC.map(b=>b[1])))}</div><div class="card"><h2>อุปกรณ์ที่ถูกยืมบ่อย</h2>${bars(top,top[0]?.[1]||1,'var(--ink)')}</div></div>
+ <div class="card" style="margin-top:16px"><h2>คำขอยืมต่อผู้สอน</h2>${bars(byT,Math.max(...byT.map(b=>b[1])))}</div>`};
+V['e-audit']=()=>{const a=S.audit,t=S.items.length,c=a.counted.length,m=a.missing.length;
+ return `<h1>ผลตรวจนับครุภัณฑ์ประจำปี ${a.year}</h1><p class="lead">ความคืบหน้าการตรวจนับโดยเจ้าหน้าที่แลปผ่านการสแกน QR</p>
+ <div class="grid g4" style="margin-bottom:20px"><div class="stat hot"><div class="v">${Math.round(c/t*100)}%</div><div class="l">ตรวจพบแล้ว ${c}/${t}</div></div><div class="stat"><div class="v">${t-c}</div><div class="l">ยังไม่ได้ตรวจ</div></div><div class="stat ${m?'alarm':''}"><div class="v">${m}</div><div class="l">ไม่พบ ณ ตำแหน่งเดิม</div></div></div>
+ <div class="card"><h2>ความคืบหน้ารายห้อง</h2>${bars(Object.keys(ROOMS).map(r=>{const tt=S.items.filter(i=>i.room===r);const k=tt.filter(i=>a.counted.includes(i.no)).length;return[r+' '+ROOMS[r],tt.length?k/tt.length*100:0,Math.round(tt.length?k/tt.length*100:0)+'%']}),100)}</div>
+ <h2 style="margin-top:22px">ไม่พบ ณ ตำแหน่งเดิม</h2>${itemTable(a.missing.map(item).filter(Boolean),true)}`};
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function open(title,body,foot=''){dlg.innerHTML=`<div class="mh"><h2>${title}</h2><button class="x" data-close aria-label="ปิด">×</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}`;if(!dlg.open)dlg.showModal()}
+function close(){dlg.close()}
+function showItem(no){const i=item(no);if(!i)return;const R=S.role;const inCart=S.cart.includes(i.no);
+ const reqs=S.reqs.filter(r=>r.items.includes(no)).slice(0,4);
+ const hist=[...i.hist,...reqs.map(r=>({d:r.use,t:`${r.status==='คืนแล้ว'?'ยืมและคืนแล้ว':'คำขอยืม'} ${r.id} · ${r.by} · ${r.course}`}))].sort((a,b)=>a.d<b.d?1:-1);
+ let foot='';
+ if(R==='guest')foot=`<span class="sub" style="margin-right:auto;align-self:center">ดูได้อย่างเดียว</span><button class="btn pri" data-login>เข้าสู่ระบบเพื่อยืม</button>`;
+ if(R==='teacher')foot=`<button class="btn" data-rep="${esc(no)}">แจ้งชำรุด</button><button class="btn ${inCart?'':'pri'}" data-add="${esc(no)}" ${i.status!=='ว่าง'&&!inCart?'disabled':''}>${inCart?'เอาออกจากรายการยืม':i.status==='ว่าง'?'เพิ่มลงรายการยืม':'ยืมไม่ได้ขณะนี้'}</button>`;
+ if(R==='staff')foot=`<button class="btn danger" data-del="${esc(no)}" style="margin-right:auto">ลบ</button><button class="btn" data-label="${esc(no)}">พิมพ์ฉลาก QR</button><button class="btn pri" data-edit="${esc(no)}">แก้ไขข้อมูล</button>`;
+ open(`<span class="num" style="display:block;font-size:24px">${esc(i.no)}</span>${esc(i.name)}`,`<div class="detail"><div><dl><dt>ฉลาก QR</dt><dd>${i.lbl?'<span class="tag t-ok">ติดบนอุปกรณ์แล้ว</span>':'<span class="tag t-warn">ยังไม่ติดฉลาก</span>'}</dd><dt>หมวดหมู่</dt><dd>${esc(CATS[i.cat])}</dd><dt>ยี่ห้อ/รุ่น</dt><dd>${esc(i.model)}</dd><dt>ปีงบประมาณ</dt><dd>${i.year} (อายุ ${age(i)} ปี)</dd>${R==='staff'||R==='exec'?`<dt>ราคา</dt><dd>${baht(i.price)}</dd>`:''}${R==='staff'||R==='exec'?`<dt>สถานะ</dt><dd>${stTag(i.status)}</dd><dt>สภาพ</dt><dd>${cdTag(i.cond)}</dd>`:`<dt>ความพร้อม</dt><dd>${avTag(i)}</dd>`}</dl>
+ <h3 style="margin:16px 0 8px;font-size:16px">ตำแหน่งจัดเก็บ</h3>${loc(i)}</div><div class="qr">${qr(i.no)}<div class="num" style="margin-top:6px;font-weight:600">${esc(i.no)}</div>QR = เลขทะเบียนครุภัณฑ์</div></div>
+ <h3 style="margin:18px 0 8px;font-size:16px">ประวัติ</h3><ul class="tl">${hist.map(h=>`<li><b>${th(h.d)}</b> · ${esc(h.t)}</li>`).join('')}</ul>`,foot)}
+function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:'',year:BY,price:0,room:'PH204',cab:'',box:'—',status:'ว่าง',cond:'ดี',lbl:false};
+ open(no?'แก้ไขครุภัณฑ์':'เพิ่มครุภัณฑ์',`<form id="itemForm" class="grid g2" style="gap:0 14px"><label>เลขครุภัณฑ์<input id="i-no" required value="${esc(i.no)}" ${no?'readonly':''} placeholder="6625-001-0000/68" inputmode="numeric"><span class="sub">รูปแบบ ประเภท-ชนิด-ลำดับ/ปี เช่น 6625-001-0012/57${no?' · แก้เลขไม่ได้ หากบันทึกผิดให้ลบแล้วเพิ่มใหม่':''}</span></label><label>ชื่อครุภัณฑ์<input id="i-name" required value="${esc(i.name)}"></label>
+ <label>หมวดหมู่<select id="i-cat">${CATS.map((c,k)=>`<option value="${k}" ${k===i.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>ยี่ห้อ/รุ่น<input id="i-model" value="${esc(i.model)}"></label>
+ <label>ปีงบประมาณ<input id="i-year" type="number" value="${i.year}"></label><label>ราคา (บาท)<input id="i-price" type="number" value="${i.price}"></label>
+ <label>ห้อง<select id="i-room">${Object.keys(ROOMS).map(r=>`<option ${r===i.room?'selected':''}>${r}</option>`).join('')}</select></label><label>ตู้/ชั้น<input id="i-cab" value="${esc(i.cab)}"></label>
+ <label>กล่อง<input id="i-box" value="${esc(i.box)}"></label><label>สถานะ<select id="i-st">${ST.map(s=>`<option ${s===i.status?'selected':''}>${s}</option>`).join('')}</select></label>
+ <label>สภาพ<select id="i-cond">${['ดี','พอใช้','ชำรุด'].map(s=>`<option ${s===i.cond?'selected':''}>${s}</option>`).join('')}</select></label><label style="display:flex;gap:10px;align-items:center;align-self:end;min-height:44px"><input id="i-lbl" type="checkbox" style="width:22px;min-height:22px" ${i.lbl?'checked':''}> ติดฉลาก QR บนอุปกรณ์แล้ว</label></form>`,
+ `<button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="saveItem" data-no="${esc(no||'')}">บันทึก</button>`)}
+function labels(list){S.lblq=list.map(i=>i.no);open('ฉลาก QR สำหรับติดครุภัณฑ์',`<p class="sub" style="margin-bottom:12px">${list.length} ฉลาก · ขนาดตัวอย่าง 4 × 5 ซม. (ระบบจริงจะส่งออกเป็น PDF สำหรับพิมพ์สติกเกอร์)</p><div class="labels">${list.map(i=>`<div class="lbl">${qr(i.no)}<div><b>${esc(i.no)}</b></div><div>${esc(i.name)}</div><div>ภาควิชาฟิสิกส์ · ${esc(i.room)}</div></div>`).join('')}</div>`,`<button class="btn" data-close>ปิด</button>${S.role==='staff'?'<button class="btn pri" id="markLbl">ติดฉลากครบแล้ว</button>':''}`)}
+const camOK=()=>!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia)&&!scan.blocked&&(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('camera')!==false;
+function scan(msg){stopCam();const left=S.items,live=camOK();open('สแกน QR ครุภัณฑ์',`<${live?'div':'label for="qrShot"'} id="camBox" style="cursor:${live?'default':'pointer'};background:#0b0b10;border-radius:14px;aspect-ratio:4/3;max-height:280px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:#cfd;overflow:hidden">
+ <svg viewBox="0 0 100 100" style="width:46%;max-width:180px" aria-hidden="true"><path d="M5 25V5h20M75 5h20v20M95 75v20H75M25 95H5V75" fill="none" stroke="#3fd08f" stroke-width="4"/><line x1="8" y1="50" x2="92" y2="50" stroke="#ff5c5c" stroke-width="1.5"/></svg>
+ <span id="camMsg" style="position:absolute;bottom:8px;left:10px;right:10px;font-size:14px;text-align:center;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px">${live?'กด "เปิดกล้องสแกน" แล้วส่องที่ฉลาก QR':'แตะที่นี่หรือกด "ถ่ายรูป QR" เพื่อเปิดกล้องมือถือ ถ่ายให้เห็น QR ชัด ๆ'}</span></${live?'div':'label'}>
+ <div class="row" style="margin-bottom:12px">${live?'<button class="btn pri" id="camBtn">เปิดกล้องสแกน</button>':''}<label class="btn ${live?'':'pri'}" style="margin:0;display:inline-flex;align-items:center;${live?'':'flex:1 1 auto;justify-content:center;min-height:52px;font-size:17px'}">ถ่ายรูป QR<input id="qrShot" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" style="margin:0;display:inline-flex;align-items:center">เลือกรูปจากเครื่อง<input id="qrPic" type="file" accept="image/*" hidden></label></div>
+ <form id="scanNo" class="row" style="flex-wrap:nowrap"><input id="scanNoIn" list="scanList" placeholder="หรือพิมพ์เลขครุภัณฑ์" aria-label="เลขครุภัณฑ์"><button class="btn pri">เปิด</button></form><datalist id="scanList">${left.map(i=>`<option value="${esc(i.no)}">${esc(i.name)}</option>`).join('')}</datalist>
+ ${msg?`<div class="card" style="margin-top:12px;border-color:var(--bad)"><b style="color:var(--bad)">${esc(msg)}</b>${S.role==='staff'?`<div style="margin-top:8px"><button class="btn pri" data-newno="${esc(msg.split(' ')[0])}">เพิ่มเป็นครุภัณฑ์ใหม่</button></div>`:''}</div>`:''}`,`<button class="btn" data-close>ปิด</button>`);setTimeout(()=>$('#scanNoIn')?.focus(),50)}
+function openNo(no){stopCam();const i=item(no.trim());if(i){showItem(i.no);return}scan(`${no.trim()} ไม่พบในทะเบียน`)}
+function delItem(no){const i=item(no);const busy=['ถูกยืม','จองแล้ว'].includes(i.status);
+ open(`ลบ ${esc(i.no)}`,busy?`<p style="margin-top:0"><b>${esc(i.name)}</b> ${i.status==='ถูกยืม'?'ถูกยืมอยู่':'ถูกจองไว้'} ลบไม่ได้จนกว่าจะคืนหรือยกเลิกคำขอ</p>`:`<p style="margin-top:0"><b>${esc(i.name)}</b> จะถูกนำออกจากทะเบียนและหน้าค้นหาสาธารณะ</p><label>เหตุผล<select id="delWhy"><option>บันทึกผิด / ซ้ำ</option><option>จำหน่ายแล้ว</option><option>โอนย้ายออกจากภาควิชา</option></select></label><p class="sub">ระบบจริงเก็บประวัติไว้ (ลบแบบซ่อน) เพื่อใช้ตรวจสอบย้อนหลัง</p>`,
+ busy?`<button class="btn" data-close>ปิด</button>`:`<button class="btn" data-close>ยกเลิก</button><button class="btn danger" id="doDel" data-no="${esc(no)}">ลบครุภัณฑ์</button>`)}
+function login(){const acc=[...['teacher','staff','exec'].map(r=>[USERS[r].name,USERS[r].mail,r,RL[r]]),['นักศึกษา ทดสอบ','student.test@gmail.com','','']];
+ open('เข้าสู่ระบบ',`<p style="margin-top:0">ใช้บัญชี Google ขององค์กร <b>@ubu.ac.th</b> เท่านั้น สิทธิ์การใช้งานกำหนดโดยผู้ดูแลระบบตามอีเมล</p>
+ <div class="grid" style="gap:8px">${acc.map(([n,m,r,l])=>`<button class="btn" style="display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;min-height:56px" data-acct="${esc(m)}" data-as="${r}"><span><b>${esc(n)}</b><span class="sub">${esc(m)}</span></span>${l?`<span class="tag">${l}</span>`:''}</button>`).join('')}</div>
+ <p id="loginErr" hidden class="tag t-bad" style="margin-top:12px;display:block;padding:10px 12px;border-radius:10px">บัญชีนี้ไม่ใช่ @ubu.ac.th จึงเข้าสู่ระบบไม่ได้ ยังเปิดดูหน้าแสดงผลสาธารณะได้ตามปกติ</p>
+ <p class="note">หน้าจอจำลอง: ระบบจริงจะเปิดหน้าเลือกบัญชีของ Google (OAuth) และจำกัดโดเมนที่ฝั่งเซิร์ฟเวอร์</p>`,`<button class="btn" data-close>ดูต่อแบบไม่เข้าสู่ระบบ</button>`)}
+function borrowForm(){const its=[],ks=[];S.cart.forEach(c=>c.startsWith('kit:')?ks.push(c.slice(4)):its.push(c));
+ const all=[...new Set([...its,...ks.flatMap(k=>kit(k)?.items||[])])];
+ open('ยื่นคำขอยืมอุปกรณ์',`<div class="card" style="margin-bottom:14px;background:var(--mist);border:0"><b>รายการที่เลือก</b><ul style="margin:6px 0 0;padding-left:18px">${ks.map(k=>`<li>ชุด ${esc(kit(k)?.name)} <button class="btn sm" data-rm="kit:${esc(k)}">เอาออก</button></li>`).join('')}${its.map(n=>`<li>${esc(item(n)?.name)} <span class="sub num" style="display:inline">${esc(n)}</span> <button class="btn sm" data-rm="${esc(n)}">เอาออก</button></li>`).join('')}</ul><span class="sub">รวม ${all.length} รายการครุภัณฑ์</span></div>${(()=>{const no=all.map(item).filter(i=>i&&avail(i)[0]!=='พร้อมให้ยืม');return no.length?`<div class="card" style="margin-bottom:14px;border-color:var(--warn)"><b style="color:var(--warn)">${no.length} รายการอาจไม่พร้อมในวันที่ใช้</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${no.map(i=>{const[a,,d]=avail(i);return `<li>${esc(i.name)} · ${a}${d?' ('+esc(d)+')':''}</li>`}).join('')}</ul><span class="sub">ยื่นคำขอได้ เจ้าหน้าที่จะจัดชุดทดแทนหรือแจ้งกลับ</span></div>`:`<p class="tag t-ok" style="margin:0 0 14px">ทุกรายการพร้อมให้ยืม</p>`})()}
+ <form id="bForm" class="grid g2" style="gap:0 14px"><label>รายวิชา<select id="b-course">${COURSES.map(c=>`<option ${c===(kit(ks[0])?.course)?'selected':''}>${c}</option>`).join('')}</select></label><label>กลุ่มเรียน<input id="b-sec" value="กลุ่ม 1"></label>
+ <label>วันที่ใช้<input id="b-use" type="date" value="${dd(3)}" min="${dd(1)}"></label><label>กำหนดคืน (วันที่)<input id="b-ret" type="date" value="${dd(3)}" min="${dd(1)}"></label><label>เวลาคืน<input id="b-rett" type="time" value="16:30"></label><p class="sub" style="grid-column:1/-1;margin:-4px 0 12px">ถ้าเลยกำหนดคืน ระบบจะส่งอีเมลแจ้งผู้ยืมอัตโนมัติ และรวมไว้ในรายงานสรุปรายสัปดาห์ถึงผู้บริหาร</p>
+ <label>ห้องที่ใช้<select id="b-room">${Object.keys(ROOMS).map(r=>`<option>${r}</option>`).join('')}</select></label><label>จำนวนนักศึกษา<input id="b-n" type="number" value="30"></label>
+ <label style="grid-column:1/-1">หมายเหตุถึงเจ้าหน้าที่<textarea id="b-note" rows="2" placeholder="เช่น เวลาใช้ 13:00–16:00"></textarea></label></form>`,
+ `<button class="btn" data-close>ไว้ก่อน</button><button class="btn pri" id="submitB">ยื่นคำขอ</button>`)}
+function returnForm(id){const r=S.reqs.find(x=>x.id===id);
+ open(`รับคืน ${esc(id)}`,`<p class="lead" style="margin-top:0">${esc(r.by)} · ${esc(r.course)} · กำหนดคืน ${th(r.ret)}</p><form id="rtForm">${r.items.map((n,k)=>`<div class="card" style="margin-bottom:10px;padding:12px"><b>${esc(item(n)?.name)}</b><span class="sub num">${esc(n)}</span><div class="grid g2" style="gap:0 12px;margin-top:8px"><label>สภาพเมื่อคืน<select id="rc-${k}">${['ดี','พอใช้','ชำรุด','สูญหาย'].map(s=>`<option ${s===item(n)?.cond?'selected':''}>${s}</option>`).join('')}</select></label><label>หมายเหตุ<input id="rn-${k}" placeholder="ถ้ามี"></label></div></div>`).join('')}</form>`,
+ `<button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="doReturn" data-r="${esc(id)}">ยืนยันรับคืน</button>`)}
+
+/* ---------- actions ---------- */
+const nextId=(p,arr)=>p+String(Math.max(...arr.map(x=>+x.id.split('-')[1]))+1).padStart(p==='R-'?4:3,'0');
+function act(a,id){if(S.role!=='staff'){toast('เฉพาะเจ้าหน้าที่แลปเท่านั้น');return}const r=S.reqs.find(x=>x.id===id);if(!r)return;
+ if(a==='approve'){r.status='อนุมัติแล้ว';r.items.forEach(n=>{const i=item(n);if(i&&i.status==='ว่าง')i.status='จองแล้ว'});toast(`อนุมัติ ${id} แล้ว แจ้งผู้ยืมทางอีเมลและในระบบ (ตัวอย่าง)`)}
+ if(a==='reject'){open(`ไม่อนุมัติ ${esc(id)}`,`<p style="margin-top:0">${esc(r.by)} · ${esc(r.course)} · ${th(r.use)}</p><label>เหตุผลที่แจ้งผู้ยืม<textarea id="rejWhy" rows="3" placeholder="เช่น อุปกรณ์ส่งซ่อม แนะนำให้ใช้ชุดอื่นแทน"></textarea></label>`,`<button class="btn" data-close>ยกเลิก</button><button class="btn danger" id="doReject" data-r="${esc(id)}">ยืนยันไม่อนุมัติ</button>`);$('#rejWhy').focus();return}
+ if(a==='out'){r.status='กำลังยืม';r.items.forEach(n=>{const i=item(n);if(i){i.status='ถูกยืม';i.hist.push({d:dd(0),t:`ส่งมอบตามคำขอ ${id} ไป ${r.room}`})}});toast(`ส่งมอบ ${id} แล้ว`)}
+ if(a==='in'){returnForm(id);return}
+ render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr.click');if(!t)return;const d=t.dataset;
+ if(t.tagName==='A'&&t.getAttribute('href')==='#')e.preventDefault();
+ if(d.role){S.role=d.role;S.cart=[];S.f=null;render();return}
+ if(d.login!==undefined||(t.id==='authBtn'&&S.role==='guest')){login();return}
+ if(t.id==='authBtn'){S.role='guest';S.cart=[];S.f=null;render();toast('ออกจากระบบแล้ว กลับสู่หน้าแสดงผลสาธารณะ');return}
+ if(d.acct){if(!d.acct.endsWith('@ubu.ac.th')){$('#loginErr').hidden=false;return}close();S.role=d.as;S.cart=[];S.f=null;render();toast(`เข้าสู่ระบบเป็น ${d.acct} · สิทธิ์ ${RL[d.as]}`);return}
+ if(d.go){if(dlg.open)close();go(d.go);return}
+ if(d.close!==undefined){close();return}
+ if(d.item){showItem(d.item);return}
+ if(d.kit){const k='kit:'+d.kit;S.cart=S.cart.includes(k)?S.cart.filter(c=>c!==k):[...S.cart,k];render();return}
+ if(d.add){S.cart=S.cart.includes(d.add)?S.cart.filter(c=>c!==d.add):[...S.cart,d.add];render();showItem(d.add);return}
+ if(d.rm){S.cart=S.cart.filter(c=>c!==d.rm);render();S.cart.length?borrowForm():close();return}
+ if(d.rep){close();S.view.teacher='t-report';render();const s=$('#repNo');if(s)s.value=d.rep;$('#repIssue')?.focus();return}
+ if(d.edit){editItem(d.edit);return}
+ if(d.del){delItem(d.del);return}
+ if(d.mail){mailView(d.mail);return}
+ if(d.newno){editItem(null,d.newno);return}
+ if(t.id==='scanBtn'||t.id==='scanBtn2'){scan();return}
+ if(t.id==='camBtn'){startCam();return}
+ if(t.id==='undo'){toast.undo?.();toast.undo=null;$('#toastBox').innerHTML='';return}
+ if(t.id==='markLbl'){(S.lblq||[]).forEach(n=>{const i=item(n);if(i&&!i.lbl){i.lbl=true;i.hist.push({d:dd(0),t:'ติดฉลากเลขครุภัณฑ์และ QR'})}});close();render();toast('บันทึกการติดฉลากแล้ว');return}
+ if(t.id==='doDel'){const k=S.items.findIndex(x=>x.no===d.no),o=S.items[k],why=$('#delWhy').value;S.items.splice(k,1);(S.trash||(S.trash=[])).push({...o,why,d:dd(0)});close();render();
+  toast(`ลบ ${o.no} แล้ว (${why})`,()=>{S.items.splice(k,0,o);S.trash=S.trash.filter(x=>x.no!==o.no);render();toast('กู้คืนแล้ว')});return}
+ if(d.label){labels([item(d.label)]);return}
+ if(d.act){act(d.act,d.r);return}
+ if(d.rf){S.rf=d.rf;render();return}
+ if(t.id==='cart'){borrowForm();return}
+ if(t.id==='doReject'){if(S.role!=='staff')return;const r=S.reqs.find(x=>x.id===d.r),w=$('#rejWhy').value.trim();if(!w){toast('ใส่เหตุผลให้ผู้ยืมทราบก่อน');return}r.status='ไม่อนุมัติ';r.note=w;r.items.forEach(n=>{const i=item(n);if(i&&i.status==='จองแล้ว')i.status='ว่าง'});close();render();toast(`ไม่อนุมัติ ${r.id} และแจ้งเหตุผลแล้ว`);return}
+ if(t.id==='reset'){S=seed();S.role=document.querySelector('.roles [aria-pressed=true]')?.dataset.role||'guest';render();toast('รีเซ็ตข้อมูลตัวอย่างแล้ว');return}
+ if(t.id==='addItem'){editItem(null);return}
+ if(t.id==='printQR'){labels(S.items.filter(i=>!i.lbl));return}
+ if(t.id==='submitB'){const v=k=>$('#'+k).value;const its=[...new Set([...S.cart.filter(c=>!c.startsWith('kit:')),...S.cart.filter(c=>c.startsWith('kit:')).flatMap(c=>kit(c.slice(4))?.items||[])])];
+  if(v('b-ret')<v('b-use')){toast('กำหนดคืนต้องไม่ก่อนวันที่ใช้');return}
+  const id=nextId('R-',S.reqs);S.reqs.unshift({id,by:USERS.teacher.name,course:v('b-course'),sec:v('b-sec'),room:v('b-room'),n:+v('b-n'),use:v('b-use'),ret:v('b-ret'),rett:v('b-rett')||'16:30',items:its,kits:S.cart.filter(c=>c.startsWith('kit:')).map(c=>c.slice(4)),status:'รออนุมัติ',note:v('b-note')});
+  S.cart=[];close();S.view.teacher='t-reqs';render();toast(`ยื่นคำขอ ${id} แล้ว รอเจ้าหน้าที่แลปอนุมัติ (ลองสลับไปสิทธิ์เจ้าหน้าที่แลป)`);return}
+ if(t.id==='doReturn'){const r=S.reqs.find(x=>x.id===d.r);let bad=0;r.items.forEach((n,k)=>{const i=item(n);const c=$('#rc-'+k).value,note=$('#rn-'+k).value;if(!i)return;
+   if(c==='ชำรุด'||c==='สูญหาย'){bad++;i.cond='ชำรุด';i.status=c==='สูญหาย'?'รอจำหน่าย':'ส่งซ่อม';S.repairs.unshift({id:nextId('M-',S.repairs),no:n,issue:(c==='สูญหาย'?'สูญหายระหว่างยืม':'พบชำรุดเมื่อรับคืน')+(note?' · '+note:''),by:USERS.staff.name,d:dd(0),status:'แจ้งแล้ว',cost:0})}
+   else{i.cond=c;i.status='ว่าง'}i.hist.push({d:dd(0),t:`รับคืนจาก ${r.id} สภาพ ${c}`})});
+  r.status='คืนแล้ว';r.back=dd(0);r.note=bad?`คืนพร้อมแจ้งชำรุด ${bad} รายการ`:'คืนครบ';close();render();toast(bad?`รับคืนแล้ว และเปิดงานซ่อม ${bad} รายการ`:'รับคืนครบ อัปเดตสถานะเป็น "ว่าง" แล้ว');return}
+ if(t.id==='saveItem'){const v=k=>$('#'+k).value.trim();if(!v('i-no')||!v('i-name')){toast('กรอกเลขครุภัณฑ์และชื่อ');return}
+  if(!d.no&&!/^\d{4}-\d{3}-\d{4}\/\d{2}$/.test(v('i-no'))){toast('เลขครุภัณฑ์ต้องเป็นรูปแบบ 6625-001-0012/57');return}
+  const o=d.no?item(d.no):null;if(!o&&item(v('i-no'))){toast('เลขครุภัณฑ์นี้มีในระบบแล้ว');return}
+  const x={no:v('i-no'),name:v('i-name'),cat:+v('i-cat'),model:v('i-model')||'—',year:+v('i-year'),price:+v('i-price'),room:v('i-room'),cab:v('i-cab')||'—',box:v('i-box')||'—',status:v('i-st'),cond:v('i-cond'),lbl:$('#i-lbl').checked};
+  if(o){Object.assign(o,x);o.hist.push({d:dd(0),t:'แก้ไขข้อมูลโดย '+USERS.staff.name})}else S.items.unshift({...x,hist:[{d:dd(0),t:'เพิ่มเข้าระบบโดย '+USERS.staff.name}]});
+  close();render();if(!o&&!x.lbl){labels([item(x.no)]);toast('เพิ่มแล้ว พิมพ์ฉลาก QR เพื่อติดบนอุปกรณ์')}else toast('บันทึกแล้ว');return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))showItem(e.target.dataset.item)});
+document.addEventListener('input',e=>{const id=e.target.id;if(['fq','fcat','froom','fst'].includes(id)){S.f={q:$('#fq').value,cat:$('#fcat').value,room:$('#froom').value,st:$('#fst').value};const L=filtered();$('#tbl').innerHTML=itemTable(L,priv(),S.role==='staff'&&S.view.staff==='s-assets');if($('#cnt'))$('#cnt').textContent=L.length;save()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.classList.contains('mt')){const r=S.repairs.find(x=>x.id===t.dataset.m);r.status=t.value;const i=item(r.no);if(i){if(t.value==='ซ่อมเสร็จ'){i.status='ว่าง';i.cond='พอใช้';i.hist.push({d:dd(0),t:`ซ่อมเสร็จ (${r.id})`})}else if(t.value.startsWith('ซ่อมไม่ได้')){i.status='รอจำหน่าย'}else i.status='ส่งซ่อม'}render();toast(`${r.id}: ${t.value}`)}
+ if(t.id==='xls'&&t.files[0]){toast(`อ่านไฟล์ ${t.files[0].name} แล้ว ระบบจริงจะตรวจคอลัมน์และนำเข้า (mockup ไม่ได้นำเข้าข้อมูลจริง)`);t.value=''}
+ if(t.id==='repPic'&&t.files[0])toast('แนบรูปแล้ว');
+ if((t.id==='qrPic'||t.id==='qrShot')&&t.files[0]){const f=t.files[0];t.value='';$('#camMsg')&&($('#camMsg').textContent='กำลังอ่าน QR จากรูป…');
+  readQRFile(f).then(r=>{if(r)gotQR(r);else{const m=$('#camMsg');if(m)m.textContent='ไม่พบ QR ในรูปนี้ ลองถ่ายให้ใกล้และชัดขึ้น';else toast('ไม่พบ QR ในรูปนี้')}}).catch(()=>toast('เปิดรูปนี้ไม่ได้'))}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='repForm'){const no=$('#repNo').value;S.repairs.unshift({id:nextId('M-',S.repairs),no,issue:$('#repIssue').value,by:USERS.teacher.name,d:dd(0),status:'แจ้งแล้ว',cost:0});const i=item(no);if(i)i.hist.push({d:dd(0),t:'แจ้งชำรุดโดย '+USERS.teacher.name});render();toast('ส่งแจ้งชำรุดแล้ว เจ้าหน้าที่แลปจะได้รับรายการในเมนูซ่อมบำรุง')}
+ if(f.id==='scanNo'){openNo($('#scanNoIn').value);return}
+ if(f.id==='scanForm'){const no=$('#scanIn').value.trim();const i=item(no);if(!i){toast('ไม่พบเลขครุภัณฑ์นี้ในทะเบียน');return}
+  if(!S.audit.counted.includes(no)){S.audit.counted.push(no);S.audit.missing=S.audit.missing.filter(m=>m!==no);i.hist.push({d:dd(0),t:`ตรวจนับประจำปี ${S.audit.year} พบที่ ${i.room} ${i.cab}`})}render();toast(`ตรวจพบ ${i.name}`);$('#scanIn')?.focus()}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+dlg.addEventListener('close',stopCam);
+const deep=()=>{if(/^#[ak]-/.test(location.hash))gotQR(location.hash)};
+addEventListener('hashchange',deep);
+render();deep();
+}
+</script>
+</body>
+</html>
