@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 function createEnv(opts = {}) {
   const clock = { now: opts.now || Date.now() };
   const props = Object.assign({ CLIENT_ID: 'test-client.apps.googleusercontent.com' }, opts.props || {});
-  const outbox = [], triggers = [], cache = {};
+  const outbox = [], triggers = [], cache = {}, lineOut = [];
   const sheets = new Map();
 
   const chain = () => new Proxy(function () {}, { get: (t, k) => (k === 'build' ? () => ({}) : () => chain()), apply: () => chain() });
@@ -69,7 +69,7 @@ function createEnv(opts = {}) {
     SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => ss, newDataValidation: () => chain() },
     PropertiesService: { getScriptProperties: () => ({
       getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = v; }, getProperties: () => Object.assign({}, props) }) },
-    CacheService: { getScriptCache: () => ({ get: k => cache[k] || null, put: (k, v) => { cache[k] = v; } }) },
+    CacheService: { getScriptCache: () => ({ get: k => cache[k] || null, put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     Session: { getActiveUser: () => ({ getEmail: () => opts.owner || 'admin@ubu.ac.th' }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ setMimeType: () => ({ content: s }) }) },
@@ -77,10 +77,15 @@ function createEnv(opts = {}) {
     Utilities: {
       formatDate, DigestAlgorithm: { SHA_256: 'sha256' },
       computeDigest: (alg, s) => [...crypto.createHash('sha256').update(s).digest()],
+      getUuid: () => crypto.randomUUID(),
       base64EncodeWebSafe: b => Buffer.from(b.map(x => x & 255)).toString('base64url'),
     },
     // token ทดสอบ: "test|อีเมล|hd|aud|ชื่อ"  (ระบบจริงตรวจกับ Google)
-    UrlFetchApp: { fetch: (url) => {
+    UrlFetchApp: { fetch: (url, o) => {
+      if (url.startsWith('https://api.line.me/')) {
+        lineOut.push(Object.assign({ url, auth: o.headers.Authorization }, JSON.parse(o.payload)));
+        return { getResponseCode: () => 200, getContentText: () => '{}' };
+      }
       const tok = decodeURIComponent(url.split('id_token=')[1] || '');
       const [k, email, hd, aud, name] = tok.split('|');
       if (k !== 'test') return { getResponseCode: () => 400, getContentText: () => '{"error":"invalid_token"}' };
@@ -90,6 +95,7 @@ function createEnv(opts = {}) {
       return { getResponseCode: () => 200, getContentText: () => JSON.stringify(c) };
     } },
     ScriptApp: {
+      getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/TEST/exec' }),
       WeekDay: { MONDAY: 'MONDAY' },
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: t => triggers.splice(triggers.indexOf(t), 1),
@@ -102,10 +108,17 @@ function createEnv(opts = {}) {
   const src = fs.readdirSync(dir).filter(f => f.endsWith('.gs')).sort()
     .map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n');
   // const/let ระดับบนสุดไม่กลายเป็น property ของ context จึงส่งออกด้วย globalThis
-  vm.runInContext(src + '\n;globalThis.__api={doGet,doPost,setupSheets,loadSampleData,setupTriggers,checkSetup,dailyOverdue,weeklySummary,clearCache_,rows_};', ctx);
+  vm.runInContext(src + '\n;globalThis.__api={doGet,doPost,setupSheets,loadSampleData,setupTriggers,checkSetup,setupLine,dailyOverdue,weeklySummary,clearCache_,rows_};', ctx);
   const api = ctx.__api;
   return {
-    api, ss, sheets, props, outbox, triggers, clock,
+    api, ss, sheets, props, outbox, triggers, clock, lineOut, cache,
+    // ส่ง webhook จำลองจาก LINE แล้วคืนข้อความที่บอตตอบ (รายการล่าสุด)
+    line: (events, key) => {
+      const n = lineOut.length;
+      const res = JSON.parse(api.doPost({ parameter: { line: key === undefined ? props.LINE_WEBHOOK_KEY : key },
+        postData: { contents: JSON.stringify({ destination: 'Utest', events }) } }).content);
+      return { res, replies: lineOut.slice(n) };
+    },
     post: (body) => JSON.parse(api.doPost({ postData: { contents: JSON.stringify(body) } }).content),
     get: (action) => JSON.parse(api.doGet({ parameter: { action } }).content),
     table: (name) => { api.clearCache_(); return api.rows_(name); },

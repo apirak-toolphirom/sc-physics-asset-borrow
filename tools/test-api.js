@@ -25,7 +25,7 @@ U.appendRow(['off@ubu.ac.th', 'ถูกระงับ', 'เจ้าหน้
 const T1 = tok('t1@ubu.ac.th'), T2 = tok('t2@ubu.ac.th'), ST = tok('admin@ubu.ac.th'), EX = tok('ex@ubu.ac.th');
 
 t('setup: ครบทุกชีต และผู้รันเป็นเจ้าหน้าที่แลปคนแรก', () => {
-  assert.strictEqual(env.sheets.size, 14);
+  assert.strictEqual(env.sheets.size, 15);
   assert.strictEqual(env.table('Users')[0].role, 'เจ้าหน้าที่แลป');
   assert.strictEqual(env.table('Assets').length, 36);
   assert.strictEqual(env.triggers.length, 2);

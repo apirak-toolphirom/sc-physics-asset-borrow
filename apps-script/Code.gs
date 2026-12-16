@@ -15,6 +15,8 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  // webhook จาก LINE OA (URL ต่อท้าย ?line=<LINE_WEBHOOK_KEY>) ดู Line.gs
+  if (e && e.parameter && e.parameter.line !== undefined) return handleLine_(e);
   let p;
   try { p = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
   catch (err) { return json_({ ok: false, error: 'รูปแบบคำขอไม่ถูกต้อง' }); }

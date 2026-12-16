@@ -29,6 +29,7 @@ const TABLES = {
   AnnualCount: ['year', 'asset_no', 'result', 'counted_at', 'by_email', 'room', 'cabinet'],
   Notifications: ['ts', 'type', 'loan_id', 'to', 'cc', 'days_overdue', 'subject'],
   AuditLog: ['ts', 'email', 'role', 'action', 'target', 'detail'],
+  LineLinks: ['line_user_id', 'email', 'linked_at', 'unlinked_at'],
 };
 
 /** คำอธิบายภาษาไทยที่แสดงเป็นโน้ตบนหัวคอลัมน์ */
@@ -47,7 +48,9 @@ const COLUMN_NOTES = {
   due_time: 'เวลาคืน (HH:mm)',
   kits: 'รหัสชุดอุปกรณ์ คั่นด้วยจุลภาค',
   result: 'พบ / ไม่พบ',
-  type: 'overdue = แจ้งผู้ยืมเกินกำหนด, weekly = สรุปรายสัปดาห์, decision = แจ้งผลอนุมัติ',
+  line_user_id: 'รหัสผู้ใช้ LINE (Uxxxx) ที่ผูกกับอีเมล ระบบเขียนเองเมื่อยืนยันรหัสจากอีเมล',
+  unlinked_at: 'ว่าง = ผูกอยู่, มีวันที่ = ยกเลิกแล้ว',
+  type: 'overdue = แจ้งผู้ยืมเกินกำหนด, weekly = สรุปรายสัปดาห์, decision = แจ้งผลอนุมัติ, line_link = รหัสผูก LINE',
 };
 
 const ROLE_KEYS = { 'อาจารย์ประจำวิชา': 'teacher', 'เจ้าหน้าที่แลป': 'staff', 'ผู้บริหาร': 'exec',

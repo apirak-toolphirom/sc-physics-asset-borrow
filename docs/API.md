@@ -92,10 +92,17 @@ PHP: ใช้ `google/apiclient` → `$client->verifyIdToken($token)` แล้
 
 ทั้งสองแบบใช้ตาราง `notifications` เพื่อไม่ให้ส่งซ้ำ: ส่งฉบับใหม่เมื่อยังไม่เคยส่ง หรือฉบับล่าสุดผ่านมาแล้ว ≥ 3 วัน
 
+## LINE OA webhook
+
+LINE ส่ง webhook มาที่ URL เดียวกับ API โดยต่อท้าย `?line=<LINE_WEBHOOK_KEY>` (ดู `apps-script/Line.gs` และ [SETUP-LINE-OA.md](SETUP-LINE-OA.md))
+ตอนย้ายไป PHP ให้แยกเป็น `line-webhook.php` และ **ตรวจ `X-Line-Signature` (HMAC-SHA256 ด้วย Channel secret)** ซึ่ง Apps Script ทำไม่ได้เพราะอ่าน header ไม่ได้
+กฎสิทธิ์ต้องเหมือนเดิม: ผู้ใช้ไม่ผูกบัญชีและทุกข้อความในกลุ่มได้ข้อมูลระดับผู้เยี่ยมชม, ผูกบัญชีด้วยรหัส 6 หลักทางอีเมล, ตอบด้วย reply token เท่านั้น
+
 ## ทดสอบบนเครื่อง
 
 ```bash
 node tools/test-api.js                 # ทดสอบกฎทั้งหมดของ API ด้วยตัวจำลอง Apps Script
+node tools/test-line.js                # ทดสอบแชตบอต LINE OA (คำถาม สิทธิ์ การผูกบัญชี)
 node tools/dev-server.js               # เปิด http://localhost:8787 (หน้าเว็บ + API จำลอง)
 node tools/test-ui.js                  # ทดสอบหน้าเว็บโหมดใช้งานจริงด้วย Playwright
 node tools/gen-sample-data.js          # สร้าง apps-script/SampleData.gs ใหม่จากข้อมูลตัวอย่างใน index.html
