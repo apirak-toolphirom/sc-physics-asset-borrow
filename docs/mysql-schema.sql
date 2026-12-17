@@ -176,6 +176,17 @@ CREATE TABLE audit_log (
   KEY idx_audit_target (target)
 ) ENGINE=InnoDB;
 
+-- บัญชี LINE ที่ผูกกับอีเมล @ubu.ac.th (แชตบอต LINE OA ดู docs/SETUP-LINE-OA.md)
+CREATE TABLE line_links (
+  id           INT AUTO_INCREMENT PRIMARY KEY,
+  line_user_id VARCHAR(64) NOT NULL,
+  email        VARCHAR(190) NOT NULL,
+  linked_at    DATETIME NOT NULL,
+  unlinked_at  DATETIME NULL,
+  KEY idx_line_user (line_user_id),
+  KEY idx_line_email (email)
+) ENGINE=InnoDB;
+
 -- รายการที่ต้องส่งอีเมลเตือนวันนี้ (ใช้ใน cron 08:00 แทน dailyOverdue)
 CREATE OR REPLACE VIEW v_overdue_to_notify AS
 SELECT l.*, DATEDIFF(CURDATE(), l.due_date) AS days_overdue,

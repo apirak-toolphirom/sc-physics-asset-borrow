@@ -5,7 +5,8 @@
  *                      และเพิ่มบัญชีที่รันเป็นเจ้าหน้าที่แลปคนแรก (ถ้าชีต Users ยังว่าง)
  *  2. loadSampleData   (ไม่บังคับ) ใส่ข้อมูลตัวอย่างชุดเดียวกับ mockup เพื่อทดลอง
  *  3. setupTriggers    ตั้งเวลาส่งอีเมล: ทุกวัน 08:00 และทุกวันจันทร์ 08:00
- *  4. checkSetup       ตรวจว่าตั้งค่าครบหรือยัง (ดูผลใน Execution log)
+ *  4. setupLine       (ไม่บังคับ) สร้างคีย์ webhook ของ LINE OA และพิมพ์ Webhook URL
+ *  5. checkSetup       ตรวจว่าตั้งค่าครบหรือยัง (ดูผลใน Execution log)
  */
 
 function setupSheets() {
@@ -111,6 +112,8 @@ function checkSetup() {
   out.push('• ALLOWED_DOMAIN ' + allowedDomain_());
   out.push('• SHEET_ID ' + (p.SHEET_ID || '(ใช้สเปรดชีตที่ผูกกับสคริปต์นี้)'));
   out.push('• MAIL_TEST_TO ' + (p.MAIL_TEST_TO || '(ไม่ได้ตั้ง = ส่งอีเมลถึงผู้รับจริง)'));
+  out.push((p.LINE_CHANNEL_TOKEN ? '✓' : '•') + ' LINE_CHANNEL_TOKEN ' + (p.LINE_CHANNEL_TOKEN ? '(ตั้งแล้ว)' : '(ยังไม่ได้ตั้ง — ไม่บังคับ ใช้เมื่อเชื่อม LINE OA)'));
+  out.push((p.LINE_WEBHOOK_KEY ? '✓' : '•') + ' LINE_WEBHOOK_KEY ' + (p.LINE_WEBHOOK_KEY ? '(ตั้งแล้ว — URL webhook = Web app URL + ?line=คีย์นี้)' : '(ยังไม่ได้ตั้ง — รัน setupLine เพื่อสร้าง)'));
   Object.keys(TABLES).forEach(n => {
     const sh = ss_().getSheetByName(n);
     out.push((sh ? '✓' : '✗') + ' ชีต ' + n + (sh ? ' (' + Math.max(0, sh.getLastRow() - 1) + ' แถว)' : ' ยังไม่มี — รัน setupSheets'));
@@ -121,4 +124,22 @@ function checkSetup() {
   out.push((tr.indexOf('weeklySummary') >= 0 ? '✓' : '✗') + ' trigger weeklySummary');
   console.log(out.join('\n'));
   return out;
+}
+
+/** สร้าง LINE_WEBHOOK_KEY (ถ้ายังไม่มี) และพิมพ์ URL ที่ต้องนำไปใส่ใน LINE Developers → Webhook URL */
+function setupLine() {
+  let key = props_().getProperty('LINE_WEBHOOK_KEY');
+  if (!key) {
+    key = Utilities.getUuid().replace(/-/g, '');
+    props_().setProperty('LINE_WEBHOOK_KEY', key);
+  }
+  const url = ScriptApp.getService().getUrl();
+  const msg = [
+    (props_().getProperty('LINE_CHANNEL_TOKEN') ? '✓' : '✗') + ' LINE_CHANNEL_TOKEN' +
+      (props_().getProperty('LINE_CHANNEL_TOKEN') ? '' : ' ยังไม่ได้ตั้ง (Project Settings → Script properties)'),
+    'Webhook URL (คัดลอกไปใส่ใน LINE Developers):',
+    url ? url + '?line=' + key : '(ยังไม่ได้ Deploy เป็น Web app — Deploy ก่อนแล้วรันใหม่) ต่อท้าย URL ด้วย ?line=' + key,
+  ].join('\n');
+  console.log(msg);
+  return msg;
 }
