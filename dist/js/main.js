@@ -1,4 +1,9 @@
 (() => {
+  // On GitHub Pages the system lives one folder up (../index.html); on Netlify it is copied to /app/
+  if (location.hostname.endsWith('github.io') || location.protocol === 'file:') {
+    document.querySelectorAll('a[data-app]').forEach(a => { a.href = '../index.html'; });
+  }
+
   const sections = [...document.querySelectorAll('[data-section]')];
   const nav = document.getElementById('nav');
   const btnTop = document.getElementById('btnTop');
