@@ -2,6 +2,8 @@
 
 Mockup แบบคลิกได้ (ไฟล์เดียว `index.html` ไม่ต้องติดตั้งอะไร) เปิดในเบราว์เซอร์ได้ทันที หรือวางบน GitHub Pages
 
+**คู่มือการใช้งาน:** [docs/manual/USER-MANUAL.md](docs/manual/USER-MANUAL.md) · [PDF](docs/manual/USER-MANUAL.pdf) (สร้าง PDF ใหม่ด้วย `node docs/manual/build-pdf.js`)
+
 ประวัติการปรับแก้ทั้งหมดอยู่ใน [CHANGELOG.md](CHANGELOG.md) · ผลประเมินด้านการออกแบบอยู่ใน [PFD-REVIEW.md](PFD-REVIEW.md)
 
 ## สิทธิ์ผู้ใช้
