@@ -93,7 +93,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--mist)}
 .stackbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 10px}
 .stackbar i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-style:normal;font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
-.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.key>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
 /* kits */
 .kits{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .kit{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
@@ -137,6 +137,19 @@ dt{color:var(--mut)}dd{margin:0}
 .steps span{padding:2px 8px;border-radius:6px;background:var(--mist);color:var(--mut)}
 .steps span.on{background:var(--g);color:#fff}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:14px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--line));min-height:112px;color:inherit;font:inherit}
+button.kpi{cursor:pointer}button.kpi:hover{background:var(--mist)}
+.kpi .l{font-weight:600;font-size:15px;line-height:1.3}
+.kpi .v{font-size:34px;font-weight:600;line-height:1.1}
+.kpi .s{font-size:13px;color:var(--mut);line-height:1.35}
+.kpi .go{margin-top:auto;padding-top:6px;font-size:12px;color:var(--mut)}
+.seg{display:flex;gap:2px;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 10px;background:var(--mist)}
+.seg i{display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;font-weight:600;min-width:4px}
+.dsec{margin-top:26px}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.mini{flex:1;height:10px;min-width:60px;background:var(--mist);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}
+@media print{.demo,nav,header .btn,#authBtn,.cart,.noprint,#toastBox{display:none!important}.shell{display:block}main{padding:0!important}.kpi .go{display:none}.dsec,.card,tr{break-inside:avoid}body{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.toast{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -192,75 +205,75 @@ const TEACHERS=['อ.ดร.ปกรณ์ แสงทอง','อ.ดร.ส�
 const MAIL={'อ.ดร.ปกรณ์ แสงทอง':'pakorn.s@ubu.ac.th','อ.ดร.สุดารัตน์ บุญมา':'sudarat.b@ubu.ac.th','ผศ.ดร.กิตติ พรหมวงศ์':'kitti.p@ubu.ac.th','อ.ณัฐวุฒิ ทองดี':'nattawut.t@ubu.ac.th'};
 const CATS=['เครื่องมือวัดไฟฟ้า','แหล่งจ่ายไฟ','ออสซิลโลสโคป/เครื่องกำเนิดสัญญาณ','ชุดทดลองกลศาสตร์','ชุดทดลองแสง','ชุดทดลองความร้อน','ชุดทดลองฟิสิกส์ยุคใหม่','คอมพิวเตอร์/เซนเซอร์'];
 const ROOMS={
- 'PH101':'ห้องปฏิบัติการฟิสิกส์ 1','PH102':'ห้องปฏิบัติการฟิสิกส์ 2','PH201':'ห้องปฏิบัติการอิเล็กทรอนิกส์','PH204':'ห้องเก็บอุปกรณ์กลาง'};
+ 'PHY101':'ห้องปฏิบัติการฟิสิกส์ 1','PHY102':'ห้องปฏิบัติการฟิสิกส์ 2','PHY201':'ห้องปฏิบัติการอิเล็กทรอนิกส์','PHY204':'ห้องเก็บอุปกรณ์กลาง'};
 const COURSES=['ปฏิบัติการฟิสิกส์ 1','ปฏิบัติการฟิสิกส์ 2','ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน','กิจกรรมห้องเรียนพิเศษ วมว.'];
 // [no, name, cat, model, budget year, price, room, cabinet, box, status, cond]
 const RAW=[
-['6625-001-0012/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ว่าง','ดี'],
-['6625-001-0013/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ถูกยืม','ดี'],
-['6625-001-0014/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PH201','ตู้ A1','กล่อง E-01','ว่าง','พอใช้'],
-['6625-001-0031/61','มัลติมิเตอร์แบบเข็ม','0','Kyoritsu 1109S',2561,1900,'PH201','ตู้ A1','กล่อง E-02','ว่าง','ดี'],
-['6625-002-0004/62','แอมมิเตอร์กระแสตรง 0–5 A','0','—',2562,1500,'PH101','ตู้ B2','กล่อง L-03','ว่าง','ดี'],
-['6625-002-0005/62','โวลต์มิเตอร์กระแสตรง 0–15 V','0','—',2562,1500,'PH101','ตู้ B2','กล่อง L-03','ว่าง','ชำรุด'],
-['6130-003-0007/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PH201','ชั้น A3','—','ถูกยืม','ดี'],
-['6130-003-0008/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PH201','ชั้น A3','—','ว่าง','ดี'],
-['6130-003-0002/52','แหล่งจ่ายไฟกระแสสลับ/ตรง ต่ำ','1','Leybold 52135',2552,12000,'PH102','ตู้ C1','—','ส่งซ่อม','ชำรุด'],
-['6625-010-0003/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PH201','ชั้น A2','—','ว่าง','ดี'],
-['6625-010-0004/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PH201','ชั้น A2','—','จองแล้ว','ดี'],
-['6625-010-0001/49','ออสซิลโลสโคปแบบแอนะล็อก','2','Hitachi V-252',2549,25000,'PH204','ตู้ D4','—','รอจำหน่าย','ชำรุด'],
-['6625-011-0006/63','เครื่องกำเนิดสัญญาณฟังก์ชัน','2','GW Instek SFG-1013',2563,7800,'PH201','ชั้น A2','—','ว่าง','ดี'],
-['6625-020-0011/58','ชุดรางลมลดแรงเสียดทาน','3','PASCO SF-9214',2558,42000,'PH101','โต๊ะ 3','—','ว่าง','พอใช้'],
-['6625-020-0015/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PH101','ตู้ B1','กล่อง M-02','ว่าง','ดี'],
-['6625-020-0016/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PH101','ตู้ B1','กล่อง M-02','ถูกยืม','ดี'],
-['6625-020-0021/61','ชุดลูกตุ้มอย่างง่ายและนาฬิกาจับเวลา','3','—',2561,3200,'PH101','ตู้ B1','กล่อง M-04','ว่าง','ดี'],
-['6625-020-0022/61','ชุดทดลองโมเมนต์ความเฉื่อย','3','PASCO ME-8950',2561,38000,'PH101','โต๊ะ 5','—','ว่าง','ดี'],
-['6625-020-0030/54','ตาชั่งดิจิทัล 0.01 g','3','Ohaus Scout',2554,6500,'PH101','ตู้ B3','—','ว่าง','พอใช้'],
-['6650-030-0002/59','ชุดม้านั่งทัศนศาสตร์และเลนส์','4','Leybold 46043',2559,28000,'PH102','ตู้ C2','กล่อง O-01','ว่าง','ดี'],
-['6650-030-0005/62','เลเซอร์ฮีเลียม-นีออน 1 mW','4','Thorlabs HNL010',2562,32000,'PH102','ตู้ C3 (ล็อก)','—','ว่าง','ดี'],
-['6650-030-0008/63','ชุดเกรตติงการเลี้ยวเบน','4','—',2563,4500,'PH102','ตู้ C2','กล่อง O-02','ถูกยืม','ดี'],
-['6650-030-0009/55','สเปกโตรมิเตอร์แบบปริซึม','4','Leybold 46702',2555,45000,'PH102','ตู้ C4','—','ว่าง','พอใช้'],
-['6685-040-0003/56','ชุดทดลองความจุความร้อนจำเพาะ','5','—',2556,8900,'PH102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
-['6685-040-0004/56','ชุดทดลองการขยายตัวเชิงเส้น','5','PASCO TD-8558A',2556,21000,'PH102','ตู้ C5','กล่อง T-02','ส่งซ่อม','ชำรุด'],
-['6685-040-0010/64','เทอร์โมมิเตอร์ดิจิทัลแบบโพรบ','5','—',2564,1200,'PH102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
-['6665-050-0001/60','ชุดทดลองปรากฏการณ์โฟโตอิเล็กทริก','6','PASCO AP-9368',2560,95000,'PH204','ตู้ D1 (ล็อก)','—','ว่าง','ดี'],
-['6665-050-0002/58','ชุดทดลองอัตราส่วนประจุต่อมวล e/m','6','PASCO SE-9638',2558,120000,'PH204','ตู้ D1 (ล็อก)','—','ว่าง','พอใช้'],
-['6665-050-0004/63','หัววัดรังสีไกเกอร์-มึลเลอร์','6','Leybold 55901',2563,27000,'PH204','ตู้ D2 (ล็อก)','—','ว่าง','ดี'],
-['7440-001-0021/62','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','Dell OptiPlex 3070',2562,22000,'PH101','โต๊ะ 1','—','ว่าง','ดี'],
-['7440-001-0009/53','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','HP Compaq 6000',2553,24000,'PH101','โต๊ะ 2','—','รอจำหน่าย','ชำรุด'],
-['6625-060-0012/64','อินเทอร์เฟซเซนเซอร์และโฟโตเกต','7','PASCO 850',2564,36000,'PH101','ตู้ B3','กล่อง S-01','จองแล้ว','ดี'],
-['6625-060-0013/64','เซนเซอร์แรงและความเร่ง','7','PASCO PS-3202',2564,9800,'PH101','ตู้ B3','กล่อง S-01','ว่าง','ดี'],
-['6625-001-0040/55','แคลมป์มิเตอร์','0','Fluke 323',2555,5200,'PH204','ตู้ D3','—','ว่าง','พอใช้'],
-['6625-020-0040/52','ชุดทดลองกฎของฮุก (สปริง)','3','—',2552,2400,'PH101','ระเบียงหลังห้อง','—','ว่าง','ชำรุด'],
-['6650-030-0012/53','กล้องจุลทรรศน์เคลื่อนที่ได้','4','—',2553,9000,'PH102','ระเบียงหลังห้อง','—','ว่าง','พอใช้'],
+['6625-001-0012/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PHY201','ตู้ A1','กล่อง E-01','ว่าง','ดี'],
+['6625-001-0013/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PHY201','ตู้ A1','กล่อง E-01','ถูกยืม','ดี'],
+['6625-001-0014/57','มัลติมิเตอร์แบบดิจิทัล','0','Sanwa CD800a',2557,2800,'PHY201','ตู้ A1','กล่อง E-01','ว่าง','พอใช้'],
+['6625-001-0031/61','มัลติมิเตอร์แบบเข็ม','0','Kyoritsu 1109S',2561,1900,'PHY201','ตู้ A1','กล่อง E-02','ว่าง','ดี'],
+['6625-002-0004/62','แอมมิเตอร์กระแสตรง 0–5 A','0','—',2562,1500,'PHY101','ตู้ B2','กล่อง L-03','ว่าง','ดี'],
+['6625-002-0005/62','โวลต์มิเตอร์กระแสตรง 0–15 V','0','—',2562,1500,'PHY101','ตู้ B2','กล่อง L-03','ว่าง','ชำรุด'],
+['6130-003-0007/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PHY201','ชั้น A3','—','ถูกยืม','ดี'],
+['6130-003-0008/60','แหล่งจ่ายไฟกระแสตรงปรับค่าได้ 0–30 V','1','GW Instek GPS-3030',2560,9500,'PHY201','ชั้น A3','—','ว่าง','ดี'],
+['6130-003-0002/52','แหล่งจ่ายไฟกระแสสลับ/ตรง ต่ำ','1','Leybold 52135',2552,12000,'PHY102','ตู้ C1','—','ส่งซ่อม','ชำรุด'],
+['6625-010-0003/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PHY201','ชั้น A2','—','ว่าง','ดี'],
+['6625-010-0004/59','ออสซิลโลสโคปดิจิทัล 2 ช่อง','2','Rigol DS1102E',2559,18500,'PHY201','ชั้น A2','—','จองแล้ว','ดี'],
+['6625-010-0001/49','ออสซิลโลสโคปแบบแอนะล็อก','2','Hitachi V-252',2549,25000,'PHY204','ตู้ D4','—','รอจำหน่าย','ชำรุด'],
+['6625-011-0006/63','เครื่องกำเนิดสัญญาณฟังก์ชัน','2','GW Instek SFG-1013',2563,7800,'PHY201','ชั้น A2','—','ว่าง','ดี'],
+['6625-020-0011/58','ชุดรางลมลดแรงเสียดทาน','3','PASCO SF-9214',2558,42000,'PHY101','โต๊ะ 3','—','ว่าง','พอใช้'],
+['6625-020-0015/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PHY101','ตู้ B1','กล่อง M-02','ว่าง','ดี'],
+['6625-020-0016/60','ชุดทดลองการเคลื่อนที่แบบโพรเจกไทล์','3','PASCO ME-6800',2560,16500,'PHY101','ตู้ B1','กล่อง M-02','ถูกยืม','ดี'],
+['6625-020-0021/61','ชุดลูกตุ้มอย่างง่ายและนาฬิกาจับเวลา','3','—',2561,3200,'PHY101','ตู้ B1','กล่อง M-04','ว่าง','ดี'],
+['6625-020-0022/61','ชุดทดลองโมเมนต์ความเฉื่อย','3','PASCO ME-8950',2561,38000,'PHY101','โต๊ะ 5','—','ว่าง','ดี'],
+['6625-020-0030/54','ตาชั่งดิจิทัล 0.01 g','3','Ohaus Scout',2554,6500,'PHY101','ตู้ B3','—','ว่าง','พอใช้'],
+['6650-030-0002/59','ชุดม้านั่งทัศนศาสตร์และเลนส์','4','Leybold 46043',2559,28000,'PHY102','ตู้ C2','กล่อง O-01','ว่าง','ดี'],
+['6650-030-0005/62','เลเซอร์ฮีเลียม-นีออน 1 mW','4','Thorlabs HNL010',2562,32000,'PHY102','ตู้ C3 (ล็อก)','—','ว่าง','ดี'],
+['6650-030-0008/63','ชุดเกรตติงการเลี้ยวเบน','4','—',2563,4500,'PHY102','ตู้ C2','กล่อง O-02','ถูกยืม','ดี'],
+['6650-030-0009/55','สเปกโตรมิเตอร์แบบปริซึม','4','Leybold 46702',2555,45000,'PHY102','ตู้ C4','—','ว่าง','พอใช้'],
+['6685-040-0003/56','ชุดทดลองความจุความร้อนจำเพาะ','5','—',2556,8900,'PHY102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
+['6685-040-0004/56','ชุดทดลองการขยายตัวเชิงเส้น','5','PASCO TD-8558A',2556,21000,'PHY102','ตู้ C5','กล่อง T-02','ส่งซ่อม','ชำรุด'],
+['6685-040-0010/64','เทอร์โมมิเตอร์ดิจิทัลแบบโพรบ','5','—',2564,1200,'PHY102','ตู้ C5','กล่อง T-01','ว่าง','ดี'],
+['6665-050-0001/60','ชุดทดลองปรากฏการณ์โฟโตอิเล็กทริก','6','PASCO AP-9368',2560,95000,'PHY204','ตู้ D1 (ล็อก)','—','ว่าง','ดี'],
+['6665-050-0002/58','ชุดทดลองอัตราส่วนประจุต่อมวล e/m','6','PASCO SE-9638',2558,120000,'PHY204','ตู้ D1 (ล็อก)','—','ว่าง','พอใช้'],
+['6665-050-0004/63','หัววัดรังสีไกเกอร์-มึลเลอร์','6','Leybold 55901',2563,27000,'PHY204','ตู้ D2 (ล็อก)','—','ว่าง','ดี'],
+['7440-001-0021/62','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','Dell OptiPlex 3070',2562,22000,'PHY101','โต๊ะ 1','—','ว่าง','ดี'],
+['7440-001-0009/53','คอมพิวเตอร์ตั้งโต๊ะสำหรับเก็บข้อมูล','7','HP Compaq 6000',2553,24000,'PHY101','โต๊ะ 2','—','รอจำหน่าย','ชำรุด'],
+['6625-060-0012/64','อินเทอร์เฟซเซนเซอร์และโฟโตเกต','7','PASCO 850',2564,36000,'PHY101','ตู้ B3','กล่อง S-01','จองแล้ว','ดี'],
+['6625-060-0013/64','เซนเซอร์แรงและความเร่ง','7','PASCO PS-3202',2564,9800,'PHY101','ตู้ B3','กล่อง S-01','ว่าง','ดี'],
+['6625-001-0040/55','แคลมป์มิเตอร์','0','Fluke 323',2555,5200,'PHY204','ตู้ D3','—','ว่าง','พอใช้'],
+['6625-020-0040/52','ชุดทดลองกฎของฮุก (สปริง)','3','—',2552,2400,'PHY101','ระเบียงหลังห้อง','—','ว่าง','ชำรุด'],
+['6650-030-0012/53','กล้องจุลทรรศน์เคลื่อนที่ได้','4','—',2553,9000,'PHY102','ระเบียงหลังห้อง','—','ว่าง','พอใช้'],
 ];
 const AV=['พร้อมให้ยืม','ถูกยืมอยู่','จองแล้ว','ไม่พร้อมใช้'];
 const ST=['ว่าง','ถูกยืม','จองแล้ว','ส่งซ่อม','รอจำหน่าย'];
 const KITS0=[
- {id:'K-M01',name:'การเคลื่อนที่แบบโพรเจกไทล์',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B1 · กล่อง M-02',sets:2,items:['6625-020-0015/60','6625-020-0016/60']},
- {id:'K-M02',name:'ลูกตุ้มอย่างง่าย',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B1 · กล่อง M-04',sets:1,items:['6625-020-0021/61','6625-020-0030/54']},
- {id:'K-M03',name:'แรง ความเร่ง และกฎของนิวตัน',course:'ปฏิบัติการฟิสิกส์ 1',box:'PH101 · ตู้ B3 · กล่อง S-01',sets:1,items:['6625-060-0012/64','6625-060-0013/64','7440-001-0021/62']},
- {id:'K-E01',name:'วงจรไฟฟ้ากระแสตรงและกฎของโอห์ม',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH101 · ตู้ B2 · กล่อง L-03',sets:1,items:['6625-002-0004/62','6625-002-0005/62','6130-003-0008/60']},
- {id:'K-O01',name:'การเลี้ยวเบนและการแทรกสอดของแสง',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH102 · ตู้ C2 · กล่อง O-02',sets:1,items:['6650-030-0005/62','6650-030-0008/63','6650-030-0002/59']},
- {id:'K-T01',name:'ความจุความร้อนจำเพาะ',course:'ปฏิบัติการฟิสิกส์ 2',box:'PH102 · ตู้ C5 · กล่อง T-01',sets:1,items:['6685-040-0003/56','6685-040-0010/64']},
- {id:'K-L01',name:'การวัดสัญญาณด้วยออสซิลโลสโคป',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PH201 · ชั้น A2',sets:2,items:['6625-010-0003/59','6625-010-0004/59','6625-011-0006/63']},
- {id:'K-L02',name:'การใช้มัลติมิเตอร์และแหล่งจ่ายไฟ',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PH201 · ตู้ A1 · กล่อง E-01',sets:3,items:['6625-001-0012/57','6625-001-0013/57','6625-001-0014/57','6130-003-0007/60']},
- {id:'K-V01',name:'ปรากฏการณ์โฟโตอิเล็กทริก (สาธิต)',course:'กิจกรรมห้องเรียนพิเศษ วมว.',box:'PH204 · ตู้ D1 (ล็อก)',sets:1,items:['6665-050-0001/60']},
+ {id:'K-M01',name:'การเคลื่อนที่แบบโพรเจกไทล์',course:'ปฏิบัติการฟิสิกส์ 1',box:'PHY101 · ตู้ B1 · กล่อง M-02',sets:2,items:['6625-020-0015/60','6625-020-0016/60']},
+ {id:'K-M02',name:'ลูกตุ้มอย่างง่าย',course:'ปฏิบัติการฟิสิกส์ 1',box:'PHY101 · ตู้ B1 · กล่อง M-04',sets:1,items:['6625-020-0021/61','6625-020-0030/54']},
+ {id:'K-M03',name:'แรง ความเร่ง และกฎของนิวตัน',course:'ปฏิบัติการฟิสิกส์ 1',box:'PHY101 · ตู้ B3 · กล่อง S-01',sets:1,items:['6625-060-0012/64','6625-060-0013/64','7440-001-0021/62']},
+ {id:'K-E01',name:'วงจรไฟฟ้ากระแสตรงและกฎของโอห์ม',course:'ปฏิบัติการฟิสิกส์ 2',box:'PHY101 · ตู้ B2 · กล่อง L-03',sets:1,items:['6625-002-0004/62','6625-002-0005/62','6130-003-0008/60']},
+ {id:'K-O01',name:'การเลี้ยวเบนและการแทรกสอดของแสง',course:'ปฏิบัติการฟิสิกส์ 2',box:'PHY102 · ตู้ C2 · กล่อง O-02',sets:1,items:['6650-030-0005/62','6650-030-0008/63','6650-030-0002/59']},
+ {id:'K-T01',name:'ความจุความร้อนจำเพาะ',course:'ปฏิบัติการฟิสิกส์ 2',box:'PHY102 · ตู้ C5 · กล่อง T-01',sets:1,items:['6685-040-0003/56','6685-040-0010/64']},
+ {id:'K-L01',name:'การวัดสัญญาณด้วยออสซิลโลสโคป',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PHY201 · ชั้น A2',sets:2,items:['6625-010-0003/59','6625-010-0004/59','6625-011-0006/63']},
+ {id:'K-L02',name:'การใช้มัลติมิเตอร์และแหล่งจ่ายไฟ',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',box:'PHY201 · ตู้ A1 · กล่อง E-01',sets:3,items:['6625-001-0012/57','6625-001-0013/57','6625-001-0014/57','6130-003-0007/60']},
+ {id:'K-V01',name:'ปรากฏการณ์โฟโตอิเล็กทริก (สาธิต)',course:'กิจกรรมห้องเรียนพิเศษ วมว.',box:'PHY204 · ตู้ D1 (ล็อก)',sets:1,items:['6665-050-0001/60']},
 ];
 function seed(){
  const NOLBL=['6625-010-0001/49','7440-001-0009/53','6625-001-0040/55','6130-003-0002/52'];
  const items=RAW.map(r=>{const lbl=!/ระเบียง/.test(r[7])&&!NOLBL.includes(r[0]);return {no:r[0],name:r[1],cat:+r[2],model:r[3],year:r[4],price:r[5],room:r[6],cab:r[7],box:r[8],status:r[9],cond:r[10],lbl,
   hist:[{d:dd(-400),t:'นำเข้าจากไฟล์ทะเบียน Excel เดิม'},...(lbl?[{d:dd(-210),t:'ติดฉลากเลขครุภัณฑ์และ QR, จัดเก็บเข้าตำแหน่ง '+r[7]}]:[])]}});
  const reqs=[
-  {id:'R-0418',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PH101',n:32,use:dd(2),ret:dd(2),items:['6625-060-0012/64','6625-060-0013/64'],kits:['K-M03'],status:'รออนุมัติ',note:'ใช้ 13:00–16:00'},
-  {id:'R-0417',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 1',room:'PH201',n:28,use:dd(1),ret:dd(1),items:['6625-010-0004/59','6625-011-0006/63'],kits:['K-L01'],status:'อนุมัติแล้ว',note:''},
-  {id:'R-0416',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 1',room:'PH102',n:30,use:dd(0),ret:dd(0),items:['6650-030-0008/63'],kits:['K-O01'],status:'กำลังยืม',note:''},
-  {id:'R-0415',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PH101',n:30,use:dd(-1),ret:dd(0),items:['6625-020-0016/60'],kits:['K-M01'],status:'กำลังยืม',note:''},
-  {id:'R-0412',by:'ผศ.ดร.กิตติ พรหมวงศ์',course:'กิจกรรมห้องเรียนพิเศษ วมว.',sec:'ค่าย ม.5',room:'PH201',n:40,use:dd(-6),ret:dd(-4),items:['6625-001-0013/57','6130-003-0007/60'],kits:['K-L02'],status:'กำลังยืม',note:'ยืมออกนอกห้อง'},
-  {id:'R-0408',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PH201',n:27,use:dd(-12),ret:dd(-10),rett:'12:00',items:['6625-001-0031/61'],kits:[],status:'กำลังยืม',note:'ยืมไปใช้ในงานวิจัยนักศึกษา'},
-  {id:'R-0409',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PH101',n:32,use:dd(-7),ret:dd(-7),items:['6625-020-0021/61'],kits:['K-M02'],status:'คืนแล้ว',note:'คืนครบ สภาพดี'},
-  {id:'R-0405',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 2',room:'PH102',n:29,use:dd(-9),ret:dd(-9),back:dd(-6),items:['6685-040-0004/56'],kits:[],status:'คืนแล้ว',note:'คืนพร้อมแจ้งชำรุด'},
-  {id:'R-0401',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PH101',n:30,use:dd(-14),ret:dd(-14),items:['6625-020-0022/61'],kits:[],status:'คืนแล้ว',note:''},
-  {id:'R-0398',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PH201',n:27,use:dd(-15),ret:dd(-15),items:['6130-003-0002/52'],kits:[],status:'ไม่อนุมัติ',note:'เครื่องส่งซ่อม ใช้ GPS-3030 แทน'},
+  {id:'R-0418',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PHY101',n:32,use:dd(2),ret:dd(2),items:['6625-060-0012/64','6625-060-0013/64'],kits:['K-M03'],status:'รออนุมัติ',note:'ใช้ 13:00–16:00'},
+  {id:'R-0417',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 1',room:'PHY201',n:28,use:dd(1),ret:dd(1),items:['6625-010-0004/59','6625-011-0006/63'],kits:['K-L01'],status:'อนุมัติแล้ว',note:''},
+  {id:'R-0416',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 1',room:'PHY102',n:30,use:dd(0),ret:dd(0),items:['6650-030-0008/63'],kits:['K-O01'],status:'กำลังยืม',note:''},
+  {id:'R-0415',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PHY101',n:30,use:dd(-1),ret:dd(0),items:['6625-020-0016/60'],kits:['K-M01'],status:'กำลังยืม',note:''},
+  {id:'R-0412',by:'ผศ.ดร.กิตติ พรหมวงศ์',course:'กิจกรรมห้องเรียนพิเศษ วมว.',sec:'ค่าย ม.5',room:'PHY201',n:40,use:dd(-6),ret:dd(-4),items:['6625-001-0013/57','6130-003-0007/60'],kits:['K-L02'],status:'กำลังยืม',note:'ยืมออกนอกห้อง'},
+  {id:'R-0408',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PHY201',n:27,use:dd(-12),ret:dd(-10),rett:'12:00',items:['6625-001-0031/61'],kits:[],status:'กำลังยืม',note:'ยืมไปใช้ในงานวิจัยนักศึกษา'},
+  {id:'R-0409',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 2',room:'PHY101',n:32,use:dd(-7),ret:dd(-7),items:['6625-020-0021/61'],kits:['K-M02'],status:'คืนแล้ว',note:'คืนครบ สภาพดี'},
+  {id:'R-0405',by:'อ.ดร.สุดารัตน์ บุญมา',course:'ปฏิบัติการฟิสิกส์ 2',sec:'กลุ่ม 2',room:'PHY102',n:29,use:dd(-9),ret:dd(-9),back:dd(-6),items:['6685-040-0004/56'],kits:[],status:'คืนแล้ว',note:'คืนพร้อมแจ้งชำรุด'},
+  {id:'R-0401',by:'อ.ดร.ปกรณ์ แสงทอง',course:'ปฏิบัติการฟิสิกส์ 1',sec:'กลุ่ม 1',room:'PHY101',n:30,use:dd(-14),ret:dd(-14),items:['6625-020-0022/61'],kits:[],status:'คืนแล้ว',note:''},
+  {id:'R-0398',by:'อ.ณัฐวุฒิ ทองดี',course:'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',sec:'กลุ่ม 2',room:'PHY201',n:27,use:dd(-15),ret:dd(-15),items:['6130-003-0002/52'],kits:[],status:'ไม่อนุมัติ',note:'เครื่องส่งซ่อม ใช้ GPS-3030 แทน'},
  ];
  const repairs=[
   {id:'M-071',no:'6130-003-0002/52',issue:'ไม่มีแรงดันออกที่ช่อง AC',by:'คุณวรรณา ศรีสุข',d:dd(-20),status:'กำลังซ่อม',cost:3500},
@@ -343,10 +356,10 @@ const IC={
  qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',alert:'<path d="M12 3 2 21h20zM12 10v5M12 18v.5"/>',inbox:'<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const MENU={
- guest:[['search','ค้นหาครุภัณฑ์','search'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit']],
- teacher:[['t-home','หน้าหลัก','home'],['search','ค้นหาครุภัณฑ์','search'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit'],['t-reqs','คำขอยืมของฉัน','list'],['t-report','แจ้งชำรุด','alert']],
- staff:[['s-home','งานวันนี้','inbox'],['s-reqs','จัดการคำขอยืม-คืน','list'],['s-assets','ทะเบียนครุภัณฑ์','box'],['s-store','ตำแหน่งจัดเก็บ','kit'],['s-repair','ซ่อมบำรุง','wrench'],['s-audit','ตรวจนับประจำปี','qr']],
- exec:[['e-home','ภาพรวม','chart'],['e-overdue','รายงานยืมเกินกำหนด','inbox'],['e-cond','สภาพและแผนทดแทน','alert'],['e-use','การใช้งานตามรายวิชา','list'],['e-audit','ผลตรวจนับประจำปี','qr'],['search','ค้นหาครุภัณฑ์','search']]};
+ guest:[['search','ค้นหาครุภัณฑ์','search'],['dash','สรุปครุภัณฑ์','chart'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit']],
+ teacher:[['t-home','หน้าหลัก','home'],['dash','สรุปครุภัณฑ์','chart'],['search','ค้นหาครุภัณฑ์','search'],['t-kits','ชุดอุปกรณ์ตามรายวิชา','kit'],['t-reqs','คำขอยืมของฉัน','list'],['t-report','แจ้งชำรุด','alert']],
+ staff:[['s-home','งานวันนี้','inbox'],['dash','แดชบอร์ดสรุป','chart'],['s-reqs','จัดการคำขอยืม-คืน','list'],['s-assets','ทะเบียนครุภัณฑ์','box'],['s-store','ตำแหน่งจัดเก็บ','kit'],['s-repair','ซ่อมบำรุง','wrench'],['s-audit','ตรวจนับประจำปี','qr']],
+ exec:[['dash','แดชบอร์ดสรุป','chart'],['e-home','ภาพรวม','chart'],['e-overdue','รายงานยืมเกินกำหนด','inbox'],['e-cond','สภาพและแผนทดแทน','alert'],['e-use','การใช้งานตามรายวิชา','list'],['e-audit','ผลตรวจนับประจำปี','qr'],['search','ค้นหาครุภัณฑ์','search']]};
 const badge=v=>{if(v==='s-home'||v==='s-reqs'){const n=S.reqs.filter(r=>r.status==='รออนุมัติ').length;return n?`<span class="badge">${n}</span>`:''}
  if(v==='e-overdue'){const n=S.reqs.filter(isLate).length;return n?`<span class="badge">${n}</span>`:''}
  if(v==='s-repair'){const n=S.repairs.filter(r=>r.status==='แจ้งแล้ว').length;return n?`<span class="badge">${n}</span>`:''}return ''};
@@ -501,6 +514,59 @@ V['e-audit']=()=>{const a=S.audit,t=S.items.length,c=a.counted.length,m=a.missin
  <div class="card"><h2>ความคืบหน้ารายห้อง</h2>${bars(Object.keys(ROOMS).map(r=>{const tt=S.items.filter(i=>i.room===r);const k=tt.filter(i=>a.counted.includes(i.no)).length;return[r+' '+ROOMS[r],tt.length?k/tt.length*100:0,Math.round(tt.length?k/tt.length*100:0)+'%']}),100)}</div>
  <h2 style="margin-top:22px">ไม่พบ ณ ตำแหน่งเดิม</h2>${itemTable(a.missing.map(item).filter(Boolean),true)}`};
 
+/* dashboard: สรุปครุภัณฑ์และการยืม-คืน (คำนวณจาก S.items / S.reqs จึงใช้ได้ทั้งโหมดตัวอย่างและ Google Sheets) */
+const unusable=i=>i.status==='ส่งซ่อม'||i.status==='รอจำหน่าย'||i.cond==='ชำรุด';
+function assetSplit(I){const bad=I.filter(unusable),ok=I.filter(i=>!unusable(i));
+ return {all:I,ok,bad,out:ok.filter(i=>i.status==='ถูกยืม'),res:ok.filter(i=>i.status==='จองแล้ว'),left:ok.filter(i=>i.status==='ว่าง'),
+  fix:bad.filter(i=>i.status==='ส่งซ่อม'),dispose:bad.filter(i=>i.status==='รอจำหน่าย'),wait:bad.filter(i=>i.status!=='ส่งซ่อม'&&i.status!=='รอจำหน่าย')}}
+const fyStart=()=>(today.getMonth()>=9?today.getFullYear():today.getFullYear()-1)+'-10-01';
+const backOf=r=>r.back||r.ret;
+const backLate=r=>r.status==='คืนแล้ว'&&backOf(r)>r.ret;
+const backDays=r=>Math.round((pd(backOf(r))-pd(r.ret))/864e5);
+const DP={fy:'ปีงบประมาณ '+(BY+(today.getMonth()>=9?1:0)),'30':'30 วันล่าสุด',all:'ทั้งหมด'};
+function loanSplit(p){const from=p==='30'?dd(-30):p==='fy'?fyStart():'';const R=S.reqs.filter(r=>!r.hidden);
+ const lent=R.filter(r=>['กำลังยืม','คืนแล้ว'].includes(r.status)&&(!from||r.use>=from));
+ const ret=R.filter(r=>r.status==='คืนแล้ว'&&(!from||backOf(r)>=from));
+ return {lent,ret,late:ret.filter(backLate),ontime:ret.filter(r=>!backLate(r)),overdue:R.filter(isLate).sort((a,b)=>lateDays(b)-lateDays(a)),onloan:R.filter(r=>r.status==='กำลังยืม'&&!isLate(r)),pend:R.filter(r=>r.status==='รออนุมัติ'),appr:R.filter(r=>r.status==='อนุมัติแล้ว')}}
+const nIt=L=>L.reduce((s,r)=>s+r.items.length,0);
+const kpi=(k,v,l,s,c,click=true)=>`<${click?'button':'div'} class="kpi" style="--c:${c}"${click?` data-dk="${k}" aria-label="${esc(l)} ${v} ดูรายการ"`:''}><span class="l">${l}</span><span class="v num">${fmt(v)}</span>${s?`<span class="s">${s}</span>`:''}${click?'<span class="go">ดูรายการ ›</span>':''}</${click?'button':'div'}>`;
+const seg=parts=>{const t=parts.reduce((s,p)=>s+p[1],0)||1;return `<div class="seg" role="img" aria-label="${esc(parts.map(([l,n])=>l+' '+n).join(', '))}">${parts.map(([l,n,c,fg])=>n?`<i style="flex:${n};background:${c};color:${fg||'#fff'}" title="${esc(l)} ${n} (${Math.round(n/t*100)}%)">${n/t>=.07?n:''}</i>`:'').join('')}</div><div class="key">${parts.map(([l,n,c])=>`<span style="--c:${c}">${esc(l)} <b class="num">${n}</b> <span class="sub" style="display:inline">(${Math.round(n/t*100)}%)</span></span>`).join('')}</div>`};
+const DC={ok:'#007a47',res:'#f2b544',out:'#6b3fa0',bad:'#b3001b',late:'#c26a00',mut:'#8a95a3'};
+function loanTable(L,kind){if(!L.length)return `<div class="empty">ไม่มีรายการ</div>`;const p=priv();
+ return `<div class="scroll"><table class="stack"><thead><tr><th>คำขอ</th>${p?'<th>ผู้ยืม</th>':''}<th>รายวิชา</th><th>ครุภัณฑ์</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>${kind==='overdue'?'เกินกำหนด':'คืนจริง'}</th></tr></thead><tbody>
+ ${L.map(r=>{const late=isLate(r)?lateDays(r):r.status==='คืนแล้ว'?backDays(r):0;return `<tr><td class="num" style="white-space:nowrap"><b>${esc(r.id)}</b></td>${p?`<td>${esc(r.by)}</td>`:''}<td>${esc(r.course)}<span class="sub">${esc(r.sec)}</span></td><td>${r.items.length} ชิ้น<span class="sub">${itemNames(r).slice(0,2).map(esc).join(', ')}${r.items.length>2?' …':''}</span></td><td style="white-space:nowrap">${th(r.use)}</td><td style="white-space:nowrap">${th(r.ret)}<span class="sub">${esc(r.rett||'16:30')} น.</span></td>
+ <td style="white-space:nowrap">${isLate(r)?`<b style="color:var(--bad)">${late} วัน</b><span class="sub">ยังไม่คืน</span>`:r.status==='คืนแล้ว'?`${th(backOf(r))}<span class="sub" style="color:${late>0?'var(--warn)':'var(--gd)'}">${late>0?`ช้า ${late} วัน`:'ตามเวลา'}</span>`:'<span class="sub">ยังไม่ถึงกำหนด</span>'}</td></tr>`}).join('')}</tbody></table></div>`}
+function peopleTable(L){const m={};const add=(r,k)=>{const o=m[r.by]||(m[r.by]={by:r.by,lent:0,ontime:0,late:0,overdue:0,days:0});o[k]++};
+ L.lent.forEach(r=>add(r,'lent'));L.ontime.forEach(r=>add(r,'ontime'));L.late.forEach(r=>{add(r,'late');m[r.by].days+=backDays(r)});L.overdue.forEach(r=>{add(r,'overdue');m[r.by].days+=lateDays(r)});
+ const P=Object.values(m).sort((a,b)=>b.overdue-a.overdue||b.late-a.late||b.days-a.days);if(!P.length)return `<div class="empty">ยังไม่มีประวัติการยืม</div>`;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>ผู้ยืม</th><th>ยืม</th><th>ส่งตามเวลา</th><th>ส่งช้า</th><th>ค้างส่ง</th><th>สรุป</th></tr></thead><tbody>${P.map(o=>{const due=o.ontime+o.late+o.overdue;const pc=due?Math.round(o.ontime/due*100):null;
+ return `<tr><td><b>${esc(o.by)}</b></td><td class="num">${o.lent}</td><td class="num">${o.ontime}</td><td class="num">${o.late?`<b style="color:var(--warn)">${o.late}</b>`:0}</td><td class="num">${o.overdue?`<b style="color:var(--bad)">${o.overdue}</b>`:0}</td><td>${o.overdue?'<span class="tag t-bad">มีค้างส่ง</span>':o.late?'<span class="tag t-warn">เคยส่งช้า</span>':'<span class="tag t-ok">ส่งตรงเวลา</span>'}${pc!==null?`<span class="sub">ตรงเวลา ${pc}%${o.days?` · ช้ารวม ${o.days} วัน`:''}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
+V.dash=()=>{const p=priv(),g=S.role==='guest',A=assetSplit(S.items),dp=S.dp||'all',L=loanSplit(dp);const n=A.all.length;
+ const due=L.ret.length+L.overdue.length,pc=due?Math.round(L.ontime.length/due*100):0;
+ const head=`คงเหลือพร้อมให้ยืม ${fmt(A.left.length)} จาก ${fmt(n)} รายการ`;
+ const assets=p?[kpi('all',n,'ครุภัณฑ์ทั้งหมด','ในทะเบียนของระบบ','var(--ink)'),kpi('ok',A.ok.length,'ใช้ได้',Math.round(A.ok.length/(n||1)*100)+'% ของทั้งหมด',DC.ok),kpi('bad',A.bad.length,'ชำรุด',`รอซ่อม ${A.wait.length} · ส่งซ่อม ${A.fix.length} · รอจำหน่าย ${A.dispose.length}`,DC.bad),kpi('out',A.out.length,'ถูกยืมอยู่','อยู่กับผู้ยืม',DC.out),kpi('res',A.res.length,'จองแล้ว','อนุมัติแล้ว รอส่งมอบ',DC.res),kpi('left',A.left.length,'คงเหลือพร้อมให้ยืม','ใช้ได้และอยู่ในคลัง',DC.ok)]
+  :[kpi('all',n,'ครุภัณฑ์ทั้งหมด','','var(--ink)'),kpi('left',A.left.length,'พร้อมให้ยืม','คงเหลือในคลัง',DC.ok),kpi('out',A.out.length,'ถูกยืมอยู่','',DC.out),kpi('res',A.res.length,'จองแล้ว','',DC.res),kpi('bad',A.bad.length,'ไม่พร้อมใช้','ชำรุดหรืออยู่ระหว่างซ่อม',DC.bad)];
+ const cats=CATS.map((c,k)=>{const s=assetSplit(S.items.filter(i=>i.cat===k));return [c,k,s]}).filter(x=>x[2].all.length);
+ const catRows=cats.map(([c,k,s])=>`<tr class="click" data-dk="cat:${k}" tabindex="0"><td><b>${esc(c)}</b></td><td class="num">${s.all.length}</td>${p?`<td class="num">${s.ok.length}</td>`:''}<td class="num">${s.bad.length?`<b style="color:var(--bad)">${s.bad.length}</b>`:0}</td><td class="num">${s.out.length+s.res.length}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><b class="num" style="min-width:2ch">${s.left.length}</b><span class="mini" title="คงเหลือ ${s.left.length} จาก ${s.all.length}"><i style="width:${s.left.length/s.all.length*100}%"></i></span></div></td></tr>`).join('');
+ return `<div class="dhead"><div><h1>${head}</h1><p class="lead" style="margin-bottom:0">สรุปครุภัณฑ์และการยืม-คืน ณ ${th(dd(0))} · ตัวเลขอัปเดตทันทีเมื่อมีการยืม คืน หรือแจ้งชำรุด${g?'':' · แตะการ์ดเพื่อดูรายการ'}</p></div><button class="btn noprint" id="dPrint">พิมพ์ / บันทึก PDF</button></div>
+ <section class="dsec"><h2>ครุภัณฑ์ตอนนี้</h2><div class="kpis">${assets.join('')}</div>
+ <div class="card">${seg([[p?'คงเหลือพร้อมให้ยืม':'พร้อมให้ยืม',A.left.length,DC.ok],['จองแล้ว',A.res.length,DC.res,'#1a1200'],['ถูกยืมอยู่',A.out.length,DC.out],[p?'ชำรุด':'ไม่พร้อมใช้',A.bad.length,DC.bad]])}</div></section>
+ ${g?`<section class="dsec"><div class="card row" style="background:var(--mist);border:0;justify-content:space-between"><span>สถิติการยืม-คืนแสดงเฉพาะผู้ที่เข้าสู่ระบบด้วยบัญชี @ubu.ac.th</span><button class="btn pri" data-login>เข้าสู่ระบบด้วย Google</button></div></section>`:`
+ <section class="dsec"><div class="dhead" style="margin-bottom:12px"><h2 style="margin:0">การยืม-คืน</h2><div class="row noprint" role="group" aria-label="ช่วงเวลา" style="gap:6px">${Object.entries(DP).map(([k,l])=>`<button class="btn sm ${dp===k?'dark':''}" data-dp="${k}" aria-pressed="${dp===k}">${l}</button>`).join('')}</div></div>
+ <div class="kpis">${kpi('lent',L.lent.length,'ยืม',`${nIt(L.lent)} ชิ้น · ส่งมอบใน${DP[dp]==='ทั้งหมด'?'ระบบ':'ช่วงนี้'}`,DC.out)}${kpi('ret',L.ret.length,'คืนแล้ว',`${nIt(L.ret)} ชิ้น`,'var(--ink)')}${kpi('ontime',L.ontime.length,'ส่งตามเวลา',due?`ตรงเวลา ${pc}% ของที่ถึงกำหนด`:'',DC.ok)}${kpi('late',L.late.length,'ส่งช้า','คืนแล้วแต่เลยกำหนด',DC.late)}${kpi('overdue',L.overdue.length,'ค้างส่ง',L.overdue.length?`เลยกำหนด ยังไม่คืน · นานสุด ${lateDays(L.overdue[0])} วัน`:'เลยกำหนด ยังไม่คืน',DC.bad)}${kpi('onloan',L.onloan.length,'กำลังยืม','ยังไม่ถึงกำหนดคืน',DC.mut)}</div>
+ <div class="card"><h3 style="font-size:16px;margin-bottom:4px">ผลการคืนของคำขอที่ส่งมอบแล้ว</h3>${seg([['ส่งตามเวลา',L.ontime.length,DC.ok],['ส่งช้า',L.late.length,DC.late],['ค้างส่ง',L.overdue.length,DC.bad],['กำลังยืม (ยังไม่ถึงกำหนด)',L.onloan.length,DC.mut]])}${L.pend.length||L.appr.length?`<p class="sub" style="margin:10px 0 0">ยังไม่นับ: รออนุมัติ ${L.pend.length} คำขอ · อนุมัติแล้วรอส่งมอบ ${L.appr.length} คำขอ</p>`:''}</div></section>
+ <section class="dsec"><h2>ค้างส่ง ต้องติดตาม (${L.overdue.length})</h2>${L.overdue.length?loanTable(L.overdue,'overdue'):'<div class="empty">ไม่มีรายการค้างส่ง ทุกคำขอคืนตามกำหนด</div>'}${L.overdue.length?`<p class="sub" style="margin-top:8px">ระบบส่งอีเมลเตือนผู้ยืมวันแรกที่เลยกำหนดและทุก 3 วัน${p?' · <a href="#" data-go="'+(S.role==='exec'?'e-overdue':'s-reqs')+'">'+(S.role==='exec'?'ดูรายงานรายสัปดาห์':'ไปที่การรับคืน')+'</a>':''}</p>`:''}</section>
+ ${p?`<section class="dsec"><h2>ประวัติการคืนรายบุคคล</h2><p class="sub" style="margin:-6px 0 10px">${DP[dp]} · เรียงจากผู้ที่มีค้างส่งและส่งช้ามากที่สุด</p>${peopleTable(L)}</section>`:''}`}
+ <section class="dsec"><h2>คงเหลือตามหมวดหมู่</h2><div class="scroll"><table class="stack"><thead><tr><th>หมวดหมู่</th><th>ทั้งหมด</th>${p?'<th>ใช้ได้</th><th>ชำรุด</th>':'<th>ไม่พร้อมใช้</th>'}<th>ยืม / จอง</th><th>คงเหลือพร้อมให้ยืม</th></tr></thead><tbody>${catRows}
+ <tr style="font-weight:600"><td>รวม</td><td class="num">${n}</td>${p?`<td class="num">${A.ok.length}</td>`:''}<td class="num">${A.bad.length}</td><td class="num">${A.out.length+A.res.length}</td><td class="num">${A.left.length}</td></tr></tbody></table></div></section>
+ <p class="note">นิยาม: <b>${p?'ใช้ได้':'พร้อมให้ยืม'}</b> = ไม่ชำรุดและไม่อยู่ระหว่างซ่อมหรือรอจำหน่าย · <b>คงเหลือพร้อมให้ยืม</b> = ใช้ได้และอยู่ในคลัง ไม่ถูกยืมหรือจอง${g?'':' · <b>ส่งตามเวลา / ส่งช้า</b> เทียบวันคืนจริงกับกำหนดคืน · <b>ค้างส่ง</b> = เลยกำหนดคืนแล้วยังไม่คืน (นับทุกช่วงเวลา) · ช่วงเวลานับจากวันที่ยืมหรือวันที่คืน'}</p>`};
+function dashDrill(k){const A=assetSplit(S.items),L=loanSplit(S.dp||'all'),p=priv(),x='<button class="btn" data-close>ปิด</button>';
+ if(k.startsWith('cat:')){const c=+k.slice(4),l=S.items.filter(i=>i.cat===c);open(`${esc(CATS[c])} (${l.length})`,itemTable(l,p),x);return}
+ const IT={all:'ครุภัณฑ์ทั้งหมด',ok:'ใช้ได้',bad:p?'ชำรุด':'ไม่พร้อมใช้',out:'ถูกยืมอยู่',res:'จองแล้ว',left:p?'คงเหลือพร้อมให้ยืม':'พร้อมให้ยืม'};
+ if(IT[k]){open(`${IT[k]} (${A[k].length})`,itemTable(A[k],p),x);return}
+ const RQ={lent:'ยืม',ret:'คืนแล้ว',ontime:'ส่งตามเวลา',late:'ส่งช้า',overdue:'ค้างส่ง',onloan:'กำลังยืม (ยังไม่ถึงกำหนด)'};
+ if(RQ[k]&&S.role!=='guest')open(`${RQ[k]} (${L[k].length} คำขอ)`,`${['overdue','onloan'].includes(k)?'':`<p class="sub" style="margin-top:0">${DP[S.dp||'all']}</p>`}${loanTable(L[k],k)}`,x)}
+
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg');
 function open(title,body,foot=''){dlg.innerHTML=`<div class="mh"><h2>${title}</h2><button class="x" data-close aria-label="ปิด">×</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}`;if(!dlg.open)dlg.showModal()}
@@ -515,7 +581,7 @@ function showItem(no){const i=item(no);if(!i)return;const R=S.role;const inCart=
  open(`<span class="num" style="display:block;font-size:24px">${esc(i.no)}</span>${esc(i.name)}`,`<div class="detail"><div><dl><dt>ฉลาก QR</dt><dd>${i.lbl?'<span class="tag t-ok">ติดบนอุปกรณ์แล้ว</span>':'<span class="tag t-warn">ยังไม่ติดฉลาก</span>'}</dd><dt>หมวดหมู่</dt><dd>${esc(CATS[i.cat])}</dd><dt>ยี่ห้อ/รุ่น</dt><dd>${esc(i.model)}</dd><dt>ปีงบประมาณ</dt><dd>${i.year} (อายุ ${age(i)} ปี)</dd>${R==='staff'||R==='exec'?`<dt>ราคา</dt><dd>${baht(i.price)}</dd>`:''}${R==='staff'||R==='exec'?`<dt>สถานะ</dt><dd>${stTag(i.status)}</dd><dt>สภาพ</dt><dd>${cdTag(i.cond)}</dd>`:`<dt>ความพร้อม</dt><dd>${avTag(i)}</dd>`}</dl>
  <h3 style="margin:16px 0 8px;font-size:16px">ตำแหน่งจัดเก็บ</h3>${loc(i)}</div><div class="qr">${qr(i.no)}<div class="num" style="margin-top:6px;font-weight:600">${esc(i.no)}</div>QR = เลขทะเบียนครุภัณฑ์</div></div>
  <h3 style="margin:18px 0 8px;font-size:16px">ประวัติ</h3><ul class="tl">${hist.map(h=>`<li><b>${th(h.d)}</b> · ${esc(h.t)}</li>`).join('')}</ul>`,foot)}
-function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:'',year:BY,price:0,room:'PH204',cab:'',box:'—',status:'ว่าง',cond:'ดี',lbl:false};
+function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:'',year:BY,price:0,room:'PHY204',cab:'',box:'—',status:'ว่าง',cond:'ดี',lbl:false};
  open(no?'แก้ไขครุภัณฑ์':'เพิ่มครุภัณฑ์',`<form id="itemForm" class="grid g2" style="gap:0 14px"><label>เลขครุภัณฑ์<input id="i-no" required value="${esc(i.no)}" ${no?'readonly':''} placeholder="6625-001-0000/68" inputmode="numeric"><span class="sub">รูปแบบ ประเภท-ชนิด-ลำดับ/ปี เช่น 6625-001-0012/57${no?' · แก้เลขไม่ได้ หากบันทึกผิดให้ลบแล้วเพิ่มใหม่':''}</span></label><label>ชื่อครุภัณฑ์<input id="i-name" required value="${esc(i.name)}"></label>
  <label>หมวดหมู่<select id="i-cat">${CATS.map((c,k)=>`<option value="${k}" ${k===i.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>ยี่ห้อ/รุ่น<input id="i-model" value="${esc(i.model)}"></label>
  <label>ปีงบประมาณ<input id="i-year" type="number" value="${i.year}"></label><label>ราคา (บาท)<input id="i-price" type="number" value="${i.price}"></label>
@@ -569,6 +635,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr.clic
  if(d.acct){if(!d.acct.endsWith('@ubu.ac.th')){$('#loginErr').hidden=false;return}close();S.role=d.as;S.cart=[];S.f=null;render();toast(`เข้าสู่ระบบเป็น ${d.acct} · สิทธิ์ ${RL[d.as]}`);return}
  if(d.go){if(dlg.open)close();go(d.go);return}
  if(d.close!==undefined){close();return}
+ if(d.dk){dashDrill(d.dk);return}
+ if(d.dp){S.dp=d.dp;render();return}
+ if(t.id==='dPrint'){print();return}
  if(d.item){showItem(d.item);return}
  if(d.kit){const k='kit:'+d.kit;S.cart=S.cart.includes(k)?S.cart.filter(c=>c!==k):[...S.cart,k];render();return}
  if(d.add){S.cart=S.cart.includes(d.add)?S.cart.filter(c=>c!==d.add):[...S.cart,d.add];render();showItem(d.add);return}
@@ -607,7 +676,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr.clic
   if(o){Object.assign(o,x);o.hist.push({d:dd(0),t:'แก้ไขข้อมูลโดย '+USERS.staff.name})}else S.items.unshift({...x,hist:[{d:dd(0),t:'เพิ่มเข้าระบบโดย '+USERS.staff.name}]});
   close();render();if(!o&&!x.lbl){labels([item(x.no)]);toast('เพิ่มแล้ว พิมพ์ฉลาก QR เพื่อติดบนอุปกรณ์')}else toast('บันทึกแล้ว');return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))showItem(e.target.dataset.item)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.click'))e.target.dataset.dk?dashDrill(e.target.dataset.dk):showItem(e.target.dataset.item)});
 document.addEventListener('input',e=>{const id=e.target.id;if(['fq','fcat','froom','fst'].includes(id)){S.f={q:$('#fq').value,cat:$('#fcat').value,room:$('#froom').value,st:$('#fst').value};const L=filtered();$('#tbl').innerHTML=itemTable(L,priv(),S.role==='staff'&&S.view.staff==='s-assets');if($('#cnt'))$('#cnt').textContent=L.length;save()}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.classList.contains('mt')){const r=S.repairs.find(x=>x.id===t.dataset.m);r.status=t.value;const i=item(r.no);if(i){if(t.value==='ซ่อมเสร็จ'){i.status='ว่าง';i.cond='พอใช้';i.hist.push({d:dd(0),t:`ซ่อมเสร็จ (${r.id})`})}else if(t.value.startsWith('ซ่อมไม่ได้')){i.status='รอจำหน่าย'}else i.status='ส่งซ่อม'}render();toast(`${r.id}: ${t.value}`)}
