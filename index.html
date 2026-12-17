@@ -63,6 +63,7 @@ main{padding:24px max(16px,3vw) 60px;max-width:1240px;width:100%}
 /* controls */
 .btn{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:10px;min-height:44px;font-weight:500}
 .btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn[data-acct][aria-current=true]{border:2px solid var(--gd);background:var(--mist)}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 .btn.sm{min-height:44px;padding:5px 12px;font-size:14px}
@@ -277,9 +278,21 @@ function seed(){
 const KEY='physAssetMock.v4';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.items)S=seed();
+/* ยังไม่ได้เข้าสู่ระบบ (หรือออกจากระบบแล้ว) = ผู้เยี่ยมชมเสมอ: ข้อมูลเก่าที่ค้างบทบาทไว้โดยไม่มีบัญชีจะไม่ได้สิทธิ์ต่อ */
+if(!S.auth||!S.auth.mail||!S.auth.mail.endsWith('@ubu.ac.th'))S.auth=null;
+if(!S.auth)S.role='guest';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const item=no=>S.items.find(i=>i.no===no);
 const kit=id=>S.kits.find(k=>k.id===id);
+/* ออกจากระบบ: ล้างข้อมูลที่เก็บไว้ในเครื่องทั้งหมด (localStorage, sessionStorage, Cache Storage, สถานะ Google Sign-In) แล้วกลับเป็นผู้เยี่ยมชม */
+function logout(){
+ try{Object.keys(localStorage).filter(k=>k.startsWith('physAsset')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{sessionStorage.clear()}catch(e){}
+ try{window.caches&&caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}catch(e){}
+ try{window.google?.accounts?.id?.disableAutoSelect?.()}catch(e){}
+ if(dlg.open)close();
+ S=seed();S.auth=null;S.role='guest';render();
+}
 
 /* ---------- small renderers ---------- */
 const stTag=s=>`<span class="tag ${{'ว่าง':'t-ok','ถูกยืม':'t-info','จองแล้ว':'t-warn','ส่งซ่อม':'t-bad','รอจำหน่าย':'t-bad'}[s]||''}">${esc(s)}</span>`;
@@ -536,9 +549,9 @@ function openNo(no){stopCam();const i=item(no.trim());if(i){showItem(i.no);retur
 function delItem(no){const i=item(no);const busy=['ถูกยืม','จองแล้ว'].includes(i.status);
  open(`ลบ ${esc(i.no)}`,busy?`<p style="margin-top:0"><b>${esc(i.name)}</b> ${i.status==='ถูกยืม'?'ถูกยืมอยู่':'ถูกจองไว้'} ลบไม่ได้จนกว่าจะคืนหรือยกเลิกคำขอ</p>`:`<p style="margin-top:0"><b>${esc(i.name)}</b> จะถูกนำออกจากทะเบียนและหน้าค้นหาสาธารณะ</p><label>เหตุผล<select id="delWhy"><option>บันทึกผิด / ซ้ำ</option><option>จำหน่ายแล้ว</option><option>โอนย้ายออกจากภาควิชา</option></select></label><p class="sub">ระบบจริงเก็บประวัติไว้ (ลบแบบซ่อน) เพื่อใช้ตรวจสอบย้อนหลัง</p>`,
  busy?`<button class="btn" data-close>ปิด</button>`:`<button class="btn" data-close>ยกเลิก</button><button class="btn danger" id="doDel" data-no="${esc(no)}">ลบครุภัณฑ์</button>`)}
-function login(){const acc=[...['teacher','staff','exec'].map(r=>[USERS[r].name,USERS[r].mail,r,RL[r]]),['นักศึกษา ทดสอบ','student.test@gmail.com','','']];
- open('เข้าสู่ระบบ',`<p style="margin-top:0">ใช้บัญชี Google ขององค์กร <b>@ubu.ac.th</b> เท่านั้น สิทธิ์การใช้งานกำหนดโดยผู้ดูแลระบบตามอีเมล</p>
- <div class="grid" style="gap:8px">${acc.map(([n,m,r,l])=>`<button class="btn" style="display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;min-height:56px" data-acct="${esc(m)}" data-as="${r}"><span><b>${esc(n)}</b><span class="sub">${esc(m)}</span></span>${l?`<span class="tag">${l}</span>`:''}</button>`).join('')}</div>
+function login(want){const acc=[...['teacher','staff','exec'].map(r=>[USERS[r].name,USERS[r].mail,r,RL[r]]),['นักศึกษา ทดสอบ','student.test@gmail.com','','']];
+ open('เข้าสู่ระบบ',`${want&&RL[want]?`<p class="tag t-warn" style="display:block;margin:0 0 12px;padding:10px 12px;border-radius:10px">ต้องเข้าสู่ระบบก่อนจึงจะใช้งานในฐานะ${esc(RL[want])}ได้</p>`:''}<p style="margin-top:0">ใช้บัญชี Google ขององค์กร <b>@ubu.ac.th</b> เท่านั้น สิทธิ์การใช้งานกำหนดโดยผู้ดูแลระบบตามอีเมล</p>
+ <div class="grid" style="gap:8px">${acc.map(([n,m,r,l])=>`<button class="btn" style="display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;min-height:56px" data-acct="${esc(m)}" data-as="${r}"${want&&r===want?' aria-current="true" autofocus':''}><span><b>${esc(n)}</b><span class="sub">${esc(m)}</span></span>${l?`<span class="tag">${l}</span>`:''}</button>`).join('')}</div>
  <p id="loginErr" hidden class="tag t-bad" style="margin-top:12px;display:block;padding:10px 12px;border-radius:10px">บัญชีนี้ไม่ใช่ @ubu.ac.th จึงเข้าสู่ระบบไม่ได้ ยังเปิดดูหน้าแสดงผลสาธารณะได้ตามปกติ</p>
  <p class="note">หน้าจอจำลอง: ระบบจริงจะเปิดหน้าเลือกบัญชีของ Google (OAuth) และจำกัดโดเมนที่ฝั่งเซิร์ฟเวอร์</p>`,`<button class="btn" data-close>ดูต่อแบบไม่เข้าสู่ระบบ</button>`)}
 function borrowForm(){const its=[],ks=[];S.cart.forEach(c=>c.startsWith('kit:')?ks.push(c.slice(4)):its.push(c));
@@ -563,10 +576,13 @@ function act(a,id){if(S.role!=='staff'){toast('เฉพาะเจ้าหน
  render()}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr.click');if(!t)return;const d=t.dataset;
  if(t.tagName==='A'&&t.getAttribute('href')==='#')e.preventDefault();
- if(d.role){S.role=d.role;S.cart=[];S.f=null;render();return}
- if(d.login!==undefined||(t.id==='authBtn'&&S.role==='guest')){login();return}
- if(t.id==='authBtn'){S.role='guest';S.cart=[];S.f=null;render();toast('ออกจากระบบแล้ว กลับสู่หน้าแสดงผลสาธารณะ');return}
- if(d.acct){if(!d.acct.endsWith('@ubu.ac.th')){$('#loginErr').hidden=false;return}close();S.role=d.as;S.cart=[];S.f=null;render();toast(`เข้าสู่ระบบเป็น ${d.acct} · สิทธิ์ ${RL[d.as]}`);return}
+ if(d.role){
+  if(d.role==='guest'){if(S.auth){logout();toast('ออกจากระบบและล้างข้อมูลในเครื่องแล้ว กลับสู่หน้าแสดงผลสาธารณะ')}return}
+  if(!S.auth){login(d.role);return} /* ยังไม่ได้เข้าสู่ระบบ: ต้องผ่านหน้าเข้าสู่ระบบก่อนทุกครั้ง */
+  S.role=d.role;S.cart=[];S.f=null;render();return}
+ if(d.login!==undefined||(t.id==='authBtn'&&!S.auth)){login();return}
+ if(t.id==='authBtn'){logout();toast('ออกจากระบบและล้างข้อมูลในเครื่องแล้ว กลับสู่หน้าแสดงผลสาธารณะ');return}
+ if(d.acct){if(!d.acct.endsWith('@ubu.ac.th')){$('#loginErr').hidden=false;return}close();S.auth={mail:d.acct,at:Date.now()};S.role=d.as;S.cart=[];S.f=null;render();toast(`เข้าสู่ระบบเป็น ${d.acct} · สิทธิ์ ${RL[d.as]}`);return}
  if(d.go){if(dlg.open)close();go(d.go);return}
  if(d.close!==undefined){close();return}
  if(d.item){showItem(d.item);return}
@@ -589,7 +605,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,tr.clic
  if(d.rf){S.rf=d.rf;render();return}
  if(t.id==='cart'){borrowForm();return}
  if(t.id==='doReject'){if(S.role!=='staff')return;const r=S.reqs.find(x=>x.id===d.r),w=$('#rejWhy').value.trim();if(!w){toast('ใส่เหตุผลให้ผู้ยืมทราบก่อน');return}r.status='ไม่อนุมัติ';r.note=w;r.items.forEach(n=>{const i=item(n);if(i&&i.status==='จองแล้ว')i.status='ว่าง'});close();render();toast(`ไม่อนุมัติ ${r.id} และแจ้งเหตุผลแล้ว`);return}
- if(t.id==='reset'){S=seed();S.role=document.querySelector('.roles [aria-pressed=true]')?.dataset.role||'guest';render();toast('รีเซ็ตข้อมูลตัวอย่างแล้ว');return}
+ if(t.id==='reset'){const a=S.auth;S=seed();S.auth=a;S.role=a?(document.querySelector('.roles [aria-pressed=true]')?.dataset.role||'guest'):'guest';render();toast('รีเซ็ตข้อมูลตัวอย่างแล้ว');return}
  if(t.id==='addItem'){editItem(null);return}
  if(t.id==='printQR'){labels(S.items.filter(i=>!i.lbl));return}
  if(t.id==='submitB'){const v=k=>$('#'+k).value;const its=[...new Set([...S.cart.filter(c=>!c.startsWith('kit:')),...S.cart.filter(c=>c.startsWith('kit:')).flatMap(c=>kit(c.slice(4))?.items||[])])];
