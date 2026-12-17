@@ -1,1 +1,4 @@
 dist/app/
+docs/manual/fonts/
+docs/manual/.manual-print.html
+node_modules/
