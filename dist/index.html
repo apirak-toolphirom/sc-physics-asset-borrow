@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('phyTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#features">ข้ามไปเนื้อหา</a>
@@ -31,6 +32,7 @@
       <a href="#alerts">แจ้งเตือน</a>
       <a class="btn btn-sm" href="app/" data-app>เปิดระบบ</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="เปลี่ยนธีมหน้าจอ" title="ธีมหน้าจอ (ถนอมสายตา)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span>ธีม</span></button>
   </div>
 </header>
 
@@ -173,5 +175,6 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/theme.js"></script>
 </body>
 </html>

@@ -7,12 +7,28 @@
 <meta name="claude:search" content="Clickable mockup of a Thai-language asset and lab equipment management system for a university physics department. Browse as a public guest without login, sign in with a university Google account, and use a demo strip to view as three roles, instructor, lab staff and executive, to search equipment, request lab kits for a course, approve and check out loans, record returns and condition, track repairs, run the yearly stock count with QR labels, and view summary reports. Every item shows its asset number and QR code, and QR codes hold the asset number, and a scan button reads them from the camera or a photo and opens that item. Overdue loans trigger email notices and a weekly overdue report for the department head. Looks like an admin web app with a top role switcher, side menu, tables and bar charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('phyTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#060f1a);--ink:light-dark(#0b0b10,#e8f1fa);--mut:light-dark(#4a5562,#a3b5c9);
 --line:light-dark(#dde6ef,#1c3350);--mist:light-dark(#eef6fd,#0b1a2b);--card:light-dark(#ffffff,#0d1f33);
 --g:#0b5cad;--gd:light-dark(#094d91,#7cc0ff);--ok:#007a47;--okd:light-dark(#006b3e,#3fd08f);--warn:light-dark(#8a4b00,#ffb35c);--bad:light-dark(#c8102e,#ff6b7f);--info:light-dark(#6b3fa0,#c9adff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ธีมถนอมสายตา (v18): ค่าเริ่มต้นคือฟ้าคราม-ขาว ตามโหมดสว่าง/มืดของเครื่อง */
+:root[data-theme=sepia]{color-scheme:light;--bg:#f3ead6;--card:#faf4e4;--ink:#3a2e20;--mut:#6b5843;--line:#dfd0b2;--mist:#ebe0c6;--g:#8a5a2b;--gd:#764a1e;--ok:#00703f;--okd:#00663a;--warn:#7f4400;--bad:#b0122b;--info:#64399a}
+:root[data-theme=sage]{color-scheme:light;--bg:#e4ece0;--card:#eef3eb;--ink:#1f2b22;--mut:#4b5a4e;--line:#c8d6c2;--mist:#d7e3d2;--g:#3b6a4d;--gd:#2d5a3f;--ok:#1a6a3c;--okd:#165f35;--warn:#7a4300;--bad:#ac1229;--info:#5c3a8c}
+:root[data-theme=night]{color-scheme:dark;--bg:#17130f;--card:#211b15;--ink:#e2d4bf;--mut:#ad9d86;--line:#3a2f24;--mist:#2a2219;--g:#6e4820;--gd:#e2ab62;--ok:#5bbd86;--okd:#5bbd86;--warn:#eeb05a;--bad:#ff8c7c;--info:#cbb2f5}
+:root[data-theme=night] img{filter:brightness(.85)}
+.theme-pop{position:fixed;inset:auto 12px auto auto;top:64px;margin:0;width:min(320px,calc(100% - 24px));padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.theme-pop h3{font-size:15px;margin:4px 8px 8px}
+.theme-pop button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid transparent;background:transparent;color:inherit;padding:8px 10px;border-radius:12px;min-height:52px;font:inherit;line-height:1.3;cursor:pointer}
+.theme-pop button:hover{background:var(--mist)}
+.theme-pop button[aria-checked=true]{border-color:var(--g);background:var(--mist)}
+.theme-pop small{display:block;color:var(--mut);font-size:13px}
+.theme-sw{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,0,0,.2);position:relative;overflow:hidden}
+.theme-sw i{position:absolute;right:0;bottom:0;width:50%;height:50%}
+:root[data-theme=night] :focus-visible{outline-color:var(--gd)}
+:root[data-theme=night] #authBtn{background:var(--ink)!important;border-color:var(--ink)!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -28,7 +44,7 @@ button{cursor:pointer}
 header{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(16px,2vw)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.2;margin-right:auto}
 .brand small{display:block;font-weight:400;font-size:13px;opacity:.9}
-.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px max(16px,2vw);background:light-dark(#f1f5f9,#0a1726);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px max(16px,2vw);background:color-mix(in srgb,var(--ink) 4%,var(--bg));border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
 .roles{display:flex;gap:4px;flex-wrap:wrap}
 .roles button{border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:99px;min-height:36px;font-size:14px}
 .roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -155,8 +171,9 @@ dt{color:var(--mut)}dd{margin:0}
     <div>ระบบบริหารจัดการครุภัณฑ์<small>ภาควิชาฟิสิกส์ คณะวิทยาศาสตร์</small></div>
   </div>
   <button class="btn" id="scanBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.7);display:inline-flex;gap:8px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 12h10"/></svg>สแกน QR</button>
+  <button class="btn" id="themeBtn" aria-label="เปลี่ยนธีมหน้าจอ" title="ธีมหน้าจอ (ถนอมสายตา)" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.7);display:inline-flex;gap:8px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span>ธีม</span></button>
   <div class="who" id="who"></div>
-  <button class="btn sm" id="authBtn" style="background:#fff;color:#094d91;border-color:#fff"></button>
+  <button class="btn sm" id="authBtn" style="background:#fff;color:var(--g);border-color:#fff"></button>
 </header>
 <div class="shell">
   <nav id="nav" aria-label="เมนู"></nav>
@@ -659,6 +676,24 @@ const deep=()=>{if(/^#[ak]-/.test(location.hash))gotQR(location.hash)};
 addEventListener('hashchange',deep);
 render();deep();
 }
+</script>
+<script>
+/* ธีมถนอมสายตา: เก็บค่าในเครื่องด้วยคีย์ phyTheme (ใช้ร่วมกันระหว่างหน้าแรกกับระบบ และไม่ถูกล้างตอนออกจากระบบ) */
+(()=>{const T=[['','ฟ้าคราม (ค่าเริ่มต้น)','สว่าง/มืดตามการตั้งค่าเครื่อง','#ffffff','#0b5cad'],['sepia','กระดาษถนอมสายตา','โทนครีมอุ่น ลดแสงสีฟ้า อ่านนาน ๆ ไม่ล้าตา','#f3ead6','#8a5a2b'],['sage','เขียวพักสายตา','พื้นเขียวอ่อนหม่น ลดแสงจ้า เหมาะเปิดทั้งวัน','#e4ece0','#3b6a4d'],['night','กลางคืนโทนอุ่น','พื้นมืด ตัวอักษรสีอำพัน แสงน้อย ไม่มีสีฟ้า','#17130f','#e2ab62']],
+ H=document.documentElement,K='phyTheme',meta=()=>document.querySelector('meta[name=theme-color]');
+ const cur=()=>H.dataset.theme&&T.some(t=>t[0]===H.dataset.theme)?H.dataset.theme:'';
+ function apply(id){if(id)H.dataset.theme=id;else delete H.dataset.theme;try{id?localStorage.setItem(K,id):localStorage.removeItem(K)}catch(e){}
+  const m=meta();if(m)m.content=getComputedStyle(H).getPropertyValue('--g').trim()||'#0b5cad';
+  document.querySelectorAll('.theme-pop [data-theme-id]').forEach(b=>b.setAttribute('aria-checked',b.dataset.themeId===id))}
+ function init(){const btn=document.getElementById('themeBtn');if(!btn)return;
+  const p=document.createElement('div');p.id='themePop';p.className='theme-pop';p.setAttribute('popover','');p.setAttribute('role','dialog');p.setAttribute('aria-label','เลือกธีม');
+  p.innerHTML='<h3>ธีมหน้าจอ</h3><div role="radiogroup" aria-label="ธีม">'+T.map(t=>`<button type="button" role="radio" data-theme-id="${t[0]}"><span class="theme-sw" style="background:${t[3]}"><i style="background:${t[4]}"></i></span><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('')+'</div>';
+  document.body.appendChild(p);btn.setAttribute('popovertarget','themePop');
+  if(!p.showPopover){p.hidden=true;btn.addEventListener('click',()=>{p.hidden=!p.hidden})} /* เบราว์เซอร์เก่า */
+  p.addEventListener('click',e=>{const b=e.target.closest('[data-theme-id]');if(!b)return;apply(b.dataset.themeId);try{p.hidePopover()}catch(_){p.hidden=true}btn.focus()});
+  p.addEventListener('toggle',e=>{if(e.newState==='open'){const r=btn.getBoundingClientRect();p.style.top=Math.round(r.bottom+8)+'px'}});
+  apply(cur())}
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init()})();
 </script>
 </body>
 </html>
