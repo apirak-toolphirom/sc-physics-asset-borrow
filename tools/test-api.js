@@ -67,7 +67,7 @@ t('อาจารย์ยื่นคำขอ (รวมของในชุ
   fail(env.post({ action: 'createLoan', token: T1, use: '2026-12-20', ret: '2026-12-19', items: ['6625-001-0012/57'] }), /ไม่ก่อนวันที่ใช้/);
   fail(env.post({ action: 'createLoan', token: T1, use: '2026-12-20', ret: '2026-12-21', items: ['6625-010-0001/49'] }), /ยืมไม่ได้/);
   const r = ok(env.post({ action: 'createLoan', token: T1, use: '2026-12-20', ret: '2026-12-21', rett: '15:00',
-    course: 'ปฏิบัติการฟิสิกส์ 1', sec: 'กลุ่ม 1', room: 'PH101', n: 30, items: ['6625-001-0031/61'], kits: ['K-T01'], note: 'ทดสอบ' }));
+    course: 'ปฏิบัติการฟิสิกส์ 1', sec: 'กลุ่ม 1', room: 'PHY101', n: 30, items: ['6625-001-0031/61'], kits: ['K-T01'], note: 'ทดสอบ' }));
   const mine = r.data.reqs.find(x => x.by === 'อ.ทดสอบ หนึ่ง');
   LID = mine.id;
   assert.strictEqual(LID, 'R-0419');
@@ -114,7 +114,7 @@ t('อนุมัติ → ส่งมอบ → รับคืน (ชำ�
 });
 
 t('ทะเบียน: เพิ่ม/แก้/ลบแบบซ่อน/กู้คืน เฉพาะเจ้าหน้าที่แลป', () => {
-  const item = { no: '6625-001-0099/68', name: 'มัลติมิเตอร์ใหม่', cat: 0, model: 'X', year: 2568, price: 3000, room: 'PH201', cab: 'ตู้ A1', box: '—', status: 'ว่าง', cond: 'ดี', lbl: false };
+  const item = { no: '6625-001-0099/68', name: 'มัลติมิเตอร์ใหม่', cat: 0, model: 'X', year: 2568, price: 3000, room: 'PHY201', cab: 'ตู้ A1', box: '—', status: 'ว่าง', cond: 'ดี', lbl: false };
   fail(env.post({ action: 'saveAsset', token: T1, isNew: true, item }), /เจ้าหน้าที่แลป/);
   fail(env.post({ action: 'saveAsset', token: ST, isNew: true, item: Object.assign({}, item, { no: '123' }) }), /รูปแบบ/);
   ok(env.post({ action: 'saveAsset', token: ST, isNew: true, item }));

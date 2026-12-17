@@ -43,7 +43,7 @@ PHP: ใช้ `google/apiclient` → `$client->verifyIdToken($token)` แล้
   version, today,                       // "2026-12-15"
   me: {email, name, role, pos} | null,  // role = null ถ้าล็อกอินได้แต่ไม่มีสิทธิ์
   cats: ["เครื่องมือวัดไฟฟ้า", ...],      // index = category_id
-  rooms: {"PH101": "ห้องปฏิบัติการฟิสิกส์ 1", ...},
+  rooms: {"PHY101": "ห้องปฏิบัติการฟิสิกส์ 1", ...},
   courses: ["ปฏิบัติการฟิสิกส์ 1", ...],
   items: [{no, name, cat, model, year, price*, room, cab, box, status, cond, lbl, hist:[{d, t}]}],
   kits:  [{id, name, course, box, sets, items:[asset_no]}],

@@ -12,7 +12,7 @@ CREATE TABLE categories (
 ) ENGINE=InnoDB;
 
 CREATE TABLE locations (
-  room         VARCHAR(20) PRIMARY KEY,               -- PH101
+  room         VARCHAR(20) PRIMARY KEY,               -- PHY101
   name         VARCHAR(150) NOT NULL,
   building     VARCHAR(150) NOT NULL DEFAULT 'อาคารฟิสิกส์'
 ) ENGINE=InnoDB;
