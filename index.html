@@ -325,8 +325,11 @@ async function readQRFile(f){const url=URL.createObjectURL(f);try{const img=awai
 let cam=null;
 function stopCam(){if(cam){const c=cam;cam=null;c.stream.getTracks().forEach(t=>t.stop());cancelAnimationFrame(c.raf)}}
 /* camera stopped by the phone (track ended, page hidden): say so and offer a restart instead of a silent black box */
-function camLost(t){stopCam();const v=$('#camBox video');if(v){v.srcObject=null;v.remove()}const m=$('#camMsg'),b=$('#camBtn');if(m)m.textContent=t;if(b){b.disabled=false;b.textContent='เปิดกล้องอีกครั้ง'}}
+function camLost(t){stopCam();const v=$('#camBox video');if(v){v.srcObject=null;v.remove()}const m=$('#camMsg'),b=$('#camBtn');clearTimeout(camWarn.t);if(m){m.textContent=t;m.style.background='rgba(0,0,0,.6)';m.style.color='';m.style.fontWeight=''}if(b){b.disabled=false;b.textContent='เปิดกล้องอีกครั้ง'}}
 /* accept only a QR that is ours: an asset number, a kit id or an app link. jsQR can misread noise from a live camera */
+/* warning on the camera view: translucent red, bold white; goes back to the normal hint 2.5 s after the last wrong QR */
+function camWarn(m){m.textContent='⚠ ไม่ใช่ QR ครุภัณฑ์! สแกนฉลากของภาควิชาเท่านั้น';m.style.background='rgba(200,30,30,.85)';m.style.color='#fff';m.style.fontWeight='700';
+ clearTimeout(camWarn.t);camWarn.t=setTimeout(()=>{if(!m.isConnected||!cam)return;m.textContent='ส่องกล้องไปที่ฉลาก QR';m.style.background='rgba(0,0,0,.6)';m.style.color='';m.style.fontWeight=''},2500)}
 function qrOK(t){t=String(t||'').trim();return /\d{4}-\d{3}-\d{4}\/\d{2}|#a-\d{4}-\d{3}-\d{4}-\d{2}|(?:#k-|^)K-[A-Z]\d+$/.test(t)}
 async function startCam(){const box=$('#camBox'),msg=$('#camMsg'),btn=$('#camBtn');if(cam||startCam.busy)return;startCam.busy=true;try{await startCam2(box,msg,btn)}finally{startCam.busy=false}}
 async function startCam2(box,msg,btn){
@@ -342,9 +345,9 @@ async function startCam2(box,msg,btn){
   const c=document.createElement('canvas');
   stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(cam?.stream===stream)camLost('กล้องถูกปิดโดยเครื่อง แตะที่นี่หรือกด "เปิดกล้องอีกครั้ง"')}));
   /* decode about 8 times a second (not every frame) so slow phones keep the preview smooth; a code must read the same twice in a row */
-  let last=0,prev='',bad=0;const tick=now=>{if(!cam||cam.stream!==stream)return;cam.raf=requestAnimationFrame(tick);if(now-last<120||v.readyState<2||!v.videoWidth)return;last=now;
+  let last=0,prev='';const tick=now=>{if(!cam||cam.stream!==stream)return;cam.raf=requestAnimationFrame(tick);if(now-last<120||v.readyState<2||!v.videoWidth)return;last=now;
    const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c),d=r?.data?.trim()||'';
-   if(!d){prev='';return}if(!qrOK(d)){prev='';if(++bad%8===1)msg.textContent='QR นี้ไม่ใช่ฉลากครุภัณฑ์ ส่องที่ฉลากของภาควิชา';return}
+   if(!d){prev='';return}if(!qrOK(d)){prev='';camWarn(msg);return}
    if(d!==prev){prev=d;return}stopCam();gotQR(d)};cam.raf=requestAnimationFrame(tick);
  }catch(e){if(btn){btn.disabled=false;btn.textContent='ลองเปิดกล้องอีกครั้ง'}camErr(e)}}
 function camErr(e){const n=e?.name||'',m=$('#camHelp');let t;
