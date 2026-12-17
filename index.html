@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mut:light-dark(#5b6168,#9fb3a7);
---line:light-dark(#e3e7e5,#1d3328);--mist:light-dark(#eafaf2,#0d2419);--card:light-dark(#ffffff,#0b1c14);
---g:#007a47;--gd:light-dark(#006b3e,#3fd08f);--warn:light-dark(#8a4b00,#ffb35c);--bad:light-dark(#c8102e,#ff6b7f);--info:light-dark(#1e5fa8,#7ab8ff)}
+--bg:light-dark(#ffffff,#060f1a);--ink:light-dark(#0b0b10,#e8f1fa);--mut:light-dark(#4a5562,#a3b5c9);
+--line:light-dark(#dde6ef,#1c3350);--mist:light-dark(#eef6fd,#0b1a2b);--card:light-dark(#ffffff,#0d1f33);
+--g:#0b5cad;--gd:light-dark(#094d91,#7cc0ff);--ok:#007a47;--okd:light-dark(#006b3e,#3fd08f);--warn:light-dark(#8a4b00,#ffb35c);--bad:light-dark(#c8102e,#ff6b7f);--info:light-dark(#6b3fa0,#c9adff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -28,7 +28,7 @@ button{cursor:pointer}
 header{background:var(--g);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(16px,2vw)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.2;margin-right:auto}
 .brand small{display:block;font-weight:400;font-size:13px;opacity:.9}
-.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px max(16px,2vw);background:light-dark(#f3f4f2,#0d1a13);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px max(16px,2vw);background:light-dark(#f1f5f9,#0a1726);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
 .roles{display:flex;gap:4px;flex-wrap:wrap}
 .roles button{border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:99px;min-height:36px;font-size:14px}
 .roles button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -79,7 +79,7 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--mist)}
 .sub{display:block;font-size:13px;color:var(--mut)}
 .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--mist)}
-.t-ok{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--gd)}
+.t-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--okd)}
 .t-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
 .t-bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .t-info{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
@@ -148,7 +148,7 @@ button.kpi{cursor:pointer}button.kpi:hover{background:var(--mist)}
 .seg i{display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;font-weight:600;min-width:4px}
 .dsec{margin-top:26px}
 .dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.mini{flex:1;height:10px;min-width:60px;background:var(--mist);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:#007a47}
+.mini{flex:1;height:10px;min-width:60px;background:var(--mist);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}
 @media print{.demo,nav,header .btn,#authBtn,.cart,.noprint,#toastBox{display:none!important}.shell{display:block}main{padding:0!important}.kpi .go{display:none}.dsec,.card,tr{break-inside:avoid}body{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.toast{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translate(-50%,10px)}}}
 </style>
@@ -168,7 +168,7 @@ button.kpi{cursor:pointer}button.kpi:hover{background:var(--mist)}
   </div>
   <button class="btn" id="scanBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.7);display:inline-flex;gap:8px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 12h10"/></svg>สแกน QR</button>
   <div class="who" id="who"></div>
-  <button class="btn sm" id="authBtn" style="background:#fff;color:#00552f;border-color:#fff"></button>
+  <button class="btn sm" id="authBtn" style="background:#fff;color:#094d91;border-color:#fff"></button>
 </header>
 <div class="shell">
   <nav id="nav" aria-label="เมนู"></nav>
@@ -531,7 +531,7 @@ function loanSplit(p){const from=p==='30'?dd(-30):p==='fy'?fyStart():'';const R=
 const nIt=L=>L.reduce((s,r)=>s+r.items.length,0);
 const kpi=(k,v,l,s,c,click=true)=>`<${click?'button':'div'} class="kpi" style="--c:${c}"${click?` data-dk="${k}" aria-label="${esc(l)} ${v} ดูรายการ"`:''}><span class="l">${l}</span><span class="v num">${fmt(v)}</span>${s?`<span class="s">${s}</span>`:''}${click?'<span class="go">ดูรายการ ›</span>':''}</${click?'button':'div'}>`;
 const seg=parts=>{const t=parts.reduce((s,p)=>s+p[1],0)||1;return `<div class="seg" role="img" aria-label="${esc(parts.map(([l,n])=>l+' '+n).join(', '))}">${parts.map(([l,n,c,fg])=>n?`<i style="flex:${n};background:${c};color:${fg||'#fff'}" title="${esc(l)} ${n} (${Math.round(n/t*100)}%)">${n/t>=.07?n:''}</i>`:'').join('')}</div><div class="key">${parts.map(([l,n,c])=>`<span style="--c:${c}">${esc(l)} <b class="num">${n}</b> <span class="sub" style="display:inline">(${Math.round(n/t*100)}%)</span></span>`).join('')}</div>`};
-const DC={ok:'#007a47',res:'#f2b544',out:'#1e5fa8',bad:'#b3001b',late:'#c26a00',mut:'#8a9690'};
+const DC={ok:'#007a47',res:'#f2b544',out:'#6b3fa0',bad:'#b3001b',late:'#c26a00',mut:'#8a95a3'};
 function loanTable(L,kind){if(!L.length)return `<div class="empty">ไม่มีรายการ</div>`;const p=priv();
  return `<div class="scroll"><table class="stack"><thead><tr><th>คำขอ</th>${p?'<th>ผู้ยืม</th>':''}<th>รายวิชา</th><th>ครุภัณฑ์</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>${kind==='overdue'?'เกินกำหนด':'คืนจริง'}</th></tr></thead><tbody>
  ${L.map(r=>{const late=isLate(r)?lateDays(r):r.status==='คืนแล้ว'?backDays(r):0;return `<tr><td class="num" style="white-space:nowrap"><b>${esc(r.id)}</b></td>${p?`<td>${esc(r.by)}</td>`:''}<td>${esc(r.course)}<span class="sub">${esc(r.sec)}</span></td><td>${r.items.length} ชิ้น<span class="sub">${itemNames(r).slice(0,2).map(esc).join(', ')}${r.items.length>2?' …':''}</span></td><td style="white-space:nowrap">${th(r.use)}</td><td style="white-space:nowrap">${th(r.ret)}<span class="sub">${esc(r.rett||'16:30')} น.</span></td>
@@ -591,8 +591,8 @@ function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:''
  `<button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="saveItem" data-no="${esc(no||'')}">บันทึก</button>`)}
 function labels(list){S.lblq=list.map(i=>i.no);open('ฉลาก QR สำหรับติดครุภัณฑ์',`<p class="sub" style="margin-bottom:12px">${list.length} ฉลาก · ขนาดตัวอย่าง 4 × 5 ซม. (ระบบจริงจะส่งออกเป็น PDF สำหรับพิมพ์สติกเกอร์)</p><div class="labels">${list.map(i=>`<div class="lbl">${qr(i.no)}<div><b>${esc(i.no)}</b></div><div>${esc(i.name)}</div><div>ภาควิชาฟิสิกส์ · ${esc(i.room)}</div></div>`).join('')}</div>`,`<button class="btn" data-close>ปิด</button>${S.role==='staff'?'<button class="btn pri" id="markLbl">ติดฉลากครบแล้ว</button>':''}`)}
 const camOK=()=>!!(window.isSecureContext&&navigator.mediaDevices?.getUserMedia)&&!scan.blocked&&(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('camera')!==false;
-function scan(msg){stopCam();const left=S.items,live=camOK();open('สแกน QR ครุภัณฑ์',`<${live?'div':'label for="qrShot"'} id="camBox" style="cursor:pointer;background:#0b0b10;border-radius:14px;aspect-ratio:4/3;max-height:280px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:#cfd;overflow:hidden">
- <svg viewBox="0 0 100 100" style="width:46%;max-width:180px" aria-hidden="true"><path d="M5 25V5h20M75 5h20v20M95 75v20H75M25 95H5V75" fill="none" stroke="#3fd08f" stroke-width="4"/><line x1="8" y1="50" x2="92" y2="50" stroke="#ff5c5c" stroke-width="1.5"/></svg>
+function scan(msg){stopCam();const left=S.items,live=camOK();open('สแกน QR ครุภัณฑ์',`<${live?'div':'label for="qrShot"'} id="camBox" style="cursor:pointer;background:#0b0b10;border-radius:14px;aspect-ratio:4/3;max-height:280px;margin:0 auto 14px;display:grid;place-items:center;position:relative;color:#cde;overflow:hidden">
+ <svg viewBox="0 0 100 100" style="width:46%;max-width:180px" aria-hidden="true"><path d="M5 25V5h20M75 5h20v20M95 75v20H75M25 95H5V75" fill="none" stroke="#7cc0ff" stroke-width="4"/><line x1="8" y1="50" x2="92" y2="50" stroke="#ff5c5c" stroke-width="1.5"/></svg>
  <span id="camMsg" style="position:absolute;bottom:8px;left:10px;right:10px;font-size:14px;text-align:center;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:8px">${live?'แตะที่นี่หรือกด "เปิดกล้องสแกน" แล้วส่องที่ฉลาก QR':'แตะที่นี่หรือกด "ถ่ายรูป QR" เพื่อเปิดกล้องมือถือ ถ่ายให้เห็น QR ชัด ๆ'}</span></${live?'div':'label'}>
  <div id="camHelp" class="card" role="alert" hidden style="margin:0 0 12px;border-color:var(--bad);font-size:15px"></div>
  <div class="row" style="margin-bottom:12px">${live?'<button class="btn pri" id="camBtn">เปิดกล้องสแกน</button>':''}<label class="btn ${live?'':'pri'}" style="margin:0;display:inline-flex;align-items:center;${live?'':'flex:1 1 auto;justify-content:center;min-height:52px;font-size:17px'}">ถ่ายรูป QR<input id="qrShot" type="file" accept="image/*" capture="environment" hidden></label><label class="btn" style="margin:0;display:inline-flex;align-items:center">เลือกรูปจากเครื่อง<input id="qrPic" type="file" accept="image/*" hidden></label></div>

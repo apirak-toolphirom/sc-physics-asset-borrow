@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ระบบบริหารจัดการครุภัณฑ์และยืม-คืนอุปกรณ์ ภาควิชาฟิสิกส์ มหาวิทยาลัยอุบลราชธานี">
+<meta name="theme-color" content="#0b5cad">
+<title>ระบบครุภัณฑ์ภาควิชาฟิสิกส์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#features">ข้ามไปเนื้อหา</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#hero" aria-label="หน้าแรก">
+      <span class="logo" aria-hidden="true">Φ</span>
+      <span>ครุภัณฑ์ฟิสิกส์</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="เมนูหลัก">
+      <a href="#features">ความสามารถ</a>
+      <a href="#roles">สิทธิ์ผู้ใช้</a>
+      <a href="#flow">ขั้นตอน</a>
+      <a href="#qr">QR</a>
+      <a href="#alerts">แจ้งเตือน</a>
+      <a class="btn btn-sm" href="app/" data-app>เปิดระบบ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Hero -->
+  <section class="sec hero" id="hero" data-section>
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="eyebrow">ภาควิชาฟิสิกส์ · คณะวิทยาศาสตร์ · มหาวิทยาลัยอุบลราชธานี</p>
+        <h1>ระบบบริหารจัดการครุภัณฑ์<br><span class="hl">และยืม-คืน<span class="nw">อุปกรณ์ปฏิบัติการ</span></span></h1>
+        <p class="lead">รวมทะเบียนครุภัณฑ์ 685 หมายเลขไว้ในที่เดียว ค้นหาได้ทันที สแกน QR ดูตำแหน่งและสถานะ ยืมชุดอุปกรณ์ตามรายวิชาผ่านระบบ และติดตามการคืนอัตโนมัติ</p>
+        <div class="cta">
+          <a class="btn" href="app/" data-app>เข้าสู่ระบบด้วย @ubu.ac.th</a>
+          <a class="btn btn-ghost" href="#features">ดูความสามารถ</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mini-head"><b>ภาพรวมครุภัณฑ์</b><span class="pill ok">ออนไลน์</span></div>
+        <div class="stats">
+          <div><strong>685</strong><span>หมายเลขในทะเบียน</span></div>
+          <div><strong>24</strong><span>ชุดตามรายวิชา</span></div>
+          <div><strong>92%</strong><span>พร้อมใช้งาน</span></div>
+          <div><strong>3</strong><span>รอซ่อม</span></div>
+        </div>
+        <div class="bar"><i style="width:92%"></i></div>
+        <p class="tiny">ตัวเลขตัวอย่าง</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Features -->
+  <section class="sec alt" id="features" data-section>
+    <div class="wrap">
+      <p class="eyebrow">ความสามารถหลัก</p>
+      <h2>ทุกขั้นตอนของครุภัณฑ์ ในระบบเดียว</h2>
+      <div class="grid g3">
+        <article class="card"><span class="ic">🔎</span><h3>สืบค้นออนไลน์</h3><p>ค้นจากเลขทะเบียน ชื่อ หมวด หรือห้องจัดเก็บ ผู้เยี่ยมชมดูได้โดยไม่ต้องเข้าสู่ระบบ</p></article>
+        <article class="card"><span class="ic">📦</span><h3>ชุดอุปกรณ์ตามรายวิชา</h3><p>จัดอุปกรณ์เป็นกล่องตามรายวิชา ยืมทั้งชุดได้ในคำขอเดียว พร้อมรายการของในกล่อง</p></article>
+        <article class="card"><span class="ic">🏷️</span><h3>ฉลากเลขครุภัณฑ์ + QR</h3><p>พิมพ์ฉลากทุกชิ้นและทุกกล่อง บันทึกการติดฉลาก รวมรายการที่เลขเดิมสูญหาย</p></article>
+        <article class="card"><span class="ic">🔁</span><h3>ยืม-คืนเป็นหลักฐาน</h3><p>อาจารย์ขอยืมและกำหนดวันเวลาคืนเอง เจ้าหน้าที่อนุมัติ ส่งมอบ และรับคืนพร้อมบันทึกสภาพ</p></article>
+        <article class="card"><span class="ic">🛠️</span><h3>แจ้งชำรุดและซ่อมบำรุง</h3><p>แจ้งของชำรุดจากหน้าครุภัณฑ์ ผู้บริหารตัดสินใจซ่อม จำหน่าย หรือจัดซื้อทดแทน</p></article>
+        <article class="card"><span class="ic">📊</span><h3>แดชบอร์ดและตรวจนับ</h3><p>ภาพรวมสถานะ สภาพ การใช้งานตามรายวิชา และตรวจนับประจำปีด้วยการสแกน QR</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Roles -->
+  <section class="sec" id="roles" data-section>
+    <div class="wrap">
+      <p class="eyebrow">สิทธิ์ผู้ใช้</p>
+      <h2>แต่ละคนเห็นเฉพาะสิ่งที่ต้องใช้</h2>
+      <p class="sub">เข้าสู่ระบบด้วยบัญชี Google ของมหาวิทยาลัย (@ubu.ac.th) เท่านั้น สิทธิ์มาจากตารางผู้ใช้ของระบบ</p>
+      <div class="grid g4">
+        <article class="card role"><h3>ผู้เยี่ยมชม</h3><p class="tag">ไม่ต้องเข้าสู่ระบบ</p><ul><li>ค้นหาครุภัณฑ์และชุดอุปกรณ์</li><li>ดูตำแหน่ง สถานะ ความพร้อม</li><li>สแกน QR</li><li>ดูอย่างเดียว ไม่เห็นราคา</li></ul></article>
+        <article class="card role"><h3>อาจารย์ประจำวิชา</h3><p class="tag">@ubu.ac.th</p><ul><li>ยืมชุดอุปกรณ์ตามรายวิชาหรือรายชิ้น</li><li>กำหนดวันเวลาคืน</li><li>ติดตามคำขอและเหตุผลที่ไม่อนุมัติ</li><li>แจ้งชำรุด</li></ul></article>
+        <article class="card role hi"><h3>เจ้าหน้าที่แลป</h3><p class="tag">@ubu.ac.th</p><ul><li>เพิ่ม แก้ไข ลบครุภัณฑ์</li><li>อนุมัติ / ไม่อนุมัติคำขอยืม</li><li>ส่งมอบ รับคืน บันทึกสภาพ</li><li>พิมพ์ฉลาก QR นำเข้า Excel ตรวจนับ</li></ul></article>
+        <article class="card role"><h3>ผู้บริหาร</h3><p class="tag">@ubu.ac.th</p><ul><li>ภาพรวมมูลค่าและสภาพ</li><li>แผนซ่อม จำหน่าย จัดซื้อทดแทน</li><li>การใช้งานตามรายวิชา</li><li>รายงานยืมเกินกำหนดรายสัปดาห์</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Flow -->
+  <section class="sec alt" id="flow" data-section>
+    <div class="wrap">
+      <p class="eyebrow">ขั้นตอนการทำงาน</p>
+      <h2>จากทะเบียนกระดาษ สู่ระบบออนไลน์</h2>
+      <ol class="steps">
+        <li><b>นำเข้าทะเบียน</b><span>685 หมายเลขจากไฟล์ Excel เดิม หรือกรอกเอง</span></li>
+        <li><b>จัดกลุ่มเป็นชุด</b><span>จัดอุปกรณ์เป็นกล่องตามรายวิชา</span></li>
+        <li><b>ติดฉลาก + QR</b><span>ทุกชิ้นและทุกกล่อง รวมรายการที่เลขสูญหาย</span></li>
+        <li><b>สืบค้น / สแกน</b><span>เปิดดูได้ทันทีโดยไม่ต้องเข้าสู่ระบบ</span></li>
+        <li><b>ยืม-คืนผ่านระบบ</b><span>เป็นหลักฐาน คืนแล้วอัปเดตสถานะทุกครั้ง</span></li>
+        <li><b>ตรวจของชำรุด</b><span>ผู้บริหารตัดสินใจซ่อม จำหน่าย หรือซื้อทดแทน</span></li>
+        <li><b>ตรวจนับประจำปี</b><span>สแกน QR เทียบกับทะเบียน</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. QR -->
+  <section class="sec" id="qr" data-section>
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">QR ใช้งานได้จริง</p>
+        <h2>สแกนแล้วเจอครุภัณฑ์ทันที</h2>
+        <p class="sub">ข้อมูลใน QR คือเลขทะเบียนครุภัณฑ์ตรง ๆ เช่น <code>6625-001-0012/57</code> ส่วนกล่องชุดอุปกรณ์ใช้รหัสกล่อง เช่น <code>K-M01</code></p>
+        <ul class="checks">
+          <li>ถ่ายรูป QR ด้วยกล้องมือถือ</li>
+          <li>เลือกรูป QR จากเครื่อง</li>
+          <li>เปิดกล้องสแกนสด (ผ่าน https)</li>
+          <li>ทุกสิทธิ์ใช้ได้ รวมผู้เยี่ยมชม</li>
+        </ul>
+      </div>
+      <div class="qr-card" aria-hidden="true">
+        <img class="qr" src="qr-sample.svg" alt="" width="180" height="180">
+        <p class="qr-no">6625-001-0012/57</p>
+        <p class="tiny">ลองสแกนด้วยปุ่ม "สแกน QR" ในระบบ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Alerts -->
+  <section class="sec alt" id="alerts" data-section>
+    <div class="wrap">
+      <p class="eyebrow">กำหนดคืนและการแจ้งเตือน</p>
+      <h2>ไม่ต้องตามทวงของเอง</h2>
+      <div class="grid g3">
+        <article class="card"><span class="ic">⏰</span><h3>ผู้ยืมกำหนดเวลาคืน</h3><p>เลือกวันที่และเวลาคืนในฟอร์มยืม (ค่าเริ่มต้น 16:30 น.)</p></article>
+        <article class="card"><span class="ic">✉️</span><h3>อีเมลเมื่อเลยกำหนด</h3><p>ส่งถึงผู้ยืมวันแรกที่เลยกำหนด และเตือนซ้ำทุก 3 วันจนกว่าจะคืน พร้อมเลขคำขอและรายการ</p></article>
+        <article class="card"><span class="ic">📋</span><h3>รายงานรายสัปดาห์</h3><p>ทุกวันจันทร์ 08:00 น. สรุปรายการค้างคืนส่งถึงผู้บริหาร พร้อมจำนวนวันที่เกิน</p></article>
+      </div>
+      <p class="note">ถามข้อมูลครุภัณฑ์และสถานะการยืมผ่าน LINE OA ได้ด้วย (อยู่ระหว่างทดสอบ)</p>
+    </div>
+  </section>
+
+  <!-- 7. CTA -->
+  <section class="sec cta-sec" id="start" data-section>
+    <div class="wrap center">
+      <h2>เริ่มใช้งานระบบครุภัณฑ์</h2>
+      <p class="sub">ผู้เยี่ยมชมค้นหาได้ทันที บุคลากรเข้าสู่ระบบด้วยบัญชี @ubu.ac.th</p>
+      <div class="cta">
+        <a class="btn btn-light" href="app/" data-app>เปิดระบบ</a>
+        <a class="btn btn-ghost-light" href="https://github.com/apirak-toolphirom/sc-physics-asset-borrow">ดูซอร์สโค้ด</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 2569 ภาควิชาฟิสิกส์ คณะวิทยาศาสตร์ มหาวิทยาลัยอุบลราชธานี · ข้อมูลและตัวเลขในหน้านี้เป็นตัวอย่าง</div>
+</footer>
+
+<!-- Floating navigation buttons -->
+<div class="fab" aria-label="ปุ่มเลื่อนหน้า">
+  <button class="fab-btn" id="btnTop" type="button" aria-label="กลับขึ้นบนสุด" title="ขึ้นบนสุด">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7m7-7l7 7M12 5v14"/></svg><span>Top</span>
+  </button>
+  <button class="fab-btn primary" id="btnDown" type="button" aria-label="เลื่อนลงส่วนถัดไป" title="ส่วนถัดไป">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l-7-7m7 7l7-7M12 19V5"/></svg><span>ถัดไป</span>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
