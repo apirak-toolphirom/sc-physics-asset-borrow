@@ -52,7 +52,7 @@
 | `LINE_CHANNEL_TOKEN` | token จากขั้นที่ 2 | ✔ |
 | `LINE_WEBHOOK_KEY` | ไม่ต้องพิมพ์เอง รัน `setupLine` แล้วสร้างให้ | ✔ |
 | `LINE_WEB_URL` | ลิงก์หน้าเว็บระบบ (ค่าเริ่มต้น GitHub Pages ของ repo นี้) | ไม่บังคับ |
-| `LINE_CONTACT` | ข้อความติดต่อ เช่น `คุณ… โทร 045-35xxxx ต่อ … ห้อง PH204` | ไม่บังคับ |
+| `LINE_CONTACT` | ข้อความติดต่อ เช่น `คุณ… โทร 045-35xxxx ต่อ … ห้อง PHY204` | ไม่บังคับ |
 
 4. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (URL เดิม)
 5. เลือกฟังก์ชัน **`setupLine`** → Run → ดู Execution log จะได้บรรทัด
