@@ -323,7 +323,11 @@ async function readQRFile(f){const url=URL.createObjectURL(f);try{const img=awai
  for(const max of [1400,900,600,2000]){const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const r=decodeCanvas(c);if(r)return r.data}
  return null}finally{URL.revokeObjectURL(url)}}
 let cam=null;
-function stopCam(){if(cam){cam.stream.getTracks().forEach(t=>t.stop());cancelAnimationFrame(cam.raf);cam=null}}
+function stopCam(){if(cam){const c=cam;cam=null;c.stream.getTracks().forEach(t=>t.stop());cancelAnimationFrame(c.raf)}}
+/* camera stopped by the phone (track ended, page hidden): say so and offer a restart instead of a silent black box */
+function camLost(t){stopCam();const v=$('#camBox video');if(v){v.srcObject=null;v.remove()}const m=$('#camMsg'),b=$('#camBtn');if(m)m.textContent=t;if(b){b.disabled=false;b.textContent='เปิดกล้องอีกครั้ง'}}
+/* accept only a QR that is ours: an asset number, a kit id or an app link. jsQR can misread noise from a live camera */
+function qrOK(t){t=String(t||'').trim();return /\d{4}-\d{3}-\d{4}\/\d{2}|#a-\d{4}-\d{3}-\d{4}-\d{2}|(?:#k-|^)K-[A-Z]\d+$/.test(t)}
 async function startCam(){const box=$('#camBox'),msg=$('#camMsg'),btn=$('#camBtn');if(cam||startCam.busy)return;startCam.busy=true;try{await startCam2(box,msg,btn)}finally{startCam.busy=false}}
 async function startCam2(box,msg,btn){
  document.activeElement?.blur?.();
@@ -336,7 +340,12 @@ async function startCam2(box,msg,btn){
   const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.muted=true;v.srcObject=stream;v.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:14px;position:absolute;inset:0';
   box.querySelector('svg')?.remove();box.prepend(v);cam={stream,raf:0};await v.play().catch(()=>{});msg.textContent='ส่องกล้องไปที่ฉลาก QR';if(btn){btn.textContent='กล้องเปิดอยู่';}
   const c=document.createElement('canvas');
-  const tick=()=>{if(!cam)return;if(v.readyState>=2&&v.videoWidth){const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c);if(r){stopCam();gotQR(r.data);return}}cam.raf=requestAnimationFrame(tick)};tick();
+  stream.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(cam?.stream===stream)camLost('กล้องถูกปิดโดยเครื่อง แตะที่นี่หรือกด "เปิดกล้องอีกครั้ง"')}));
+  /* decode about 8 times a second (not every frame) so slow phones keep the preview smooth; a code must read the same twice in a row */
+  let last=0,prev='',bad=0;const tick=now=>{if(!cam||cam.stream!==stream)return;cam.raf=requestAnimationFrame(tick);if(now-last<120||v.readyState<2||!v.videoWidth)return;last=now;
+   const k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const r=decodeCanvas(c),d=r?.data?.trim()||'';
+   if(!d){prev='';return}if(!qrOK(d)){prev='';if(++bad%8===1)msg.textContent='QR นี้ไม่ใช่ฉลากครุภัณฑ์ ส่องที่ฉลากของภาควิชา';return}
+   if(d!==prev){prev=d;return}stopCam();gotQR(d)};cam.raf=requestAnimationFrame(tick);
  }catch(e){if(btn){btn.disabled=false;btn.textContent='ลองเปิดกล้องอีกครั้ง'}camErr(e)}}
 function camErr(e){const n=e?.name||'',m=$('#camHelp');let t;
  if(n==='NotAllowedError'||n==='SecurityError')t='<b>เบราว์เซอร์ไม่ได้รับอนุญาตให้ใช้กล้อง</b><ol style="margin:6px 0 0 18px;padding:0"><li>แตะไอคอนข้างช่องที่อยู่เว็บ (รูปแม่กุญแจหรือแถบปรับ) ด้านบน</li><li>เลือก "สิทธิ์" หรือ "การตั้งค่าเว็บไซต์" แล้วเปิด "กล้อง" เป็น "อนุญาต"</li><li>โหลดหน้าใหม่ แล้วกด "เปิดกล้องสแกน" อีกครั้ง</li></ol><div class="sub" style="margin-top:6px">ถ้ายังไม่ได้ ให้ดูที่การตั้งค่าเครื่อง: แอป → Chrome → สิทธิ์ → กล้อง → อนุญาต</div>';
@@ -637,8 +646,12 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='scanNo'){openNo($('#scanNoIn').value);return}
  if(f.id==='scanForm'){const no=$('#scanIn').value.trim();const i=item(no);if(!i){toast('ไม่พบเลขครุภัณฑ์นี้ในทะเบียน');return}
   if(!S.audit.counted.includes(no)){S.audit.counted.push(no);S.audit.missing=S.audit.missing.filter(m=>m!==no);i.hist.push({d:dd(0),t:`ตรวจนับประจำปี ${S.audit.year} พบที่ ${i.room} ${i.cab}`})}render();toast(`ตรวจพบ ${i.name}`);$('#scanIn')?.focus()}});
-dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+/* close on a backdrop tap only when the touch also began on the backdrop, and never while the camera is live:
+   on Android the layout shifts when the camera starts, and a stray tap used to close the scanner */
+let downOnDlg=false;dlg.addEventListener('pointerdown',e=>{downOnDlg=e.target===dlg});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&downOnDlg&&!cam&&!startCam.busy)close();downOnDlg=false});
 dlg.addEventListener('close',stopCam);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam)camLost('กล้องหยุดเมื่อสลับแอป แตะที่นี่หรือกด "เปิดกล้องอีกครั้ง"')});
 const deep=()=>{if(/^#[ak]-/.test(location.hash))gotQR(location.hash)};
 addEventListener('hashchange',deep);
 render();deep();
