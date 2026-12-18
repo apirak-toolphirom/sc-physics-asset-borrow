@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 function createEnv(opts = {}) {
   const clock = { now: opts.now || Date.now() };
   const props = Object.assign({ CLIENT_ID: 'test-client.apps.googleusercontent.com' }, opts.props || {});
-  const outbox = [], triggers = [], cache = {}, lineOut = [];
+  const outbox = [], triggers = [], cache = {}, lineOut = [], fetches = [];
   const sheets = new Map();
 
   const chain = () => new Proxy(function () {}, { get: (t, k) => (k === 'build' ? () => ({}) : () => chain()), apply: () => chain() });
@@ -15,7 +15,9 @@ function createEnv(opts = {}) {
     const range = (r, c, nr = 1, nc = 1) => {
       const api = {
         getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => {
-          const v = (data[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v;
+          const v = (data[r - 1 + i] || [])[c - 1 + j]; if (v === undefined) return '';
+          // เหมือนชีตจริง: ' นำหน้าบังคับให้เป็นข้อความ และไม่ติดมาตอนอ่านค่า (ค่าดิบดูได้ที่ sheet._data)
+          return typeof v === 'string' && v[0] === "'" ? v.slice(1) : v;
         })),
         setValues: (vals) => {
           vals.forEach((row, i) => row.forEach((v, j) => {
@@ -69,7 +71,11 @@ function createEnv(opts = {}) {
     SpreadsheetApp: { getActiveSpreadsheet: () => ss, openById: () => ss, newDataValidation: () => chain() },
     PropertiesService: { getScriptProperties: () => ({
       getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = v; }, getProperties: () => Object.assign({}, props) }) },
-    CacheService: { getScriptCache: () => ({ get: k => cache[k] || null, put: (k, v) => { cache[k] = v; }, remove: k => { delete cache[k]; } }) },
+    CacheService: { getScriptCache: () => ({
+      get: k => (cache[k] && cache[k].exp > clock.now ? cache[k].v : null),
+      put: (k, v, ttl) => { cache[k] = { v: String(v), exp: clock.now + (ttl || 600) * 1000 }; },
+      remove: k => { delete cache[k]; },
+    }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     Session: { getActiveUser: () => ({ getEmail: () => opts.owner || 'admin@ubu.ac.th' }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ setMimeType: () => ({ content: s }) }) },
@@ -86,7 +92,9 @@ function createEnv(opts = {}) {
         lineOut.push(Object.assign({ url, auth: o.headers.Authorization }, JSON.parse(o.payload)));
         return { getResponseCode: () => 200, getContentText: () => '{}' };
       }
-      const tok = decodeURIComponent(url.split('id_token=')[1] || '');
+      let tok = decodeURIComponent(url.split('id_token=')[1] || '');
+      fetches.push(url);
+      if (tok.split('.').length === 3) tok = Buffer.from(tok.split('.')[1], 'base64url').toString();
       const [k, email, hd, aud, name] = tok.split('|');
       if (k !== 'test') return { getResponseCode: () => 400, getContentText: () => '{"error":"invalid_token"}' };
       const c = { iss: 'https://accounts.google.com', aud: aud || props.CLIENT_ID, email, email_verified: 'true',
@@ -111,7 +119,7 @@ function createEnv(opts = {}) {
   vm.runInContext(src + '\n;globalThis.__api={doGet,doPost,setupSheets,loadSampleData,setupTriggers,checkSetup,setupLine,dailyOverdue,weeklySummary,clearCache_,rows_};', ctx);
   const api = ctx.__api;
   return {
-    api, ss, sheets, props, outbox, triggers, clock, lineOut, cache,
+    api, ss, sheets, props, outbox, triggers, clock, lineOut, cache, fetches,
     // ส่ง webhook จำลองจาก LINE แล้วคืนข้อความที่บอตตอบ (รายการล่าสุด)
     line: (events, key) => {
       const n = lineOut.length;
@@ -125,4 +133,10 @@ function createEnv(opts = {}) {
   };
 }
 
-module.exports = { createEnv };
+/** token ทดสอบรูปแบบ JWT (header.payload.signature) — payload = "test|อีเมล|hd|aud|ชื่อ" */
+function testToken(email, hd, aud, name) {
+  const body = ['test', email, hd === undefined ? 'ubu.ac.th' : hd, aud || '', name || email].join('|');
+  return 'eyJhbGciOiJ0ZXN0In0.' + Buffer.from(body).toString('base64url') + '.' + 'x'.repeat(86);
+}
+
+module.exports = { createEnv, testToken };

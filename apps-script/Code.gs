@@ -29,13 +29,18 @@ function handle_(p) {
     const def = ACTIONS[p.action];
     if (!def) throw new Error('ไม่รู้จักคำสั่ง ' + p.action);
     const user = currentUser_(p.token);
-    if (!def.write) return json_({ ok: true, data: def.fn(user, p) });
+    if (!def.write) {
+      // ผู้เยี่ยมชมทุกคนได้ snapshot เดียวกัน: แคชไว้สั้น ๆ กันการยิงรัวจนระบบช้า/ชนโควตา
+      if (p.action === 'snapshot' && !user) return json_({ ok: true, data: guestSnapshot_() });
+      return json_({ ok: true, data: def.fn(user, p) });
+    }
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
       const res = def.fn(user, p) || {};
       log_(user, p.action, res.target || '', res.detail || '');
       clearCache_();
+      dropGuestSnapshot_();
       return json_({ ok: true, msg: res.msg || 'บันทึกแล้ว', data: snapshot_(user) });
     } finally {
       lock.releaseLock();
@@ -43,6 +48,41 @@ function handle_(p) {
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err), code: (err && err.code) || '' });
   }
+}
+
+/* ---------- แคช snapshot ของผู้เยี่ยมชม (60 วินาที, แบ่งเป็นชิ้นเพราะ CacheService รับค่าละไม่เกิน 100KB) ---------- */
+const GUEST_SNAP_TTL = 60;
+const GUEST_SNAP_CHUNK = 25000; // ตัวอักษร (ภาษาไทย 1 ตัว = 3 ไบต์)
+const GUEST_SNAP_MAX_CHUNKS = 30;
+
+function guestSnapshot_() {
+  const cache = CacheService.getScriptCache();
+  const meta = cache.get('gsnap_n');
+  if (meta) {
+    const parts = [];
+    for (let i = 0; i < +meta; i++) {
+      const part = cache.get('gsnap_' + i);
+      if (part === null || part === undefined) { parts.length = 0; break; }
+      parts.push(part);
+    }
+    if (parts.length === +meta) {
+      try { return JSON.parse(parts.join('')); } catch (e) { /* แคชเสีย สร้างใหม่ */ }
+    }
+  }
+  const data = snapshot_(null);
+  const s = JSON.stringify(data);
+  const n = Math.ceil(s.length / GUEST_SNAP_CHUNK);
+  if (n <= GUEST_SNAP_MAX_CHUNKS) {
+    try {
+      for (let i = 0; i < n; i++) cache.put('gsnap_' + i, s.slice(i * GUEST_SNAP_CHUNK, (i + 1) * GUEST_SNAP_CHUNK), GUEST_SNAP_TTL + 5);
+      cache.put('gsnap_n', String(n), GUEST_SNAP_TTL);
+    } catch (e) { /* แคชไม่ได้ก็ตอบตามปกติ */ }
+  }
+  return data;
+}
+
+function dropGuestSnapshot_() {
+  try { CacheService.getScriptCache().remove('gsnap_n'); } catch (e) { /* ไม่เป็นไร */ }
 }
 
 function json_(o) {

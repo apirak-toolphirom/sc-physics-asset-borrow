@@ -116,10 +116,19 @@ function head_(name) {
 
 function clearCache_() { rows_.cache = {}; }
 
+/**
+ * กันสูตร (formula injection): ข้อความที่ขึ้นต้นด้วย = + - @ ชีตจะตีความเป็นสูตร
+ * ใส่ ' นำหน้าให้ชีตเก็บเป็นข้อความธรรมดา (เครื่องหมาย ' ไม่แสดงในเซลล์และไม่ติดมาตอนอ่านค่า)
+ */
+function cell_(v) {
+  if (v === undefined || v === null) return '';
+  return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 function insert_(name, obj) {
   const sh = sheet_(name);
   const head = head_(name);
-  sh.appendRow(head.map(h => (obj[h] === undefined || obj[h] === null) ? '' : obj[h]));
+  sh.appendRow(head.map(h => cell_(obj[h])));
   delete (rows_.cache || {})[name];
 }
 
@@ -129,8 +138,8 @@ function update_(name, row, patch) {
   const head = head_(name);
   const range = sh.getRange(row._row, 1, 1, head.length);
   const cur = range.getValues()[0];
-  head.forEach((h, k) => { if (h in patch) cur[k] = patch[h] === undefined || patch[h] === null ? '' : patch[h]; });
-  range.setValues([cur]);
+  head.forEach((h, k) => { if (h in patch) cur[k] = patch[h]; });
+  range.setValues([cur.map(cell_)]);
   Object.assign(row, patch);
 }
 

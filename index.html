@@ -166,8 +166,8 @@ dt{color:var(--mut)}dd{margin:0}
 <dialog id="dlg"></dialog>
 <div id="toastBox"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous"></script>
 <script src="config.js" onerror="window.ASSET_CONFIG=window.ASSET_CONFIG||{}"></script>
 <script>
 {
@@ -405,8 +405,8 @@ const go=v=>{S.view[S.role]=v;render();$('#main').scrollIntoView({block:'start'}
 const V={};
 function filterBar(){const f=S.f||(S.f={q:'',cat:'',room:'',st:''});
  return `<div class="filters"><input id="fq" type="search" placeholder="ค้นหาชื่อ เลขครุภัณฑ์ ยี่ห้อ/รุ่น…" value="${esc(f.q)}" aria-label="ค้นหา">
- <select id="fcat" aria-label="หมวดหมู่"><option value="">ทุกหมวดหมู่</option>${CATS.map((c,i)=>`<option value="${i}" ${f.cat===String(i)?'selected':''}>${c}</option>`).join('')}</select>
- <select id="froom" aria-label="ห้อง"><option value="">ทุกห้อง</option>${Object.keys(ROOMS).map(r=>`<option ${f.room===r?'selected':''}>${r}</option>`).join('')}</select>
+ <select id="fcat" aria-label="หมวดหมู่"><option value="">ทุกหมวดหมู่</option>${CATS.map((c,i)=>`<option value="${i}" ${f.cat===String(i)?'selected':''}>${esc(c)}</option>`).join('')}</select>
+ <select id="froom" aria-label="ห้อง"><option value="">ทุกห้อง</option>${Object.keys(ROOMS).map(r=>`<option ${f.room===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
  <select id="fst" aria-label="สถานะ"><option value="">${priv()?'ทุกสถานะ':'ทุกความพร้อม'}</option>${(priv()?ST:AV).map(s=>`<option ${f.st===s?'selected':''}>${s}</option>`).join('')}</select></div>`}
 function filtered(){const f=S.f||{};const q=(f.q||'').toLowerCase();
  return S.items.filter(i=>(!q||(i.no+i.name+i.model).toLowerCase().includes(q))&&(f.cat===''||f.cat==null||i.cat===+f.cat)&&(!f.room||i.room===f.room)&&(!f.st||(priv()?i.status===f.st:avail(i)[0]===f.st)))}
@@ -553,9 +553,9 @@ function showItem(no){const i=item(no);if(!i)return;const R=S.role;const inCart=
  <h3 style="margin:18px 0 8px;font-size:16px">ประวัติ</h3><ul class="tl">${hist.map(h=>`<li><b>${th(h.d)}</b> · ${esc(h.t)}</li>`).join('')}</ul>`,foot)}
 function editItem(no,pre){const i=no?item(no):{no:pre||'',name:'',cat:0,model:'',year:BY,price:0,room:'PHY204',cab:'',box:'—',status:'ว่าง',cond:'ดี',lbl:false};
  open(no?'แก้ไขครุภัณฑ์':'เพิ่มครุภัณฑ์',`<form id="itemForm" class="grid g2" style="gap:0 14px"><label>เลขครุภัณฑ์<input id="i-no" required value="${esc(i.no)}" ${no?'readonly':''} placeholder="6625-001-0000/68" inputmode="numeric"><span class="sub">รูปแบบ ประเภท-ชนิด-ลำดับ/ปี เช่น 6625-001-0012/57${no?' · แก้เลขไม่ได้ หากบันทึกผิดให้ลบแล้วเพิ่มใหม่':''}</span></label><label>ชื่อครุภัณฑ์<input id="i-name" required value="${esc(i.name)}"></label>
- <label>หมวดหมู่<select id="i-cat">${CATS.map((c,k)=>`<option value="${k}" ${k===i.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>ยี่ห้อ/รุ่น<input id="i-model" value="${esc(i.model)}"></label>
+ <label>หมวดหมู่<select id="i-cat">${CATS.map((c,k)=>`<option value="${k}" ${k===i.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>ยี่ห้อ/รุ่น<input id="i-model" value="${esc(i.model)}"></label>
  <label>ปีงบประมาณ<input id="i-year" type="number" value="${i.year}"></label><label>ราคา (บาท)<input id="i-price" type="number" value="${i.price}"></label>
- <label>ห้อง<select id="i-room">${Object.keys(ROOMS).map(r=>`<option ${r===i.room?'selected':''}>${r}</option>`).join('')}</select></label><label>ตู้/ชั้น<input id="i-cab" value="${esc(i.cab)}"></label>
+ <label>ห้อง<select id="i-room">${Object.keys(ROOMS).map(r=>`<option ${r===i.room?'selected':''}>${esc(r)}</option>`).join('')}</select></label><label>ตู้/ชั้น<input id="i-cab" value="${esc(i.cab)}"></label>
  <label>กล่อง<input id="i-box" value="${esc(i.box)}"></label><label>สถานะ<select id="i-st">${ST.map(s=>`<option ${s===i.status?'selected':''}>${s}</option>`).join('')}</select></label>
  <label>สภาพ<select id="i-cond">${['ดี','พอใช้','ชำรุด'].map(s=>`<option ${s===i.cond?'selected':''}>${s}</option>`).join('')}</select></label><label style="display:flex;gap:10px;align-items:center;align-self:end;min-height:44px"><input id="i-lbl" type="checkbox" style="width:22px;min-height:22px" ${i.lbl?'checked':''}> ติดฉลาก QR บนอุปกรณ์แล้ว</label></form>`,
  `<button class="btn" data-close>ยกเลิก</button><button class="btn pri" id="saveItem" data-no="${esc(no||'')}">บันทึก</button>`)}
@@ -575,9 +575,9 @@ function delItem(no){const i=item(no);const busy=['ถูกยืม','จอ�
 function borrowForm(){const its=[],ks=[];S.cart.forEach(c=>c.startsWith('kit:')?ks.push(c.slice(4)):its.push(c));
  const all=[...new Set([...its,...ks.flatMap(k=>kit(k)?.items||[])])];
  open('ยื่นคำขอยืมอุปกรณ์',`<div class="card" style="margin-bottom:14px;background:var(--mist);border:0"><b>รายการที่เลือก</b><ul style="margin:6px 0 0;padding-left:18px">${ks.map(k=>`<li>ชุด ${esc(kit(k)?.name)} <button class="btn sm" data-rm="kit:${esc(k)}">เอาออก</button></li>`).join('')}${its.map(n=>`<li>${esc(item(n)?.name)} <span class="sub num" style="display:inline">${esc(n)}</span> <button class="btn sm" data-rm="${esc(n)}">เอาออก</button></li>`).join('')}</ul><span class="sub">รวม ${all.length} รายการครุภัณฑ์</span></div>${(()=>{const no=all.map(item).filter(i=>i&&avail(i)[0]!=='พร้อมให้ยืม');return no.length?`<div class="card" style="margin-bottom:14px;border-color:var(--warn)"><b style="color:var(--warn)">${no.length} รายการอาจไม่พร้อมในวันที่ใช้</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${no.map(i=>{const[a,,d]=avail(i);return `<li>${esc(i.name)} · ${a}${d?' ('+esc(d)+')':''}</li>`}).join('')}</ul><span class="sub">ยื่นคำขอได้ เจ้าหน้าที่จะจัดชุดทดแทนหรือแจ้งกลับ</span></div>`:`<p class="tag t-ok" style="margin:0 0 14px">ทุกรายการพร้อมให้ยืม</p>`})()}
- <form id="bForm" class="grid g2" style="gap:0 14px"><label>รายวิชา<select id="b-course">${COURSES.map(c=>`<option ${c===(kit(ks[0])?.course)?'selected':''}>${c}</option>`).join('')}</select></label><label>กลุ่มเรียน<input id="b-sec" value="กลุ่ม 1"></label>
+ <form id="bForm" class="grid g2" style="gap:0 14px"><label>รายวิชา<select id="b-course">${COURSES.map(c=>`<option ${c===(kit(ks[0])?.course)?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>กลุ่มเรียน<input id="b-sec" value="กลุ่ม 1"></label>
  <label>วันที่ใช้<input id="b-use" type="date" value="${dd(3)}" min="${dd(1)}"></label><label>กำหนดคืน (วันที่)<input id="b-ret" type="date" value="${dd(3)}" min="${dd(1)}"></label><label>เวลาคืน<input id="b-rett" type="time" value="16:30"></label><p class="sub" style="grid-column:1/-1;margin:-4px 0 12px">ถ้าเลยกำหนดคืน ระบบจะส่งอีเมลแจ้งผู้ยืมอัตโนมัติ และรวมไว้ในรายงานสรุปรายสัปดาห์ถึงผู้บริหาร</p>
- <label>ห้องที่ใช้<select id="b-room">${Object.keys(ROOMS).map(r=>`<option>${r}</option>`).join('')}</select></label><label>จำนวนนักศึกษา<input id="b-n" type="number" value="30"></label>
+ <label>ห้องที่ใช้<select id="b-room">${Object.keys(ROOMS).map(r=>`<option>${esc(r)}</option>`).join('')}</select></label><label>จำนวนนักศึกษา<input id="b-n" type="number" value="30"></label>
  <label style="grid-column:1/-1">หมายเหตุถึงเจ้าหน้าที่<textarea id="b-note" rows="2" placeholder="เช่น เวลาใช้ 13:00–16:00"></textarea></label></form>`,
  `<button class="btn" data-close>ไว้ก่อน</button><button class="btn pri" id="submitB">ยื่นคำขอ</button>`)}
 function returnForm(id){const r=S.reqs.find(x=>x.id===id);

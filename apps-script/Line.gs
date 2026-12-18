@@ -22,6 +22,11 @@ const LINE_API = 'https://api.line.me/v2/bot/message/reply';
 const LINE_MAX_LINES = 15;
 const LINK_CODE_TTL = 600; // วินาที
 const LINK_MAX_TRIES = 5;
+// เพดานคำขอรหัสผูกบัญชีต่อ 6 ชั่วโมง (อายุสูงสุดของ CacheService)
+const LINK_QUOTA_TTL = 21600;
+const LINK_MAX_PER_LINE = 5;   // ต่อบัญชี LINE หนึ่งบัญชี
+const LINK_MAX_PER_EMAIL = 3;  // ต่ออีเมลหนึ่งอีเมล
+const LINK_MAX_ALL = 15;       // ทั้งระบบ (ตั้ง Script property LINE_LINK_MAX เพื่อเปลี่ยน)
 const DEFAULT_WEB_URL = 'https://apirak-toolphirom.github.io/sc-physics-asset-borrow/';
 
 /* ---------------- รับ webhook ---------------- */
@@ -107,8 +112,14 @@ function lineStartLink_(ctx, emailRaw) {
   if (!email.endsWith('@' + dom)) return [lineText_('ผูกได้เฉพาะอีเมลของมหาวิทยาลัย (@' + dom + ') ครับ')];
   const cache = CacheService.getScriptCache();
   if (cache.get('lnkmail_' + email)) return [lineText_('เพิ่งส่งรหัสไปที่อีเมลนี้ รออีเมลสักครู่ หรือลองใหม่ใน 2 นาทีครับ')];
+  // เพดานต่อช่วง 6 ชั่วโมง: กันใช้บอตส่งอีเมลรบกวน เผาโควตาอีเมลของระบบ หรือขอรหัสใหม่ไปเรื่อย ๆ เพื่อเดารหัส
+  if (!lineQuota_('lnkq_u_' + ctx.lineId, LINK_MAX_PER_LINE)) {
+    return [lineText_('ขอรหัสผูกบัญชีครบจำนวนแล้ว ลองใหม่ในอีกไม่กี่ชั่วโมงครับ')];
+  }
   const u = rows_('Users').find(r => String(r.email).toLowerCase() === email);
-  const ok = u && bool_(u.active === '' ? true : u.active) && ROLE_KEYS[String(u.role).trim()];
+  const ok = u && bool_(u.active === '' ? true : u.active) && ROLE_KEYS[String(u.role).trim()] &&
+    lineQuota_('lnkq_e_' + email, LINK_MAX_PER_EMAIL) &&
+    lineQuota_('lnkq_all', +(props_().getProperty('LINE_LINK_MAX') || LINK_MAX_ALL));
   if (ok) {
     const code = lineCode_();
     cache.put('lnk_' + ctx.lineId, JSON.stringify({ email: email, code: code, tries: 0 }), LINK_CODE_TTL);
@@ -122,6 +133,18 @@ function lineStartLink_(ctx, emailRaw) {
   }
   // ตอบเหมือนกันทุกกรณี เพื่อไม่ให้ใช้บอตเดาว่าอีเมลใดอยู่ในระบบ
   return [lineText_('ถ้า ' + email + ' มีสิทธิ์ในระบบ จะได้รับอีเมลรหัส 6 หลักภายในไม่กี่นาที\nพิมพ์รหัสนั้นในแชตนี้ภายใน 10 นาทีครับ\n\n(ถ้าไม่ได้รับ ให้ติดต่อเจ้าหน้าที่แลปเพิ่มชื่อในระบบก่อน)')];
+}
+
+/** นับคำขอในช่วง 6 ชั่วโมง คืน true ถ้ายังไม่เกินเพดาน (นับเพิ่มให้ด้วย) */
+function lineQuota_(key, max) {
+  const cache = CacheService.getScriptCache();
+  const raw = cache.get(key);
+  const cur = raw ? JSON.parse(raw) : { n: 0, until: Date.now() + LINK_QUOTA_TTL * 1000 };
+  if (cur.n >= max) return false;
+  cur.n++;
+  const left = Math.max(1, Math.round((cur.until - Date.now()) / 1000));
+  cache.put(key, JSON.stringify(cur), Math.min(LINK_QUOTA_TTL, left));
+  return true;
 }
 
 function lineCode_() {

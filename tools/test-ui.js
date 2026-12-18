@@ -1,6 +1,7 @@
 // ทดสอบหน้าเว็บโหมด LIVE กับ API จำลอง ด้วย Playwright (node tools/test-ui.js)
 const { chromium } = require('playwright');
 const assert = require('assert');
+const { testToken } = require('./gas-emulator');
 require('./dev-server');
 const BASE = 'http://localhost:8787/';
 const GIS = `window.google={accounts:{id:{initialize(o){this.o=o},disableAutoSelect(){},
@@ -14,12 +15,12 @@ const GIS = `window.google={accounts:{id:{initialize(o){this.o=o},disableAutoSel
   // CDN อาจถูกบล็อกในเครื่องทดสอบ: ใช้ไฟล์จาก npm (ถ้ามี CDN_DIR)
   if (process.env.CDN_DIR) await page.route(/cdn\.jsdelivr\.net/, r => {
     const f = /jsqr/i.test(r.request().url()) ? 'jsqr/dist/jsQR.js' : 'qrcode-generator/qrcode.js';
-    r.fulfill({ contentType: 'text/javascript', body: require('fs').readFileSync(require('path').join(process.env.CDN_DIR, f)) });
+    r.fulfill({ contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' }, body: require('fs').readFileSync(require('path').join(process.env.CDN_DIR, f)) });
   });
   await page.route('https://accounts.google.com/gsi/client', r => r.fulfill({ contentType: 'text/javascript', body: GIS }));
   const toast = async re => { await page.waitForFunction(r => new RegExp(r).test(document.querySelector('#toastBox').textContent), re.source, { timeout: 5000 }); };
   const login = async (email, hd = 'ubu.ac.th') => {
-    await page.evaluate(t => { window.__tok = t; }, ['test', email, hd].join('|'));
+    await page.evaluate(t => { window.__tok = t; }, testToken(email, hd));
     if (await page.locator('#authBtn').textContent() !== 'เข้าสู่ระบบด้วย Google') { await page.click('#authBtn'); await toast(/ออกจากระบบ/); }
     await page.click('#authBtn');
     await page.click('#gsiStub');
