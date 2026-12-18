@@ -33,7 +33,9 @@ code{font-family:ui-monospace,monospace;background:var(--mist);border:1px solid 
 .nav.scrolled{border-color:var(--line)}
 .nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.1rem}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:1.2rem}
+.logo{width:40px;height:40px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;flex:none}
+.logo img{width:28px;height:auto;display:block}
+:root[data-theme=night] .logo img{filter:none}
 .menu{display:flex;align-items:center;gap:1.4rem}
 .menu a{color:var(--ink);text-decoration:none;font-weight:500}
 .menu a:not(.btn):hover,.menu a.active{color:var(--gd)}
