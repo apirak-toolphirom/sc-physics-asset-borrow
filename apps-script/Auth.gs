@@ -9,14 +9,20 @@
  * ไม่มี token = ผู้เยี่ยมชม (ดูอย่างเดียว)
  */
 
+const JWT_RE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+
 function allowedDomain_() { return (props_().getProperty('ALLOWED_DOMAIN') || 'ubu.ac.th').toLowerCase(); }
 
 function verifyIdToken_(token) {
   const clientId = props_().getProperty('CLIENT_ID');
   if (!clientId) throw new Error('ยังไม่ได้ตั้ง Script property CLIENT_ID');
+  token = String(token);
+  // กันยิงรัว: token ที่ไม่ใช่รูปแบบ JWT ไม่ต้องถาม Google (ไม่เปลืองโควตา UrlFetch)
+  if (!JWT_RE.test(token) || token.length < 100 || token.length > 4096) throw authErr_('การเข้าสู่ระบบหมดอายุ กรุณาเข้าสู่ระบบใหม่');
   const cache = CacheService.getScriptCache();
   const key = 'tok_' + Utilities.base64EncodeWebSafe(
     Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, token)).slice(0, 40);
+  if (cache.get('bad_' + key)) throw authErr_('การเข้าสู่ระบบหมดอายุ กรุณาเข้าสู่ระบบใหม่');
   const hit = cache.get(key);
   let c;
   if (hit) {
@@ -24,7 +30,10 @@ function verifyIdToken_(token) {
   } else {
     const res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token),
       { muteHttpExceptions: true });
-    if (res.getResponseCode() !== 200) throw authErr_('การเข้าสู่ระบบหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+    if (res.getResponseCode() !== 200) {
+      cache.put('bad_' + key, '1', 600); // token เดิมที่ไม่ผ่าน ไม่ต้องถาม Google ซ้ำใน 10 นาที
+      throw authErr_('การเข้าสู่ระบบหมดอายุ กรุณาเข้าสู่ระบบใหม่');
+    }
     c = JSON.parse(res.getContentText());
   }
   const now = Math.floor(Date.now() / 1000);

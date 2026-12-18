@@ -168,4 +168,23 @@ t('setupLine พิมพ์ Webhook URL พร้อมคีย์', () => {
   assert.match(env.api.setupLine(), /exec\?line=k3y/);
 });
 
+
+t('ผูกบัญชี: จำกัดคำขอรหัสต่อ 6 ชั่วโมง (ต่ออีเมล ต่อบัญชี LINE) กันส่งอีเมลรบกวนและเดารหัส', () => {
+  U.appendRow(['q1@ubu.ac.th', 'โควตา หนึ่ง', 'อาจารย์ประจำวิชา', '', 'TRUE']);
+  const sent = () => env.outbox.filter(m => /q1@ubu/.test(JSON.stringify(m))).length;
+  const before = sent();
+  for (let i = 0; i < 5; i++) {
+    ask('ผูกบัญชี q1@ubu.ac.th', 'UQ' + i);           // คนละบัญชี LINE
+    env.clock.now += 121e3;                            // พ้นช่วงกันซ้ำ 2 นาที
+  }
+  assert.strictEqual(sent() - before, 3, 'อีเมลเดียวได้รหัสไม่เกิน 3 ครั้ง');
+  for (let i = 0; i < 5; i++) { ask('ผูกบัญชี nobody' + i + '@ubu.ac.th', 'UQX'); }
+  assert.match(ask('ผูกบัญชี nobody9@ubu.ac.th', 'UQX'), /ครบจำนวน/, 'บัญชี LINE เดียวขอได้ไม่เกิน 5 ครั้ง');
+  env.clock.now += 6 * 3600e3;
+  const b2 = sent();
+  ask('ผูกบัญชี q1@ubu.ac.th', 'UQ0');
+  assert.strictEqual(sent() - b2, 1, 'ครบ 6 ชั่วโมงขอใหม่ได้');
+  env.clock.now = NOW;
+});
+
 console.log('\nผ่าน ' + passed + ' ข้อ');
